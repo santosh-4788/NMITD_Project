@@ -7,12 +7,12 @@ import { Api, EMP, HOST, check, closeAll, exec, loginUI, newPage, overflowX, sca
 
 exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey IN ('CHAT', 'CHAT_CALLS', 'CHAT_TASKS', 'CHAT_ADVANCED')")
 exec("UPDATE chat.TRN_ChatReminder SET [State] = 'DISMISSED', AcknowledgedUtc = SYSUTCDATETIME() WHERE [State] = 'FIRED' AND AcknowledgedUtc IS NULL")
-exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.oneinsure.test') WHERE Email = 'tst.e1@room.oneinsure.test'")
+exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.nmitd.test') WHERE Email = 'tst.e1@room.nmitd.test'")
 exec("UPDATE chat.MST_ChatUserPreference SET QuietEnabled = 0")
 // Clean state from earlier runs: no pending scheduled messages, no favourites.
 exec("UPDATE chat.TRN_ChatScheduledMessage SET [State] = 'CANCELLED' WHERE [State] IN ('PENDING', 'SENDING')")
 exec("DELETE FROM chat.TRN_ChatFavourite")
-const THIRD = { email: 'tst.e1@room.oneinsure.test', name: 'Test Emp One' }
+const THIRD = { email: 'tst.e1@room.nmitd.test', name: 'Test Emp One' }
 const tag = Date.now().toString(36).slice(-5)
 const idOf = (email) => scalar(`SELECT CONVERT(varchar(36), PublicId) AS id FROM auth.Users WHERE Email = '${email}'`)
 const ok = {}

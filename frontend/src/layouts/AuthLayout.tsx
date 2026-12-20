@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Headset, Laptop, Users, Video } from 'lucide-react'
 import { ConnectMark } from '../components/brand/ConnectLogo'
-import { ParentBrand } from '../components/brand/OneInsureLogo'
+import { ParentBrand } from '../components/brand/NMITDLogo'
 import { APP_VERSION, DEMO_MODE, SUPPORT } from '../config'
 import { Badge } from '../components/ui/Feedback'
 
@@ -37,7 +37,7 @@ export function AuthLayout() {
           </a>
         </span>
         <span>
-          © {new Date().getFullYear()} OneInsure · v{APP_VERSION}
+          © {new Date().getFullYear()} NMITD · v{APP_VERSION}
         </span>
       </footer>
     </div>
@@ -141,7 +141,7 @@ export function AuthCard({ children, wide, compact }: { children: ReactNode; wid
         <div className="mb-4 flex items-center justify-center gap-2.5">
           <ConnectMark size={32} />
           <span className="text-[15px] font-extrabold tracking-[-0.01em] text-ink">
-            OneInsure <span className="text-gradient-accent">Connect</span>
+            NMITD <span className="text-gradient-accent">Smart Class</span>
           </span>
         </div>
       ) : (
@@ -151,7 +151,7 @@ export function AuthCard({ children, wide, compact }: { children: ReactNode; wid
             <ConnectMark size={56} className="relative" />
           </div>
           <span className="text-[15px] font-extrabold tracking-[-0.01em] text-ink">
-            OneInsure <span className="text-gradient-accent">Connect</span>
+            NMITD <span className="text-gradient-accent">Smart Class</span>
           </span>
         </div>
       )}

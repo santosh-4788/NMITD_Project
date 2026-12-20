@@ -35,10 +35,10 @@ function callName(c: Call, meId: string | null) {
 }
 
 const isVideo = (c: Call) => c.media === 'VIDEO'
-/** "OneInsure video call", "Group audio call", … for the ringing screens. */
+/** "NMITD video call", "Group audio call", … for the ringing screens. */
 function callKind(c: Call) {
   const group = c.type === 'GROUP' || !!c.title
-  return `${group ? 'Group' : 'OneInsure'} ${isVideo(c) ? 'video' : 'audio'} call`
+  return `${group ? 'Group' : 'NMITD'} ${isVideo(c) ? 'video' : 'audio'} call`
 }
 /** Phones and tablets: front / back camera switch. */
 const touchDevice = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && !/Chrome\/|Edg\/|Firefox\//.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
@@ -836,7 +836,7 @@ function speakerHelp() {
   const ua = navigator.userAgent
   const iOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
   if (iOS) return 'On iPhone and iPad, Apple chooses where call sound plays. To change it, open Control Center and tap the audio output (AirPlay) button, or connect headphones.'
-  if (/Android/i.test(ua)) return 'Phone browsers play calls through the phone’s own speaker choice. For a Speaker on/off switch, use the OneInsure Connect Android app (version 1.2.2 or later), or connect headphones.'
+  if (/Android/i.test(ua)) return 'Phone browsers play calls through the phone’s own speaker choice. For a Speaker on/off switch, use the NMITD Smart Class Android app (version 1.2.2 or later), or connect headphones.'
   if (/Macintosh/.test(ua)) return 'Safari plays calls through the Mac’s current sound output. Change it from the Sound icon in the menu bar or System Settings → Sound, or use Chrome or Edge to choose a speaker here.'
   return 'This browser plays calls through the computer’s current sound output. Change it in the system sound settings, or use Chrome or Edge to choose a speaker here.'
 }

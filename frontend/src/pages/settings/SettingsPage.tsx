@@ -336,7 +336,7 @@ function EnableMfaDialog({ open, onClose }: { open: boolean; onClose: (enabled: 
             <li>Enter the 6-digit code the app shows.</li>
           </ol>
           <div className="flex flex-col items-center gap-4 rounded-md border border-line bg-surface-muted p-4 sm:flex-row sm:items-start">
-            <img src={setup.qrCodeDataUrl} alt="QR code to add OneInsure Connect to your authenticator app" className="size-44 shrink-0 rounded-sm border border-line bg-white p-2" />
+            <img src={setup.qrCodeDataUrl} alt="QR code to add NMITD Smart Class to your authenticator app" className="size-44 shrink-0 rounded-sm border border-line bg-white p-2" />
             <div className="min-w-0 text-center sm:text-left">
               <p className="text-[13px] font-semibold text-ink">Can't scan it?</p>
               <p className="mt-0.5 text-[12.5px] text-ink-secondary">Choose "Enter a setup key" in the app, type this key and select time-based.</p>

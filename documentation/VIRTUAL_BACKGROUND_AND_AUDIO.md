@@ -5,7 +5,7 @@
 ## Background blur and backgrounds
 - **Where:** Settings panel (or Tools → Background & audio) → **Background**:
   - None, Blur or *Your picture*;
-  - four bundled backgrounds: Modern office, OneInsure blue, Neutral grey, Soft studio. These are our own SVG drawings, so there's no licence issue.
+  - four bundled backgrounds: Modern office, NMITD blue, Neutral grey, Soft studio. These are our own SVG drawings, so there's no licence issue.
 - **Processing:** entirely in the participant's browser (WebGL), with the MediaPipe selfie segmenter through `@livekit/track-processors`. The camera picture is never uploaded for processing. The engine files are **self-hosted** under `/meet/mediapipe/`; test MF-08 checks that all three MediaPipe downloads come from our own server.
 - **Your picture** stays in the browser (an object URL). It is never uploaded. JPG, PNG or WebP up to 8 MB.
 - **Effect on others:** the participant's **published** camera track carries the effect, so others see it. Recordings show the same picture as other participants see.
@@ -29,7 +29,7 @@
 
 ## Tests actually run
 - **MF-08 (PASS):**
-  - the employee chose Blur, then OneInsure blue, with no error;
+  - the employee chose Blur, then NMITD blue, with no error;
   - the employee's own tile shows the blurred picture;
   - the host kept receiving the employee's video;
   - 3 MediaPipe requests, all to the app's own origin.

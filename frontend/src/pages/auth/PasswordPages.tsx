@@ -75,7 +75,7 @@ export function ForgotPasswordPage() {
         <TextField
           label="Official Email / Employee ID"
           autoComplete="username"
-          placeholder="name@oneinsure.com or OIC-1001"
+          placeholder="name@nmitd.com or OIC-1001"
           leftIcon={<UserRound className="size-[18px]" />}
           value={login}
           onChange={(e) => (setLogin(e.target.value), setError(undefined))}
@@ -262,7 +262,7 @@ export function ChangePasswordPage() {
       <AuthHeading
         compact
         title="Change password"
-        description={forced ? 'Your password must be changed before you continue.' : 'Update the password you use to sign in to OneInsure Connect.'}
+        description={forced ? 'Your password must be changed before you continue.' : 'Update the password you use to sign in to NMITD Smart Class.'}
       />
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         {formError && <Alert tone="danger">{formError}</Alert>}

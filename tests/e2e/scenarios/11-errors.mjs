@@ -14,7 +14,7 @@ const startScript = fileURLToPath(new URL('../scripts/start-api.ps1', import.met
 function stopE2eApi() {
   // Match the Debug DLL started by start-api.ps1 AND port 7190 is ours: never the Release build behind 7180.
   execFileSync('powershell', ['-NoProfile', '-Command',
-    "Get-CimInstance Win32_Process -Filter \"Name='dotnet.exe'\" | Where-Object { $_.CommandLine -match 'bin\\\\Debug\\\\net10.0\\\\OneInsure.Connect.Api.dll' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"])
+    "Get-CimInstance Win32_Process -Filter \"Name='dotnet.exe'\" | Where-Object { $_.CommandLine -match 'bin\\\\Debug\\\\net10.0\\\\NMITD.SmartClass.Api.dll' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"])
 }
 
 function startE2eApi() {
@@ -59,7 +59,7 @@ export async function run() {
     await a.page.goto('/login', { waitUntil: 'domcontentloaded' })
     // Either the sign-in form (then try to sign in) or the app's own "not reachable" screen.
     const form = a.page.getByLabel('Official Email / Employee ID')
-    await form.or(a.page.getByText('OneInsure Connect is not reachable')).first().waitFor({ timeout: 15_000 })
+    await form.or(a.page.getByText('NMITD Smart Class is not reachable')).first().waitFor({ timeout: 15_000 })
     let msg
     if (await form.isVisible()) {
       await loginUI(a.page, USERS.priya.email, PASSWORD, { expectPath: null })

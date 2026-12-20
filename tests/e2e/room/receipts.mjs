@@ -6,8 +6,8 @@ setTimeout(() => { console.log('WATCHDOG'); process.exit(2) }, 6 * 60_000).unref
 import { Api, EMP, HOST, check, closeAll, exec, loginUI, newPage, scalar, tc, until, view, writeResults } from './harness.mjs'
 
 exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey = 'CHAT'")
-exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.oneinsure.test') WHERE Email = 'tst.e1@room.oneinsure.test'")
-const THIRD = { email: 'tst.e1@room.oneinsure.test', name: 'Test Emp One' }
+exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.nmitd.test') WHERE Email = 'tst.e1@room.nmitd.test'")
+const THIRD = { email: 'tst.e1@room.nmitd.test', name: 'Test Emp One' }
 const tag = Date.now().toString(36).slice(-5)
 const idOf = (email) => scalar(`SELECT CONVERT(varchar(36), PublicId) AS id FROM auth.Users WHERE Email = '${email}'`)
 const hemaApi = await new Api().login(HOST.email)

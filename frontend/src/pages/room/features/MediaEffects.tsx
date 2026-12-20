@@ -15,7 +15,7 @@ const ASSETS = { tasksVisionFileSet: `${BASE}mediapipe/wasm`, modelAssetPath: `$
 
 export const BACKGROUNDS = [
   { id: 'office', label: 'Modern office', src: `${BASE}backgrounds/modern-office.svg` },
-  { id: 'blue', label: 'OneInsure blue', src: `${BASE}backgrounds/oneinsure-blue.svg` },
+  { id: 'blue', label: 'NMITD blue', src: `${BASE}backgrounds/nmitd-blue.svg` },
   { id: 'grey', label: 'Neutral grey', src: `${BASE}backgrounds/neutral-grey.svg` },
   { id: 'studio', label: 'Soft studio', src: `${BASE}backgrounds/soft-studio.svg` },
 ] as const

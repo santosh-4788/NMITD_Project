@@ -2,7 +2,7 @@
    rpt.TRN_MeetingCallLog - one row per meeting in the calling portal's call-back shape
    (Agentname, CallerID, StartTime, EndTime, CallDuration, Duration, DialStatus, HangupBy, AudioFile, callid, ...).
 
-   APPLIED: 16 Nov 2026 to production <production-db> (run in SSMS, output checked) and to the test DB OneInsureVideoMeetingDB_Room.
+   APPLIED: 16 Nov 2026 to production <production-db> (run in SSMS, output checked) and to the test DB NMITDVideoMeetingDB_Room.
    NOT a migration: deploy-database.ps1 does not run this folder. Re-run it by hand after a database rebuild / on a new server.
 
    - A VIEW over existing tables: always current, no copied data, no change to any table, procedure or application code.
@@ -39,7 +39,7 @@ SELECT
 
     -- campaign / list / skill
     m.Category                                           AS CampaignName,      -- CUSTOMER_PLVC, CUSTOMER_GENERAL, TEAM, ...
-    COALESCE(i.Name, 'OneInsure Connect')                AS listname,          -- calling portal (integration) or our site
+    COALESCE(i.Name, 'NMITD Smart Class')                AS listname,          -- calling portal (integration) or our site
     d.Name                                               AS skillname,         -- host's department
     m.MeetingKind                                        AS [Type],            -- INSTANT / SCHEDULED (portal: OUT / IN)
 
@@ -64,7 +64,7 @@ SELECT
     rec.[Status]                                         AS RecordingStatus,
     rec.DurationSeconds                                  AS RecordingDuration,
     CASE WHEN rec.PublicId IS NOT NULL
-         THEN 'https://www.oneinsure.com/meet/recordings/' + LOWER(CAST(rec.PublicId AS VARCHAR(36))) END AS AudioFile, -- opens after sign-in (no key in the URL)
+         THEN 'https://www.nmitd.com/meet/recordings/' + LOWER(CAST(rec.PublicId AS VARCHAR(36))) END AS AudioFile, -- opens after sign-in (no key in the URL)
 
     -- portal fields with no equivalent in a video meeting
     CAST(NULL AS VARCHAR(20))                            AS Did,

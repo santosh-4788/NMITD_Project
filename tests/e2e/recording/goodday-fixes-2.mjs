@@ -1,7 +1,7 @@
 // GoodDay "Meet" batch, part 2 (12 Nov 2026): scheduled-end countdown, Extend and automatic end (#14208), "Send link to customer"
 // with WhatsApp / e-mail (#14195), and the Customer PLVC hint in the Instant meeting dialog (#14206). Microsoft Edge, headless, fake media.
 //
-// Isolated environment ONLY (never production): LocalDB OneInsureVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176,
+// Isolated environment ONLY (never production): LocalDB NMITDVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176,
 // isolated LiveKit. Run:  cd tests\e2e; node recording\goodday-fixes-2.mjs
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -13,11 +13,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'goodday-fixes-2')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const HOST = 'rekha.host@rec.oneinsure.test'
-const PEER = 'ravi.employee@rec.oneinsure.test'
+const HOST = 'rekha.host@rec.nmitd.test'
+const PEER = 'ravi.employee@rec.nmitd.test'
 
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(WEB)) throw new Error('Local web server only.')
@@ -102,7 +102,7 @@ async function enterRoom(page, meetingId, button) {
 
 // ---- Setup ---------------------------------------------------------------------------------------------------------------
 exec(`UPDATE mtg.Meetings SET [Status] = 'COMPLETED', ActualEndUtc = COALESCE(ActualEndUtc, SYSUTCDATETIME()) WHERE [Status] IN ('SCHEDULED', 'LIVE')`)
-exec(`IF NOT EXISTS (SELECT 1 FROM crm.Customers WHERE CustomerRef = 'KC-WA-01') INSERT crm.Customers (CustomerRef, FullName, Email, Mobile, PolicyNumber) VALUES ('KC-WA-01', N'Meera Customer', 'meera.customer@rec.oneinsure.test', '98200 12345', 'POL-WA-1')`)
+exec(`IF NOT EXISTS (SELECT 1 FROM crm.Customers WHERE CustomerRef = 'KC-WA-01') INSERT crm.Customers (CustomerRef, FullName, Email, Mobile, PolicyNumber) VALUES ('KC-WA-01', N'Meera Customer', 'meera.customer@rec.nmitd.test', '98200 12345', 'POL-WA-1')`)
 const custId = scalar(`SELECT CONVERT(VARCHAR(36), PublicId) AS v FROM crm.Customers WHERE CustomerRef = 'KC-WA-01'`)
 
 let host, peer, mid, meetingId

@@ -33,7 +33,7 @@ export async function http<T>(path: string, init: { method?: string; body?: unkn
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
     })
   } catch {
-    throw new ApiError(0, 'NETWORK', 'Unable to reach the OneInsure Connect server. Check your connection and try again.')
+    throw new ApiError(0, 'NETWORK', 'Unable to reach the NMITD Smart Class server. Check your connection and try again.')
   }
 
   if (res.status === 204) return undefined as T
@@ -45,7 +45,7 @@ export async function http<T>(path: string, init: { method?: string; body?: unkn
   // A 5xx without the API's problem JSON comes from the reverse proxy (IIS / dev server) because the API itself is down
   // or restarting: say so instead of a generic "could not be completed".
   if (res.status >= 500 && !data?.code)
-    throw new ApiError(res.status, 'NETWORK', 'Unable to reach the OneInsure Connect server. It may be restarting: please try again in a moment.')
+    throw new ApiError(res.status, 'NETWORK', 'Unable to reach the NMITD Smart Class server. It may be restarting: please try again in a moment.')
 
   // ProblemDetails (RFC 9457) with an application "code" extension.
   const code = (data?.code as ApiErrorCode | undefined) ?? statusToCode(res.status)

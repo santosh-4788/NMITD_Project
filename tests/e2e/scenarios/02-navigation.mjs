@@ -24,7 +24,7 @@ const HEADINGS = {
 }
 
 async function auditor() {
-  const email = 'auditor@e2e.oneinsure.test'
+  const email = 'auditor@e2e.nmitd.test'
   if (!scalar(`SELECT COUNT(*) AS n FROM auth.Users WHERE Email = ${q(email)}`)) {
     const sa = await signedIn(USERS.superadmin.email, PASSWORD)
     const r = await sa.ok('POST', '/admin/users', { email, roles: ['ComplianceAuditor'] })

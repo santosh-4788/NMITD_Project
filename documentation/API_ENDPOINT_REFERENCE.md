@@ -1,10 +1,10 @@
-# OneInsure Connect — External API Endpoint Reference (v1)
+# NMITD Smart Class — External API Endpoint Reference (v1)
 
 **Audience:** developers integrating other portals.
 
-- Base URL: `https://www.oneinsure.com/meet/api/ext/v1`
+- Base URL: `https://www.nmitd.com/meet/api/ext/v1`
 - Authentication: `Authorization: Bearer <API key>` on everything except the media download (a signed token) and the OpenAPI document.
-- This list matches the generated OpenAPI document ([OPENAPI_SPECIFICATION/oneinsure-connect-ext-v1.openapi.json](OPENAPI_SPECIFICATION/oneinsure-connect-ext-v1.openapi.json)).
+- This list matches the generated OpenAPI document ([OPENAPI_SPECIFICATION/nmitd-smart-class-ext-v1.openapi.json](OPENAPI_SPECIFICATION/nmitd-smart-class-ext-v1.openapi.json)).
 - Workflow, field rules, errors and webhooks are covered in the [API_INTEGRATION_GUIDE.md](API_INTEGRATION_GUIDE.md).
 
 | Method | Path | Scope | Success | Errors (besides 401/403/429) |

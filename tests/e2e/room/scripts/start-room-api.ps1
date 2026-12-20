@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-    Starts an ISOLATED OneInsure Connect API instance for the Phase 4 video-room browser test.
+    Starts an ISOLATED NMITD Smart Class API instance for the Phase 4 video-room browser test.
 
-    - Database: LocalDB OneInsureVideoMeetingDB_Room only (never a shared server). The environment name is "RoomE2E",
+    - Database: LocalDB NMITDVideoMeetingDB_Room only (never a shared server). The environment name is "RoomE2E",
       so .NET user secrets (the developer's connection string) are NOT loaded; everything comes from this script.
     - Port: https://localhost:7191. LiveKit webhooks: plain http on http://127.0.0.1:5091 (loopback only).
     - LiveKit: the local dev server (ws://127.0.0.1:7880); key/secret read from video-server/config/dev.local.env.
@@ -13,20 +13,20 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $Database = 'OneInsureVideoMeetingDB_Room',
+    [string] $Database = 'NMITDVideoMeetingDB_Room',
     [int] $Port = 7191,
     [int] $WebPort = 5175,
     [int] $WebhookPort = 5091,
     [switch] $SetupAdmin,
-    [string] $AdminEmail = 'superadmin@room.oneinsure.test'
+    [string] $AdminEmail = 'superadmin@room.nmitd.test'
 )
 $ErrorActionPreference = 'Stop'
 if ($Database -notmatch '_Room$') { throw 'The room test API only runs against a database whose name ends in _Room.' }
 if ($Port -eq 7180 -or $WebPort -eq 5173 -or $WebhookPort -eq 5080) { throw 'Ports 7180/5173/5080 belong to the developer instance.' }
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
-$apiDir = Join-Path $root 'backend\src\OneInsure.Connect.Api'
-$dll = Join-Path $apiDir 'bin\Debug\net10.0\OneInsure.Connect.Api.dll'
+$apiDir = Join-Path $root 'backend\src\NMITD.SmartClass.Api'
+$dll = Join-Path $apiDir 'bin\Debug\net10.0\NMITD.SmartClass.Api.dll'
 $dotnet = Join-Path $env:USERPROFILE '.dotnet\dotnet.exe'
 if (-not (Test-Path $dll)) { throw "Debug build not found: $dll. Run: & `"$dotnet`" build -c Debug (in backend)." }
 
@@ -35,7 +35,7 @@ foreach ($line in Get-Content (Join-Path $root 'video-server\config\dev.local.en
 
 $env:ASPNETCORE_ENVIRONMENT = 'RoomE2E'
 $env:ASPNETCORE_URLS = "https://localhost:$Port"
-$env:ConnectionStrings__OneInsure = "Server=(localdb)\MSSQLLocalDB;Database=$Database;Integrated Security=true;TrustServerCertificate=true"
+$env:ConnectionStrings__NMITD = "Server=(localdb)\MSSQLLocalDB;Database=$Database;Integrated Security=true;TrustServerCertificate=true"
 $env:Security__CookieSecure = 'false'
 $env:Security__LoginPermitPerMinute = '1000'
 $env:Security__AllowedOrigins__0 = "http://localhost:$WebPort"

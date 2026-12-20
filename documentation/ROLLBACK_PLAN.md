@@ -1,6 +1,6 @@
 # Rollback plan: optional meeting features (branch `feature/ai-collab-1113`, 13 Nov 2026)
 
-**Nothing from this branch is deployed.** Production (`https://www.oneinsure.com/meet`, database `<production-db>`) is unchanged.
+**Nothing from this branch is deployed.** Production (`https://www.nmitd.com/meet`, database `<production-db>`) is unchanged.
 
 ## Before deployment (when approved)
 1. Check that no meeting is live or recording (the usual `LIVE=0;REC=0` check).

@@ -146,7 +146,7 @@ export function LinkJoinPage() {
         title={m.title}
         description={
           <>
-            You have been invited to a OneInsure Connect meeting.{' '}
+            You have been invited to a NMITD Smart Class meeting.{' '}
             {m.status === 'LIVE' ? <Badge tone="live" dot>Live now</Badge> : m.status === 'SCHEDULED' ? <Badge tone="brand">{m.kind === 'INSTANT' ? 'Instant meeting' : 'Scheduled'}</Badge> : null}
           </>
         }

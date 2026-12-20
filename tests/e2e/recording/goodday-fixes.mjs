@@ -3,7 +3,7 @@
 // on a phone can use the control bar (the sign-in layout footer no longer covers it), and a portrait 1:1 recording with a screen share
 // gives the shared screen the full width.
 //
-// Isolated environment ONLY (never production): LocalDB OneInsureVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176,
+// Isolated environment ONLY (never production): LocalDB NMITDVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176,
 // isolated LiveKit. Run:  cd tests\e2e; node recording\goodday-fixes.mjs
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -16,12 +16,12 @@ const ROOT = path.resolve(HERE, '../../..')
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'goodday-fixes')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const FF = process.env.OIC_FFMPEG_DIR ?? 'C:/ffmpeg/bin'
 const LIBRARY = path.join(ROOT, 'recording/e2e/library')
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const HOST = 'rekha.host@rec.oneinsure.test'
+const HOST = 'rekha.host@rec.nmitd.test'
 const GUEST_NAME = 'Phone Guest'
 
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
@@ -231,13 +231,13 @@ const ok6 = ok5 && await tc('GD-06', 'Guest on an iPhone-sized screen (portrait 
   const bad = Object.entries(checks).filter(([, v]) => v !== true)
   check(!bad.length, `covered controls: ${JSON.stringify(bad)}`)
   // The sign-in layout's footer ("Need help? …") is not rendered at all while the room is open (12 Nov: support line moved into
-  // the room's More sheet / Settings, support@oneinsure.com).
+  // the room's More sheet / Settings, support@nmitd.com).
   const footer = await guest.evaluate(() => {
     const f = document.querySelector('.oic-auth-footer')
     return f ? getComputedStyle(f).display : 'no footer element'
   })
   check(footer === 'none', `sign-in footer still rendered in the room (display: ${footer})`)
-  check(!(await guest.getByText('it.support@oneinsure.com').count()), 'old it.support address still shown')
+  check(!(await guest.getByText('it.support@nmitd.com').count()), 'old it.support address still shown')
   // Every size: controls reachable, no horizontal overflow, toolbar inside the viewport, toolbar height.
   const sizes = [['iPhone SE', 320, 568], ['Android small', 360, 740], ['iPhone 14', 390, 844], ['iPhone Pro Max', 430, 932], ['phone landscape', 844, 390], ['iPad', 768, 1024], ['iPad landscape', 1024, 768], ['laptop', 1366, 768]]
   const sized = []
@@ -265,7 +265,7 @@ const ok6 = ok5 && await tc('GD-06', 'Guest on an iPhone-sized screen (portrait 
   // Phones: the support contact is in the More sheet.
   await guest.getByTestId('ctl-more').tap()
   const support = (await guest.getByTestId('more-sheet').getByTestId('room-support').innerText()).replace(/\s+/g, ' ').trim()
-  check(support.includes('support@oneinsure.com') && !support.includes('it.support'), `More sheet support line: "${support}"`)
+  check(support.includes('support@nmitd.com') && !support.includes('it.support'), `More sheet support line: "${support}"`)
   await shot(guest, 'gd06-more-sheet-support')
   await guest.keyboard.press('Escape')
   await guest.getByTestId('more-sheet').waitFor({ state: 'detached', timeout: 5000 })

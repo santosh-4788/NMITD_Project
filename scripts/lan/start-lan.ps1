@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Starts OneInsure Connect in LAN test mode on this laptop: colleagues on the same local network open
+    Starts NMITD Smart Class in LAN test mode on this laptop: colleagues on the same local network open
     https://<this-laptop-ip>:5173 (one-time certificate warning) and can sign in, schedule and join video meetings.
 
     What it does (no administrator rights needed; the firewall rules are separate: enable-lan-firewall.ps1):
@@ -36,7 +36,7 @@ $passFile = Join-Path $local 'lan-cert.pass'
 $ipsFile = Join-Path $local 'lan-cert.ips'
 if (-not (Test-Path $pfx) -or -not (Test-Path $passFile) -or ((Get-Content $ipsFile -ErrorAction SilentlyContinue) -ne ($ips -join ','))) {
     $san = (@($ips + '127.0.0.1' | ForEach-Object { "IPAddress=$_" }) + @('DNS=localhost', "DNS=$env:COMPUTERNAME")) -join '&'
-    $cert = New-SelfSignedCertificate -Subject "CN=OneInsure Connect LAN test ($env:COMPUTERNAME)" -FriendlyName 'OneInsure Connect LAN test' `
+    $cert = New-SelfSignedCertificate -Subject "CN=NMITD Smart Class LAN test ($env:COMPUTERNAME)" -FriendlyName 'NMITD Smart Class LAN test' `
         -CertStoreLocation Cert:\CurrentUser\My -KeyExportPolicy Exportable -KeyAlgorithm RSA -KeyLength 2048 -NotAfter (Get-Date).AddDays(90) `
         -TextExtension @("2.5.29.17={text}$san", '2.5.29.37={text}1.3.6.1.5.5.7.3.1')
     $pass = [Convert]::ToBase64String((1..24 | ForEach-Object { Get-Random -Maximum 256 } | ForEach-Object { [byte]$_ }))
@@ -47,10 +47,10 @@ if (-not (Test-Path $pfx) -or -not (Test-Path $passFile) -or ((Get-Content $ipsF
 }
 $pass = Get-Content $passFile -Raw
 
-# ---- 2. Stop the running localhost stack (only OneInsure Connect processes) ---------------------------------
+# ---- 2. Stop the running localhost stack (only NMITD Smart Class processes) ---------------------------------
 Get-CimInstance Win32_Process | Where-Object {
     ($_.Name -eq 'livekit-server.exe' -and $_.ExecutablePath -like "$repo\video-server\*") -or
-    ($_.Name -eq 'dotnet.exe' -and $_.CommandLine -like '*bin\Release\net10.0\OneInsure.Connect.Api.dll*') -or
+    ($_.Name -eq 'dotnet.exe' -and $_.CommandLine -like '*bin\Release\net10.0\NMITD.SmartClass.Api.dll*') -or
     # The LAN site is started with a relative path (vite.lan.config.mjs), the localhost site with the full frontend path.
     ($_.Name -eq 'node.exe' -and $_.CommandLine -match 'vite' -and ($_.CommandLine -match 'vite\.lan\.config' -or ($_.CommandLine -like "*$repo\frontend*" -and $_.CommandLine -match '--port 5173')))
 } | ForEach-Object { Write-Host "Stopping $($_.Name) ($($_.ProcessId))"; Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
@@ -69,7 +69,7 @@ $apiEnv = @{
 }
 for ($i = 0; $i -lt $origins.Count; $i++) { $apiEnv["Security__AllowedOrigins__$i"] = $origins[$i] }
 foreach ($k in $apiEnv.Keys) { [Environment]::SetEnvironmentVariable($k, $apiEnv[$k], 'Process') }
-Start-Process -FilePath $dotnet -ArgumentList 'bin\Release\net10.0\OneInsure.Connect.Api.dll' -WorkingDirectory "$repo\backend\src\OneInsure.Connect.Api" `
+Start-Process -FilePath $dotnet -ArgumentList 'bin\Release\net10.0\NMITD.SmartClass.Api.dll' -WorkingDirectory "$repo\backend\src\NMITD.SmartClass.Api" `
     -WindowStyle Hidden -RedirectStandardOutput "$logs\api-dev.log" -RedirectStandardError "$logs\api-dev.err.log" | Out-Null
 
 # ---- 5. Website (HTTPS on all interfaces) ----------------------------------------------------------------------

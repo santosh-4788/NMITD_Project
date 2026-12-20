@@ -94,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       .catch((e: unknown) => {
         if (!alive) return
-        setUnreachable(e instanceof Error && e.message ? e.message : 'Unable to reach the OneInsure Connect server.')
+        setUnreachable(e instanceof Error && e.message ? e.message : 'Unable to reach the NMITD Smart Class server.')
       })
     return () => {
       alive = false
@@ -245,7 +245,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [status, session, endSession])
 
   const value = useMemo<AuthContextValue>(
-    () => ({ user, status, signIn, signOut, can: (p) => !!user?.permissions.includes(p), expired, endReason, session, refreshSession }),
+    () => ({ user, status, signIn, signOut, can: (p) => p.split("|").some((x) => !!user?.permissions.includes(x)), expired, endReason, session, refreshSession }),
     [user, status, signIn, signOut, expired, endReason, session, refreshSession],
   )
   if (unreachable && status === 'loading') return <ServerUnavailable message={unreachable} onRetry={() => (setUnreachable(null), setAttempt((a) => a + 1))} />
@@ -263,7 +263,7 @@ function formatIst(utc: string | null) {
   return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date(utc))
 }
 
-/** "Your OneInsure Connect session will end at 11:30 PM for daily security reset." with a live countdown. */
+/** "Your NMITD Smart Class session will end at 11:30 PM for daily security reset." with a live countdown. */
 function DailyLogoutWarning({ until, test, utc }: { until: number; test: boolean; utc: string | null }) {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
@@ -277,7 +277,7 @@ function DailyLogoutWarning({ until, test, utc }: { until: number; test: boolean
     <div role="alert" data-testid="daily-logout-warning"
       className="fixed inset-x-3 top-3 z-[1000] mx-auto max-w-xl rounded-lg border border-warning/40 bg-surface px-4 py-3 text-[13.5px] leading-5 text-ink shadow-[0_12px_32px_-8px_rgb(0_0_0/0.35)]">
       <p className="font-semibold">
-        Your OneInsure Connect session will end at {formatIst(utc)} for daily security reset.{test ? ' (test)' : ''}
+        Your NMITD Smart Class session will end at {formatIst(utc)} for daily security reset.{test ? ' (test)' : ''}
       </p>
       <p className="mt-0.5 text-ink-secondary">
         Signing out in <span className="font-semibold tabular-nums text-ink">{mm}:{ss}</span>. Please save your work.
@@ -310,7 +310,7 @@ function ServerUnavailable({ message, onRetry }: { message: string; onRetry: () 
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-gradient-canvas px-6 text-center" role="alert">
       <ConnectMark size={52} />
       <div>
-        <p className="text-[17px] font-semibold text-ink">OneInsure Connect is not reachable</p>
+        <p className="text-[17px] font-semibold text-ink">NMITD Smart Class is not reachable</p>
         <p className="mt-1 max-w-md text-[13.5px] text-ink-secondary">{message}</p>
       </div>
       <button type="button" onClick={onRetry} className="inline-flex h-10 items-center rounded-md bg-brand-500 px-5 text-[14px] font-semibold text-white hover:bg-brand-700">
@@ -388,7 +388,7 @@ export function FullScreenLoader() {
         <span className="absolute inset-0 rounded-[14px] bg-brand-500/30 animate-pulse-ring" aria-hidden />
         <ConnectMark size={52} />
       </div>
-      <p className="text-[13px] font-medium text-ink-secondary">Loading OneInsure Connect…</p>
+      <p className="text-[13px] font-medium text-ink-secondary">Loading NMITD Smart Class…</p>
     </div>
   )
 }

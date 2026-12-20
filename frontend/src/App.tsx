@@ -25,11 +25,22 @@ import { JoinPage } from './pages/JoinPage'
 import { LinkJoinPage } from './pages/LinkJoinPage'
 import { AppDownloadPage } from './pages/AppDownloadPage'
 import { ScheduleMeetingPage } from './pages/meetings/MeetingForm'
-import { CustomerMeetingsPage, InternalMeetingsPage, MeetingsRoutes } from './pages/meetings/MeetingsPages'
+import { InternalMeetingsPage, MeetingsRoutes } from './pages/meetings/MeetingsPages'
 import { NotificationsPage } from './pages/notifications/NotificationsPage'
 import { ReportsPage } from './pages/reports/ReportsPage'
 import { RoomLoading } from './pages/room/RoomScreens'
 import { ErrorBoundary, PageErrorCard } from './components/ErrorBoundary'
+import { MyTimetablePage } from './pages/academic/MyTimetablePage'
+import { TimetableBuilderPage } from './pages/academic/TimetableBuilderPage'
+import { RoomsPage } from './pages/academic/RoomsPage'
+import { ModerationPage, OnlineClassesPage, SubstitutionsPage } from './pages/academic/OpsPages'
+import { AnalyticsPage, ExamsPage, MaintenancePage, NoticesPage, ResourcesPage } from './pages/academic/CampusPages'
+import { AcademicSetupPage } from './pages/academic/AcademicSetupPage'
+import AttendancePage from './pages/academic/AttendancePage'
+import ResultsPage from './pages/academic/ResultsPage'
+import VisitorsPage from './pages/academic/VisitorsPage'
+import EventsPage from './pages/academic/EventsPage'
+import PlacementsPage from './pages/academic/PlacementsPage'
 
 // Phase 4: the video room (LiveKit client + components) is a separate chunk, downloaded only when someone joins.
 const EmployeeRoomPage = lazy(() => import('./pages/room/EmployeeRoomPage'))
@@ -56,7 +67,6 @@ const builtPages: Record<string, ReactNode> = {
   '/calendar': <CalendarPage />,
   '/schedule': <ScheduleMeetingPage />,
   '/internal': <InternalMeetingsPage />,
-  '/customer-meetings': <CustomerMeetingsPage />,
   '/notifications': <NotificationsPage />,
   '/employees': <EmployeesPage />,
   '/organisation': <OrganisationPage />,
@@ -71,6 +81,23 @@ const builtPages: Record<string, ReactNode> = {
   '/my-day': chatWorkspace,
   '/tasks': chatWorkspace,
   '/notes': chatWorkspace,
+  '/my-timetable': <MyTimetablePage />,
+  '/academic/online-classes': <OnlineClassesPage />,
+  '/academic/attendance': <AttendancePage />,
+  '/academic/results': <ResultsPage />,
+  '/academic/visitors': <VisitorsPage />,
+  '/academic/events': <EventsPage />,
+  '/academic/placements': <PlacementsPage />,
+  '/academic/rooms': <RoomsPage />,
+  '/academic/substitutions': <SubstitutionsPage />,
+  '/academic/timetable': <TimetableBuilderPage />,
+  '/academic/exams': <ExamsPage />,
+  '/academic/analytics': <AnalyticsPage />,
+  '/academic/setup': <AcademicSetupPage />,
+  '/notices': <NoticesPage />,
+  '/academic/resources': <ResourcesPage />,
+  '/academic/maintenance': <MaintenancePage />,
+  '/academic/moderation': <ModerationPage />,
 }
 
 export default function App() {

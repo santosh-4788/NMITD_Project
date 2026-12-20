@@ -56,7 +56,7 @@ Environment for UAT: this laptop (`https://localhost:5173`) or LAN mode (`https:
 ## Optional meeting features: reactions, polls, private messages, whiteboard, background, noise, camera switch (13 Nov 2026, NOT deployed)
 
 **Dev verification, 13 Nov 2026:**
-- Environment: branch `feature/ai-collab-1113`. Isolated local stack: LocalDB `OneInsureVideoMeetingDB_Room` with V026, API https://localhost:7191, Vite 5175, separate LiveKit on 127.0.0.1:7890 (the live video server on 7880 was not touched).
+- Environment: branch `feature/ai-collab-1113`. Isolated local stack: LocalDB `NMITDVideoMeetingDB_Room` with V026, API https://localhost:7191, Vite 5175, separate LiveKit on 127.0.0.1:7890 (the live video server on 7880 was not touched).
 - Browser tests in Edge (headless, fake camera and microphone), `tests/e2e/room/meeting-features.mjs`: **12 passed, 1 not tested, 0 failed**.
 - Regression, existing room suite `tests/e2e/room/room.mjs`: **11/11** with all features off, and **11/11** with all features on.
 - API tests **93/93**, domain tests **18/18**.
@@ -119,12 +119,12 @@ Dev verification 3 Nov 2026: `tests/e2e/room/mobile-audit.mjs` 7/7 (Edge with ph
 | M-03 | Join a meeting on the phone (portrait) | Six large buttons fit; More shows the rest; chat and participants open full width | ✅ emulated | ⏳ |
 | M-04 | Turn the phone to landscape | Video larger, toolbar still fits | ✅ emulated | ⏳ |
 | M-05 | Guest opens a meeting link on a phone | Join page fits; waiting room; admitted into the room | ✅ emulated (IL-08) | ⏳ |
-| M-06 | Add to home screen (Android: "Install app"; iPhone: Share → Add to Home Screen) | OneInsure Connect icon; opens full screen | ⏳ needs https on a real phone | ⏳ |
+| M-06 | Add to home screen (Android: "Install app"; iPhone: Share → Add to Home Screen) | NMITD Smart Class icon; opens full screen | ⏳ needs https on a real phone | ⏳ |
 | M-07 | Present screen on a phone | Not offered (browser limitation) | ✅ | ⏳ |
 
 ## Host transfer (Phase C, part)
 
-Dev verification 5 Nov 2026: manually verified end to end with two real employee sessions on the test deployment (`https://www.oneinsure.com/meet`). No automated browser test yet (would need a two-browser-context harness).
+Dev verification 5 Nov 2026: manually verified end to end with two real employee sessions on the test deployment (`https://www.nmitd.com/meet`). No automated browser test yet (would need a two-browser-context harness).
 
 | ID | Test | Steps | Expected | Dev status | UAT |
 |---|---|---|---|---|---|
@@ -180,11 +180,11 @@ Not yet started: Admin panel SMTP/security settings screens (new surfaces), "Pri
 
 ## Logo fix, meeting-form simplification, dashboard and invite visual polish (5 Nov 2026)
 
-Dev verification 5 Nov 2026: `npm run build` clean after each change; logo path verified live (`/meet/brand/oneinsure-logo.png` → 200 `image/png`); dashboard and invite-dialog changes are visual-only (no API/data contract changes). Database `<production-db>` untouched by any of this — the category and meeting-details changes are presentation-layer only.
+Dev verification 5 Nov 2026: `npm run build` clean after each change; logo path verified live (`/meet/brand/nmitd-logo.png` → 200 `image/png`); dashboard and invite-dialog changes are visual-only (no API/data contract changes). Database `<production-db>` untouched by any of this — the category and meeting-details changes are presentation-layer only.
 
 | ID | Test | Expected | Dev status | UAT |
 |---|---|---|---|---|
-| L-01 | OneInsure logo renders | Visible and undistorted on login, sidebar footer, meeting room, invite dialog, guest/waiting pages | ✅ fixed and deployed | ⏳ |
+| L-01 | NMITD logo renders | Visible and undistorted on login, sidebar footer, meeting room, invite dialog, guest/waiting pages | ✅ fixed and deployed | ⏳ |
 | F-01 | Meeting details field | Scheduling an old meeting that had both Agenda and Description shows both combined in one "Meeting Details" box; saving writes it back without deleting either original column | ✅ code + build | ⏳ |
 | F-02 | Category picker | 5 top-level choices; choosing Internal Meeting reveals a Meeting Format selector; existing meetings keep their original category and still report correctly | ✅ code + build (no DB values changed) | ⏳ |
 | D-01 | Dashboard stat cards | Coloured accent bar and icon lift on hover, matching each card's accent colour | ✅ deployed | ⏳ |
@@ -277,7 +277,7 @@ Not done this round (flagged, not silently dropped — see PROJECT_CHECKLIST.md 
 
 Root cause first, then the approved "smallest safe change": the R2 compositor (`recording/layout/src/main.ts`) already decodes each participant's real WebRTC camera frames onto a canvas (it is not a screen capture), but that canvas was sized once at page load from a single static config value (1280×720) and never anything else — the same fixed number was then hard-coded into the FFmpeg `scale`/`pad` filter and into the verifier's hard equality check on width/height. A portrait phone camera was therefore always squeezed (cover-cropped) into a landscape frame no matter what it actually recorded. Fix, approved by the user in 7 numbered points before implementation: a one-to-one call now waits a few seconds for real camera dimensions, then locks a portrait canvas (720×1280) if either side is portrait, otherwise landscape (1280×720); a group call (3+) always stays landscape, no detection; participant tiles render contain (letterboxed), not cover (cropped), in both orientations; a mid-call device rotation is absorbed by the per-frame contain draw with no canvas resize, no recorder restart; the FFmpeg build/verify and the API's own re-verification pass were changed from a hard-coded landscape expectation to whatever dimensions the recorder actually chose for that job.
 
-Verified against real generated MP4 files (not just code review), using the existing R2 recorder proof-of-concept harness (`tests/r2-poc/harness/`) extended with a configurable synthetic camera orientation and a `rotate()` control for the mid-call test, against a local, loopback-only LiveKit instance kept separate from the live test deployment's own video server. Every scenario below ran the real `OneInsure.Connect.Recorder.exe` end to end: joined a real LiveKit room, composited real decoded video frames, encoded with FFmpeg, and verified by `MediaVerifier` before being marked `COMPLETED`.
+Verified against real generated MP4 files (not just code review), using the existing R2 recorder proof-of-concept harness (`tests/r2-poc/harness/`) extended with a configurable synthetic camera orientation and a `rotate()` control for the mid-call test, against a local, loopback-only LiveKit instance kept separate from the live test deployment's own video server. Every scenario below ran the real `NMITD.SmartClass.Recorder.exe` end to end: joined a real LiveKit room, composited real decoded video frames, encoded with FFmpeg, and verified by `MediaVerifier` before being marked `COMPLETED`.
 
 | ID | Test (spec §7) | Expected | Result | Evidence |
 |---|---|---|---|---|
@@ -293,11 +293,11 @@ Representative numbers (O6, the longest/most demanding run — rotation mid-call
 
 Not covered by this round (flagged, not silently dropped): a real mobile device's browser (only a synthetic camera of known pixel dimensions was used — sufficient to exercise the orientation-detection and contain-rendering logic itself, since both read the same WebRTC track dimensions a real phone would publish, but not a substitute for a hands-on check with an actual Android/iOS device over LAN); a 3+ participant call with a live rotation; the 30-minute soak/concurrency scenarios (T08/T09 in the main R2 report) re-run against the new orientation logic.
 
-Files changed: `recording/layout/src/main.ts` (canvas orientation decision, contain rendering, portrait-aware 2-tile grid), `backend/src/OneInsure.Connect.Recorder/{RecordingSession,Finalizer,FinalizeCommand,Program}.cs`, `backend/src/OneInsure.Connect.Domain/Recording/MediaVerifier.cs` (`ProbeVideoDimensionsAsync`), `backend/src/OneInsure.Connect.Api/Recording/RecorderWorker.cs`. No database migration, no new configuration — the orientation decision is made entirely client-side by the browser compositor at record time.
+Files changed: `recording/layout/src/main.ts` (canvas orientation decision, contain rendering, portrait-aware 2-tile grid), `backend/src/NMITD.SmartClass.Recorder/{RecordingSession,Finalizer,FinalizeCommand,Program}.cs`, `backend/src/NMITD.SmartClass.Domain/Recording/MediaVerifier.cs` (`ProbeVideoDimensionsAsync`), `backend/src/NMITD.SmartClass.Api/Recording/RecorderWorker.cs`. No database migration, no new configuration — the orientation decision is made entirely client-side by the browser compositor at record time.
 
 ## Recording, Recording Library and session bug fixes (11 Nov 2026)
 
-**Environment:** `https://www.oneinsure.com/meet` and `<production-db>` (deployed with approval).
+**Environment:** `https://www.nmitd.com/meet` and `<production-db>` (deployed with approval).
 **Evidence:**
 - `tests/e2e/live/live-verify.mjs`: results JSON and screenshots in `tests/e2e/live/results/` (not committed);
 - `dotnet test` (78 API + 18 domain tests);
@@ -338,13 +338,13 @@ Files changed: `recording/layout/src/main.ts` (canvas orientation decision, cont
 | S8 | Real 23:30 IST run | Passed | `app.AuditLog` #759: `SESSIONS_DAILY_LOGOUT` at 11 Nov 18:00:16 UTC (23:30:16 IST), 9 portal sessions ended at the cutoff | ⏳ |
 | F | Full application start-to-end (dashboard, calendar, AI/MOM, admin modules, all devices) | **Not Tested** | Not run in this round. The existing click-through suites (`tests/e2e/scenarios`) target an isolated local API, not production. | ⏳ |
 
-## Oneinsure_connect_bugs.docx — notice redesign, meeting end, late-joiner screen share, instant e-mails, Schedule page (13 Nov 2026)
+## NMITD_smart_class_bugs.docx — notice redesign, meeting end, late-joiner screen share, instant e-mails, Schedule page (13 Nov 2026)
 
-Dev verification 13 Nov 2026 in the isolated environment: Edge with fake camera/mic, separate browser process per participant, LocalDB `OneInsureVideoMeetingDB_Rec`, local LiveKit 1.13.11. API tests **92/92**. UAT: **pending**.
+Dev verification 13 Nov 2026 in the isolated environment: Edge with fake camera/mic, separate browser process per participant, LocalDB `NMITDVideoMeetingDB_Rec`, local LiveKit 1.13.11. API tests **92/92**. UAT: **pending**.
 
 | ID | Check | Result | Evidence |
 |---|---|---|---|
-| RN-01 | Customer on a phone (390×844): one card — "Meeting Recording Notice", the approved wording, "For assistance: support@oneinsure.com", ONE "OK, got it"; no placeholder, version or policy text | ✅ Passed | card 366×298 px (≤ 46% of the screen); one 332×44 px button; closes on tap |
+| RN-01 | Customer on a phone (390×844): one card — "Meeting Recording Notice", the approved wording, "For assistance: support@nmitd.com", ONE "OK, got it"; no placeholder, version or policy text | ✅ Passed | card 366×298 px (≤ 46% of the screen); one 332×44 px button; closes on tap |
 | RN-02 | Host: same card, no internal note once the wording is confirmed; acknowledgements recorded (consent rows + audit) | ✅ Passed | `EMPLOYEE:GRANTED:PLVC-NOTICE-1.0`, `CUSTOMER:GRANTED:PLVC-NOTICE-1.0`, 2 audit rows |
 | SS-01 | Customer A (desktop) presents; host sees it | ✅ Passed | 1920×1080 "Asha Customer is presenting" |
 | SS-02 | Guest B joins **on a phone-sized browser** while A presents → sees it without refresh or restart | ✅ Passed | 960×540 frames 9.6 s after opening the link; host unaffected |
@@ -372,7 +372,7 @@ Dev verification 13 Nov 2026 in the isolated environment: Edge with fake camera/
 
 ## GoodDay #14216 — PLVC recording notice not closing (13 Nov 2026)
 
-**Environment:** the isolated copy (LocalDB `OneInsureVideoMeetingDB_Rec`, isolated LiveKit, Edge headless), with Customer PLVC set to MANDATORY + NOTIFICATION_ONLY as in production.
+**Environment:** the isolated copy (LocalDB `NMITDVideoMeetingDB_Rec`, isolated LiveKit, Edge headless), with Customer PLVC set to MANDATORY + NOTIFICATION_ONLY as in production.
 
 | # | Scenario | Status | Evidence | UAT |
 |---|---|---|---|---|
@@ -385,14 +385,14 @@ Dev verification 13 Nov 2026 in the isolated environment: Edge with fake camera/
 ## Master enhancement batch — Modules 1–14 (12–13 Nov 2026)
 
 **Environment:**
-- Isolated local copy: LocalDB `OneInsureVideoMeetingDB_Rec` with V022/V023, isolated LiveKit, the real R2 recorder, Edge headless.
+- Isolated local copy: LocalDB `NMITDVideoMeetingDB_Rec` with V022/V023, isolated LiveKit, the real R2 recorder, Edge headless.
 - API tests run on throw-away LocalDB databases built from all migrations.
 
 **Deployed 13 Nov 2026 00:01 IST** (DB backup; V022/V023; API ~8 s down; website). Checked on the live site:
 - health is Healthy;
 - the bundle contains the new pages;
 - `/meet/api-docs` returns 200;
-- the OpenAPI document is served with server `https://www.oneinsure.com/meet`;
+- the OpenAPI document is served with server `https://www.nmitd.com/meet`;
 - `/meet/api/ext/v1/me` returns 401 without a key and with a bad key;
 - the admin integration API returns 401 without a session.
 
@@ -445,13 +445,13 @@ Dev verification 13 Nov 2026 in the isolated environment: Edge with fake camera/
 
 ## Mobile toolbar, support e-mail, screen-share recording orientation (12 Nov 2026)
 
-**Environment:** isolated local copy (LocalDB `OneInsureVideoMeetingDB_Rec`, isolated LiveKit on 7890, real R2 recorder, Edge headless with fake camera and screen). **Deployed 12 Nov 2026 22:59 IST** (live bundle verified). **Evidence:** `tests/e2e/recording/goodday-fixes.mjs` 8/8 (12 Nov 17:18 UTC, `results/goodday-fixes-2026-11-12T17-18-40-674Z.json`); screenshots in `results/screenshots/goodday-fixes/gd06-*.png` and `gd08-recording-frame-during-share.png`.
+**Environment:** isolated local copy (LocalDB `NMITDVideoMeetingDB_Rec`, isolated LiveKit on 7890, real R2 recorder, Edge headless with fake camera and screen). **Deployed 12 Nov 2026 22:59 IST** (live bundle verified). **Evidence:** `tests/e2e/recording/goodday-fixes.mjs` 8/8 (12 Nov 17:18 UTC, `results/goodday-fixes-2026-11-12T17-18-40-674Z.json`); screenshots in `results/screenshots/goodday-fixes/gd06-*.png` and `gd08-recording-frame-during-share.png`.
 
 | # | Scenario | Status | Evidence | UAT |
 |---|---|---|---|---|
 | T1 | Guest on a phone: the sign-in footer is not rendered in the room; no "it.support" text anywhere | Passed | GD-06: footer `display:none` | ⏳ |
 | T2 | Every control is the element under its own centre, with no horizontal overflow, the bar inside the viewport and every button ≥ 44 px, at 320×568, 360×740, 390×844, 430×932, 844×390 (phone landscape), 768×1024, 1024×768 and 1366×768 | Passed | GD-06: bar 60/62/62/62/56/68/68/68 px; smallest button 44 px (320 wide), else 46–48 px | ⏳ |
-| T3 | Phone: More sheet shows "Need help? support@oneinsure.com" | Passed | GD-06, `gd06-more-sheet-support.png` | ⏳ |
+| T3 | Phone: More sheet shows "Need help? support@nmitd.com" | Passed | GD-06, `gd06-more-sheet-support.png` | ⏳ |
 | T4 | Mic tap still toggles on a phone (control handlers unchanged) | Passed | GD-06 | ⏳ |
 | T5 | Desktop host (landscape camera) + phone guest (portrait camera); host presents → recording is landscape, screen share large with both cameras in the side strip | Passed | GD-08: 1280×720 MP4, frame checked visually | ⏳ |
 | T6 | Two phones (both portrait) → recording still portrait | Not Tested | No automated two-phone case yet; the rule is unchanged in code for this case | — |
@@ -474,7 +474,7 @@ Dev verification 13 Nov 2026 in the isolated environment: Edge with fake camera/
 
 ## GoodDay "Meet" bug batch (12 Nov 2026)
 
-**Environment:** isolated local copy (LocalDB `OneInsureVideoMeetingDB_Rec`, isolated LiveKit, real R2 recorder). **Deployed 12 Nov 2026 16:05 IST** (live bundle and recorder layout verified; health Healthy; G1–G8 marked RESOLVED in GoodDay). **Evidence:** `tests/e2e/recording/goodday-fixes.mjs` 8/8 (12 Nov 10:16 UTC); regression `consent-request.mjs` 15/15 (10:22 UTC); frontend and recorder-layout type checks clean.
+**Environment:** isolated local copy (LocalDB `NMITDVideoMeetingDB_Rec`, isolated LiveKit, real R2 recorder). **Deployed 12 Nov 2026 16:05 IST** (live bundle and recorder layout verified; health Healthy; G1–G8 marked RESOLVED in GoodDay). **Evidence:** `tests/e2e/recording/goodday-fixes.mjs` 8/8 (12 Nov 10:16 UTC); regression `consent-request.mjs` 15/15 (10:22 UTC); frontend and recorder-layout type checks clean.
 
 | # | GoodDay | Scenario | Status | Evidence | UAT |
 |---|---|---|---|---|---|
@@ -528,11 +528,11 @@ Dev verification 13 Nov 2026 in the isolated environment: Edge with fake camera/
 ## Recording consent requests — popup for every participant (12 Nov 2026)
 
 **Environment:** isolated, on the server — **not production**.
-- LocalDB `OneInsureVideoMeetingDB_Rec` with V001–V020;
+- LocalDB `NMITDVideoMeetingDB_Rec` with V001–V020;
 - API (Debug build) on `https://localhost:7192`;
 - Vite on `http://127.0.0.1:5176`;
 - a separate LiveKit 1.13.11 on loopback ports 7890–7892;
-- the real R2 recorder (`OneInsure.Connect.Recorder`, Release build) with FFmpeg.
+- the real R2 recorder (`NMITD.SmartClass.Recorder`, Release build) with FFmpeg.
 
 **Not deployed.**
 

@@ -1,4 +1,4 @@
-﻿// Live verification of the Nov 2026 recording / session fixes against a DEPLOYED OneInsure Connect (default https://www.oneinsure.com/meet).
+﻿// Live verification of the Nov 2026 recording / session fixes against a DEPLOYED NMITD Smart Class (default https://www.nmitd.com/meet).
 //
 // Uses three disposable QA accounts (host, peer = Employee role; admin = Admin role) whose shared password is read from a JSON file
 // (LIVE_SECRET = {"password": "...", "host": "...", "peer": "...", "admin": "..."}) - never from this repository - and a SQL helper
@@ -16,7 +16,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.join(HERE, 'results')
 const SHOTS = path.join(OUT, 'screenshots')
 fs.mkdirSync(SHOTS, { recursive: true })
-const WEB = (process.env.LIVE_WEB ?? 'https://www.oneinsure.com/meet').replace(/\/$/, '')
+const WEB = (process.env.LIVE_WEB ?? 'https://www.nmitd.com/meet').replace(/\/$/, '')
 const API = `${new URL(WEB).pathname.replace(/\/$/, '')}/api/v1` // same-origin path used inside the pages
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const FFPROBE = process.env.LIVE_FFPROBE ?? 'C:/ffmpeg/bin/ffprobe.exe'

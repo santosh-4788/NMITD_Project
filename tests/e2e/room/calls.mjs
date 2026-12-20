@@ -6,8 +6,8 @@ import { EMP, HOST, check, closeAll, exec, inbound, loginUI, newPage, overflowX,
 
 exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey IN ('CHAT', 'CHAT_CALLS')")
 exec("UPDATE chat.TRN_ChatCall SET [Status] = 'ENDED', EndedUtc = SYSUTCDATETIME() WHERE [Status] IN ('RINGING', 'ACTIVE')")
-exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.oneinsure.test') WHERE Email = 'tst.e1@room.oneinsure.test'")
-const THIRD = { email: 'tst.e1@room.oneinsure.test', name: 'Test Emp One' }
+exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.nmitd.test') WHERE Email = 'tst.e1@room.nmitd.test'")
+const THIRD = { email: 'tst.e1@room.nmitd.test', name: 'Test Emp One' }
 const ok = {}
 
 const hema = await newPage({ width: 1366, height: 860 })
@@ -120,13 +120,13 @@ ok.busy = ok.ring && await tc('CA-06', 'Busy: someone already in a call is not i
     await hema.getByTestId('chat-call').click()
     await esha.getByTestId('call-incoming').getByTestId('call-accept').click({ timeout: 15_000 })
     await until(async () => /\d:\d\d/.test(await status(esha)), 'not connected', 20_000)
-    const bellBefore = Number(scalar("SELECT COUNT(*) AS v FROM mtg.MeetingNotifications n JOIN auth.Users u ON u.UserId = n.RecipientUserId WHERE u.Email = 'esha.employee@room.oneinsure.test' AND n.[Type] = 'MISSED_CALL'"))
+    const bellBefore = Number(scalar("SELECT COUNT(*) AS v FROM mtg.MeetingNotifications n JOIN auth.Users u ON u.UserId = n.RecipientUserId WHERE u.Email = 'esha.employee@room.nmitd.test' AND n.[Type] = 'MISSED_CALL'"))
     await openChatWith(third, EMP.name)
     await third.getByTestId('chat-call').click()
     await until(async () => /busy/i.test(await status(third)), 'caller not told "busy"', 15_000)
     check((await esha.getByTestId('call-incoming').count()) === 0, 'busy person was rung')
     check(/\d:\d\d/.test(await status(esha)), 'busy person\'s call was interrupted')
-    await until(async () => Number(scalar("SELECT COUNT(*) AS v FROM mtg.MeetingNotifications n JOIN auth.Users u ON u.UserId = n.RecipientUserId WHERE u.Email = 'esha.employee@room.oneinsure.test' AND n.[Type] = 'MISSED_CALL'")) > bellBefore, 'no missed-call alert', 10_000)
+    await until(async () => Number(scalar("SELECT COUNT(*) AS v FROM mtg.MeetingNotifications n JOIN auth.Users u ON u.UserId = n.RecipientUserId WHERE u.Email = 'esha.employee@room.nmitd.test' AND n.[Type] = 'MISSED_CALL'")) > bellBefore, 'no missed-call alert', 10_000)
     await panel(esha).getByTestId('call-hangup').click()
     await noCall(esha)
     await noCall(hema)

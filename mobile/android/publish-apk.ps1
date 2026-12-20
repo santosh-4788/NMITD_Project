@@ -19,7 +19,7 @@ $bt = Get-ChildItem (Join-Path $sdk 'build-tools') | Sort-Object Name -Descendin
 # Refuse an unsigned / wrongly signed APK.
 $verify = & (Join-Path $bt.FullName 'apksigner.bat') verify --print-certs $apk 2>&1
 if ($LASTEXITCODE -ne 0) { throw "APK signature check failed:`n$verify" }
-if (-not ($verify -match 'CN=OneInsure Connect')) { throw "APK is not signed with the OneInsure Connect key." }
+if (-not ($verify -match 'CN=NMITD Smart Class')) { throw "APK is not signed with the NMITD Smart Class key." }
 
 $badging = & (Join-Path $bt.FullName 'aapt2.exe') dump badging $apk 2>&1 | Select-Object -First 1
 if ($badging -notmatch "versionCode='(\d+)' versionName='([^']+)'") { throw "Cannot read the version from the APK." }
@@ -27,12 +27,12 @@ $code = [int]$Matches[1]; $name = $Matches[2]
 
 $out = Join-Path $here '..\..\frontend\public\app'
 New-Item -ItemType Directory -Force $out | Out-Null
-Copy-Item $apk (Join-Path $out 'OneInsureConnect.apk') -Force
-$file = Get-Item (Join-Path $out 'OneInsureConnect.apk')
+Copy-Item $apk (Join-Path $out 'NMITDSmartClass.apk') -Force
+$file = Get-Item (Join-Path $out 'NMITDSmartClass.apk')
 $info = [ordered]@{
     versionCode = $code
     versionName = $name
-    url         = 'https://www.oneinsure.com/meet/app/OneInsureConnect.apk'
+    url         = 'https://www.nmitd.com/meet/app/NMITDSmartClass.apk'
     sizeMb      = [math]::Round($file.Length / 1MB, 1)
     sha256      = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower()
     minAndroid  = '8'

@@ -56,9 +56,9 @@ export async function run(shared) {
     return `Alert: "${await Promise.resolve('The login ID or password is incorrect.')}"; password cleared.`
   })
 
-  await tc({ id: 'AUTH-05', module: M, role: 'Employee', title: 'Unknown login gives the same message', steps: 'Sign in as nobody@e2e.oneinsure.test', expected: 'Same generic "incorrect" message (no account enumeration)' }, async () => {
+  await tc({ id: 'AUTH-05', module: M, role: 'Employee', title: 'Unknown login gives the same message', steps: 'Sign in as nobody@e2e.nmitd.test', expected: 'Same generic "incorrect" message (no account enumeration)' }, async () => {
     const s = await session()
-    await loginUI(s.page, 'nobody@e2e.oneinsure.test', 'Wrong#Password123', { expectPath: null })
+    await loginUI(s.page, 'nobody@e2e.nmitd.test', 'Wrong#Password123', { expectPath: null })
     await s.page.getByRole('alert').filter({ hasText: 'The login ID or password is incorrect.' }).waitFor()
     await s.close()
     return 'Generic message shown.'
@@ -245,11 +245,11 @@ export async function run(shared) {
     return `Invalid-link page; bogus token: "${t}".`
   })
 
-  await tc({ id: 'AUTH-16', module: M, role: 'Anonymous', title: 'Forgot password for unknown account', steps: 'Request reset for nobody@e2e.oneinsure.test', expected: 'Same "Check your email" page; nothing queued' }, async () => {
+  await tc({ id: 'AUTH-16', module: M, role: 'Anonymous', title: 'Forgot password for unknown account', steps: 'Request reset for nobody@e2e.nmitd.test', expected: 'Same "Check your email" page; nothing queued' }, async () => {
     const before = scalar(`SELECT COUNT(*) AS n FROM app.EmailOutbox`)
     const s = await session()
     await s.page.goto('/forgot-password')
-    await s.page.getByLabel('Official Email / Employee ID').fill('nobody@e2e.oneinsure.test')
+    await s.page.getByLabel('Official Email / Employee ID').fill('nobody@e2e.nmitd.test')
     await s.page.getByRole('button', { name: 'Send reset link' }).click()
     await s.page.getByRole('heading', { name: 'Check your email' }).waitFor()
     const after = scalar(`SELECT COUNT(*) AS n FROM app.EmailOutbox`)

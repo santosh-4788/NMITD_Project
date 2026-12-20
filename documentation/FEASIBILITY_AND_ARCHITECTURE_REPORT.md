@@ -1,9 +1,9 @@
-# OneInsure Connect — Feasibility, Architecture & Phase 1 Report
+# NMITD Smart Class — Feasibility, Architecture & Phase 1 Report
 
-**Product:** OneInsure Connect — *Connect. Collaborate. Grow.*
+**Product:** NMITD Smart Class — *Connect. Collaborate. Grow.*
 **Document status:** Phase 1 deliverable, for review. **No production claims are made here.**
 **Date:** 30 Oct 2026
-**Source specification:** `OneInsure_Video_Meeting_System_Implementation_Plan_Preview.pdf` (33 pages, read in full; the file is not modified) plus the OneInsure Connect requirements prompt.
+**Source specification:** `NMITD_Video_Meeting_System_Implementation_Plan_Preview.pdf` (33 pages, read in full; the file is not modified) plus the NMITD Smart Class requirements prompt.
 
 Related deliverables:
 
@@ -24,7 +24,7 @@ The architecture below is buildable **except recording**, which has a real Windo
 | # | Decision | Default I will use | Blocking? |
 |---|---|---|---|
 | D1 | **Recording engine**: official LiveKit Egress needs Linux. Choose: (R1) one Ubuntu server/VM for Egress, as in the BRD, **or** (R2) a Windows-native recorder that I build and prove in Spike S2 | R2 with a time-boxed spike. R1 is the fallback if S2 fails | ⛔ Phase 4 |
-| D2 | Public hostname for customers: BRD uses `*.oneinsure.in`, you referenced `oneinsure.com` | `connect.oneinsure.in` / `livekit-connect.oneinsure.in`, **please confirm** | ⛔ Deployment |
+| D2 | Public hostname for customers: BRD uses `*.nmitd.in`, you referenced `nmitd.com` | `connect.nmitd.in` / `livekit-connect.nmitd.in`, **please confirm** | ⛔ Deployment |
 | D3 | Public IP, NAT and firewall approval for the media ports (BRD risk, still open) | UDP 7882 (mux) + TCP 7881 + TURN/TLS 5349 + 443 | ⛔ Customer access |
 | D4 | Backend runtime: **.NET 10 LTS** (support until Nov 2028). .NET 8 and 9 on this PC both reach end of support on **10 Nov 2026** | Install .NET 10 SDK | No |
 | D5 | Recording encryption at rest: BitLocker volume + NTFS ACLs, optionally plus app-level AES-256-GCM per file | BitLocker + ACL. App-level encryption is optional | No |
@@ -60,13 +60,13 @@ The architecture below is buildable **except recording**, which has a real Windo
 
 | # | BRD says | New requirement says | Resolution |
 |---|---|---|---|
-| C1 | Integrate into Prarambh; reuse Prarambh login, sessions, employee/customer/policy masters (p.2, 3, 16, 21, 24) | Fully independent application with its own auth, masters and database. Prarambh only as an optional future integration | **New requirement wins.** OneInsure Connect has its own Users, Employees, Customers (with policy/reference fields) in `OneInsureVideoMeetingDB`. Prarambh integration becomes documented REST APIs + optional SSO (Phase 7). The Prarambh DB is never queried. |
+| C1 | Integrate into Prarambh; reuse Prarambh login, sessions, employee/customer/policy masters (p.2, 3, 16, 21, 24) | Fully independent application with its own auth, masters and database. Prarambh only as an optional future integration | **New requirement wins.** NMITD Smart Class has its own Users, Employees, Customers (with policy/reference fields) in `NMITDVideoMeetingDB`. Prarambh integration becomes documented REST APIs + optional SSO (Phase 7). The Prarambh DB is never queried. |
 | C2 | Media, Egress and MinIO on **dedicated Ubuntu servers**; Docker Compose layout (p.2, 18) | No Linux/WSL/VM/Docker Desktop without approval; Windows Server 2019 is the target | LiveKit server runs **natively on Windows** (verified: official `windows_amd64` build). **Egress cannot** (see C.2). → Decision **D1** |
 | C3 | MinIO S3 object storage for recordings (p.3, 19) | Windows NTFS storage | **NTFS.** Also, the MinIO GitHub repository is now **archived** (verified 30 Oct 2026), so it should not be adopted anyway. |
 | C4 | Redis for the Egress queue (p.8, 10) | Redis "or a suitable open-source alternative" | **No Redis in phase 1.** A single LiveKit node does not need Redis, and our job queues live in SQL Server. If multi-node LiveKit is needed later, Microsoft Garnet (MIT, native Windows) is the candidate, subject to a compatibility test. |
 | C5 | Fixed reminders: 24 h, 1 h, 10 min (p.23) | Default 10 min; options 5/10/15/30/custom | Multiple reminders per meeting. Default **10 min**. Admin setting "customer meeting reminder set" pre-fills 24 h + 1 h + 10 min for PLVC. |
 | C6 | Table names prefixed `VM_` (p.11–13) | Suggested names (`Meetings`, `MeetingRecordings`, …) | Use the new names. BRD columns are mapped in [DATABASE_DESIGN.md](DATABASE_DESIGN.md) §3. |
-| C7 | Domains `*.oneinsure.in` (p.9) | User referenced oneinsure.com | → Decision **D2** |
+| C7 | Domains `*.nmitd.in` (p.9) | User referenced nmitd.com | → Decision **D2** |
 | C8 | Portal on ASP.NET MVC + separate Node/TS API (p.10, 15) | ASP.NET Core **or** Node.js | **One ASP.NET Core API** (fits IIS and Windows Services natively, and the team's existing .NET skills). LiveKit has no official .NET server SDK. Its server API is Twirp (HTTP+JSON) and tokens are standard JWTs, so a thin typed client (~300 lines) is enough. |
 
 ### A.3 Gaps: missing in the BRD, added now
@@ -166,14 +166,14 @@ LiveKit Egress composites a room by launching headless Chrome into a **virtual X
                         │  │     • Reports/Export      • Admin/Audit                      │
                         │  │     • LiveKit token issue + Twirp client + webhook receiver  │
                         │  ├─ connect.<domain>/hubs  SignalR (notifications, waiting room)│
-                        │  └─ Windows Service: OneInsure.Connect.Worker                   │
+                        │  └─ Windows Service: NMITD.SmartClass.Worker                   │
                         │        reminders • email outbox (SMTP) • recording reconcile    │
                         │        retention/purge • attendance rollup • health probes      │
                         └───────────┬───────────────────────────────┬────────────────────┘
                                     │ TDS/TLS                        │ HTTPS (Twirp), webhooks
                         ┌───────────▼──────────┐       ┌────────────▼───────────────────────┐
                         │ SQL Server (existing)│       │ WINDOWS SERVER B — Media            │
-                        │ OneInsureVideoMeeting│       │  LiveKit Server (WinSW service)     │
+                        │ NMITDVideoMeeting│       │  LiveKit Server (WinSW service)     │
                         │ DB (dedicated login) │       │  • WSS 7880 behind IIS/ARR :443     │
                         └──────────────────────┘       │  • RTC TCP 7881, UDP 7882 (mux)     │
                                                        │  • Embedded TURN 3478/UDP, 5349/TLS │
@@ -181,7 +181,7 @@ LiveKit Egress composites a room by launching headless Chrome into a **virtual X
                                                                     │ WebRTC (hidden participant)
                                                        ┌────────────▼───────────────────────┐
                                                        │ WINDOWS SERVER C — Recording (R2)   │
-                                                       │  OneInsure.Connect.Recorder service │
+                                                       │  NMITD.SmartClass.Recorder service │
                                                        │  Playwright Chromium ×N → WebM spool│
                                                        │  FFmpeg → MP4 → verify → NTFS store │
                                                        │  R:\Recordings (BitLocker, ACL)     │
@@ -215,9 +215,9 @@ For the pilot, A+B can share one host; C should be separate because of CPU load.
 ### D.4 Repository layout
 
 ```
-OneInsure Connect/
+NMITD Smart Class/
   frontend/                 React SPA (design system, pages)
-  backend/                  OneInsure.Connect.sln
+  backend/                  NMITD.SmartClass.sln
     src/Api  src/Domain  src/Infrastructure  src/Worker  src/Recorder  src/LiveKit
     tests/
   database/                 migrations, seed (reference data only), stored procs
@@ -226,7 +226,7 @@ OneInsure Connect/
   deployment/windows/{scripts,configuration}
   documentation/            all *.md deliverables
   tests/                    e2e (Playwright), load (k6 + LiveKit CLI load-tester)
-  assets/logo/{connect,oneinsure}
+  assets/logo/{connect,nmitd}
   logs/ backups/            (git-ignored)
 ```
 

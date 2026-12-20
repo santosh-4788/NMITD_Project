@@ -30,7 +30,7 @@ export async function copyText(text: string) {
 }
 
 function invitationText(title: string, url: string) {
-  return `You are invited to a OneInsure Connect meeting: ${title}\n\nJoin from your browser (no app or account needed):\n${url}\n\nThe host lets you in from the waiting room.`
+  return `You are invited to a NMITD Smart Class meeting: ${title}\n\nJoin from your browser (no app or account needed):\n${url}\n\nThe host lets you in from the waiting room.`
 }
 
 /** The link with Copy, E-mail and (where the device supports it) Share; optional Replace / Withdraw for hosts. */
@@ -213,7 +213,7 @@ export function ShareLinkDialog({ open, onClose, meetingId, title, customer, gue
       ) : showGeneral ? (
         <div className="flex flex-col gap-2 border-t border-line pt-3" data-testid="general-link-section">
           <p className="text-[13px] font-semibold text-ink">Invite someone else</p>
-          <p className="text-[12px] text-ink-secondary">For a colleague or an extra person. Not for the customer: anyone using this link waits until you let them in.</p>
+          <p className="text-[12px] text-ink-secondary">For a colleague or an extra person. Anyone using this link waits until you let them in.</p>
           <LinkBody meetingId={meetingId} title={title} active={open} />
         </div>
       ) : (

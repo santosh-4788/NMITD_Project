@@ -16,12 +16,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots')
 const WEB = process.env.ROOM_WEB ?? 'http://127.0.0.1:5175'
-const DB = process.env.ROOM_DB ?? 'OneInsureVideoMeetingDB_Room'
+const DB = process.env.ROOM_DB ?? 'NMITDVideoMeetingDB_Room'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const PASSWORD = 'Room!Strong#Pass2026' // local test database only (scripts/setup-room-db.ps1)
-const ADMIN = 'superadmin@room.oneinsure.test'
-const HOST = 'hema.host@room.oneinsure.test'
-const EMP = 'esha.employee@room.oneinsure.test'
+const ADMIN = 'superadmin@room.nmitd.test'
+const HOST = 'hema.host@room.nmitd.test'
+const EMP = 'esha.employee@room.nmitd.test'
 const HINDI = 'ग्राहक को सोमवार तक पॉलिसी दस्तावेज़ भेजें'
 
 if (!/_Room$/.test(DB)) throw new Error('Only a database whose name ends in _Room may be used.')

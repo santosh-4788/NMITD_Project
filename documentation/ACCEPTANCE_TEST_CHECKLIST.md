@@ -1,4 +1,4 @@
-# OneInsure Connect: User Acceptance Test Checklist
+# NMITD Smart Class: User Acceptance Test Checklist
 
 **Environment:** localhost. Website http://localhost:5173, API https://localhost:7180, database `<production-db>`, LiveKit on this laptop.
 **Browsers:** Microsoft Edge and Google Chrome on Windows. Firefox and Safari are not yet verified.

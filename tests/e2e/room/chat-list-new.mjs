@@ -15,7 +15,7 @@ const CASES = [
 ]
 // Colleagues who have never exchanged a message with Esha (a different one for each device).
 const fresh = sql(`SELECT TOP 2 u.Email AS email, e.DisplayName AS name FROM auth.Users u JOIN org.Employees e ON e.EmployeeId = u.EmployeeId AND e.IsActive = 1
-  WHERE u.IsActive = 1 AND u.Email LIKE '%@room.oneinsure.test' AND u.Email <> '${EMP.email}' AND e.DisplayName NOT LIKE '%[^A-Za-z ]%'
+  WHERE u.IsActive = 1 AND u.Email LIKE '%@room.nmitd.test' AND u.Email <> '${EMP.email}' AND e.DisplayName NOT LIKE '%[^A-Za-z ]%'
     AND NOT EXISTS (SELECT 1 FROM chat.TRN_ChatConversation c WHERE c.[Type] = 'DIRECT' AND c.LastMessageId IS NOT NULL
       AND c.DirectKey IN (CONCAT(u.UserId, ':', (SELECT UserId FROM auth.Users WHERE Email = '${EMP.email}')), CONCAT((SELECT UserId FROM auth.Users WHERE Email = '${EMP.email}'), ':', u.UserId)))
     AND (SELECT COUNT(*) FROM org.Employees x WHERE x.DisplayName = e.DisplayName) = 1

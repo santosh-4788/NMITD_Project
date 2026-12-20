@@ -32,10 +32,10 @@ export function ApiDocsPage() {
     <div className="flex flex-col gap-5" data-testid="api-docs-page">
       <PageHeader
         title="API Documentation"
-        description="Everything another portal needs to create OneInsure Connect meetings, share the links, follow the meeting and collect the report and recordings — from its own interface."
+        description="Everything another portal needs to create NMITD Smart Class meetings, share the links, follow the meeting and collect the report and recordings — from its own interface."
         actions={
           <>
-            <a className={buttonClass({ variant: 'secondary' })} href={OPENAPI_URL} download="oneinsure-connect-openapi-v1.json" data-testid="download-openapi">
+            <a className={buttonClass({ variant: 'secondary' })} href={OPENAPI_URL} download="nmitd-smart-class-openapi-v1.json" data-testid="download-openapi">
               <Download className="size-4" /> Download OpenAPI (JSON)
             </a>
             <CopyButton text={baseUrl} label="Copy base URL" size="md" />

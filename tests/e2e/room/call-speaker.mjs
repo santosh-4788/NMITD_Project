@@ -7,7 +7,7 @@ import { EMP, HOST, check, closeAll, exec, loginUI, newPage, sleep, until } from
 exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey IN ('CHAT', 'CHAT_CALLS')")
 exec("UPDATE chat.TRN_ChatCall SET [Status] = 'ENDED', EndedUtc = SYSUTCDATETIME() WHERE [Status] IN ('RINGING', 'ACTIVE')")
 const SHOT = process.env.SHOTDIR || 'results'
-const AND = 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 OneInsureConnectApp/1.2.2'
+const AND = 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 NMITDSmartClassApp/1.2.2'
 const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
 const hema = await newPage({ width: 1366, height: 860 }); await loginUI(hema, HOST.email)
 const st = (p) => p.getByTestId('call-panel').getByTestId('call-status').innerText()

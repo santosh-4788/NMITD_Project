@@ -1,6 +1,6 @@
 // Admin → Users & roles: an account for someone who is not yet in the employee master is created WITH an employee record
 // ("Add new employee" inside Create user / Link to employee), so new users never end up without a calendar or scheduling.
-// Isolated environment ONLY: LocalDB OneInsureVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176.
+// Isolated environment ONLY: LocalDB NMITDVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176.
 // Run:  cd tests\e2e; node recording\user-employee-link.mjs
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -11,10 +11,10 @@ import { chromium } from 'playwright-core'
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const SHOTS = path.join(HERE, 'results', 'screenshots', 'user-employee-link')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const SUPER = 'superadmin@rec.oneinsure.test'
+const SUPER = 'superadmin@rec.nmitd.test'
 if (!/_Rec$/.test(DB) || !/^http:\/\/(127\.0\.0\.1|localhost):/.test(WEB)) throw new Error('Isolated environment only.')
 fs.mkdirSync(SHOTS, { recursive: true })
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
@@ -50,7 +50,7 @@ async function fillEmployee(dialog, code, first, email) {
 }
 
 await tc('UE-01', 'Create user → "Add new employee" → the account is created linked to the new employee', async () => {
-  const email = `neha.new${stamp}@rec.oneinsure.test`
+  const email = `neha.new${stamp}@rec.nmitd.test`
   await page.goto('/admin')
   await page.getByRole('button', { name: 'Create user' }).click()
   const create = page.getByRole('dialog', { name: 'Create user account' })
@@ -82,7 +82,7 @@ await tc('UE-02', 'E-mail only shows the warning that such accounts cannot sched
 })
 
 await tc('UE-03', 'Existing unlinked account → Link to employee → "Add new employee" (e-mail prefilled) → linked', async () => {
-  const email = `harsh${stamp}@rec.oneinsure.test`
+  const email = `harsh${stamp}@rec.nmitd.test`
   // An unlinked account, as on production.
   const api = await page.evaluate(async (email) => {
     const xsrf = decodeURIComponent((document.cookie.split('; ').find((c) => c.startsWith('XSRF-TOKEN=')) ?? '').split('=')[1] ?? '')

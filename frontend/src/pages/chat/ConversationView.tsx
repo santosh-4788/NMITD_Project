@@ -29,6 +29,8 @@ import { PinnedBar } from './advanced/PinnedBar'
 import { ScheduleSheet, ScheduledListSheet } from './advanced/Scheduled'
 import { usePhone } from './usePhone'
 import { iosDownload } from './saveFile'
+import { acadApi, type ClassInvite, type OnlineClassStatus } from '../../api/academic'
+import { Flag, MonitorPlay } from 'lucide-react'
 
 const FollowUpSheet = lazy(() => import('./work/FollowUp'))
 
@@ -822,6 +824,12 @@ export function ConversationView({
                       meName={chat.status?.enabled ? chat.status.me.name : null}
                       onSave={advancedOn && !m.local && !m.deleted && m.kind !== 'SYSTEM' ? () => (setSelected(null), void advApi.save(m.id, !m.saved).then((x) => setMessages((list) => merge(list, [{ ...x, saved: !m.saved }])), (e) => toast.error(errorMessage(e, 'That did not work.')))) : undefined}
                       onPin={advancedOn && !m.local && !m.deleted && m.kind !== 'SYSTEM' ? () => (setSelected(null), void advApi.pinMessage(m.id, !m.pinned).then((x) => setMessages((list) => merge(list, [{ ...x, pinned: !m.pinned, saved: m.saved }])), (e) => toast.error(errorMessage(e, 'That did not work.')))) : undefined}
+                      onReport={isGroup && !m.local && !m.deleted && m.senderId !== meId && m.kind !== 'SYSTEM' && m.kind !== 'INVITE' ? () => {
+                        setSelected(null)
+                        const reason = window.prompt('Why are you reporting this message? (moderators will review it)')?.trim()
+                        if (!reason) return
+                        void acadApi.reportMessage(m.id, reason).then(() => toast.success('Reported to the moderators'), (e) => toast.error(errorMessage(e, 'Could not report the message.')))
+                      } : undefined}
                       onFollowUp={tasksOn && !m.local && !m.deleted ? () => (setSelected(null), setFollowUp({ kind: 'message', messageId: m.id, conversationId: id, title: m.body ?? m.file?.name ?? 'Message', senderName: m.senderId === meId ? 'You' : m.senderName })) : undefined}
                     />
                   </Fragment>
@@ -1133,7 +1141,7 @@ function fileIcon(category: string) {
 
 function MessageRow({
   m, mine, isGroup, groupedWithPrev, groupedWithNext, phone, fresh, tick, highlighted, selected, reacting, meId,
-  onSelect, onReact, onOpenReactions, onCloseReactions, onReply, onCopy, onForward, onEdit, onDelete, onRetry, onDiscard, onJumpToReply, onOpenImage, onFollowUp, onSave, onPin, meName, receipt, onCallBack,
+  onSelect, onReact, onOpenReactions, onCloseReactions, onReply, onCopy, onForward, onEdit, onDelete, onRetry, onDiscard, onJumpToReply, onOpenImage, onFollowUp, onSave, onPin, onReport, meName, receipt, onCallBack,
 }: {
   m: ViewMessage
   mine: boolean
@@ -1163,6 +1171,8 @@ function MessageRow({
   onFollowUp?: () => void
   onSave?: () => void
   onPin?: () => void
+  /** Group chats only: report the message to the moderators. */
+  onReport?: () => void
   meName?: string | null
   receipt?: { tone: 'read' | 'delivered' | 'sent'; text: string } | null
   /** Direct chat with calls on: a missed / unanswered call line gets a Call back button (24 Nov 2026). */
@@ -1180,6 +1190,7 @@ function MessageRow({
         )}
       </div>
     )
+  if (m.kind === 'INVITE' && !m.deleted) return <InviteCard m={m} />
   const f = m.file
   const showActions = !m.deleted && !m.local
   const imageOnly = !!f && f.category === 'IMAGE' && f.status === 'CLEAN' && !m.body && !m.replyTo && !m.forwarded && !m.deleted
@@ -1318,6 +1329,7 @@ function MessageRow({
             {onPin && <ActionButton label={m.pinned ? 'Unpin' : 'Pin'} onClick={onPin}>{m.pinned ? <PinOff className="size-4" /> : <Pin className="size-4" />}</ActionButton>}
             {onFollowUp && <ActionButton label="Create task or reminder" onClick={onFollowUp}><ListTodo className="size-4" /></ActionButton>}
             {onEdit && <ActionButton label="Edit" onClick={onEdit}><Pencil className="size-4" /></ActionButton>}
+            {onReport && <ActionButton label="Report" onClick={onReport}><Flag className="size-4" /></ActionButton>}
             {onDelete && <ActionButton label="Delete for everyone" onClick={onDelete} danger><Trash2 className="size-4" /></ActionButton>}
           </div>
         )}
@@ -1382,6 +1394,7 @@ function MessageRow({
                   {onPin && <SheetItem label={m.pinned ? 'Unpin' : 'Pin'} icon={m.pinned ? <PinOff className="size-5" /> : <Pin className="size-5" />} onClick={onPin} />}
                   {onFollowUp && <SheetItem label="Create task or reminder" icon={<ListTodo className="size-5" />} onClick={onFollowUp} />}
                   {onEdit && <SheetItem label="Edit" icon={<Pencil className="size-5" />} onClick={onEdit} />}
+                  {onReport && <SheetItem label="Report" icon={<Flag className="size-5" />} onClick={onReport} />}
                   {onDelete && <SheetItem label="Delete for everyone" icon={<Trash2 className="size-5" />} onClick={onDelete} danger />}
                 </div>
                 <div className="ios-sheet-group">
@@ -1609,5 +1622,42 @@ function ChatImage({ src, alt }: { src: string; alt: string }) {
       className={cn('max-h-[300px] max-w-[min(260px,100%)] object-cover', !loaded && 'h-[180px] w-[240px] max-w-full animate-pulse bg-[var(--ios-gray5)]')}
       data-testid="chat-image"
     />
+  )
+}
+
+/** Online class invitation posted by the timetable module: no code or link in the message; the live state comes from the server. */
+function InviteCard({ m }: { m: ViewMessage }) {
+  const navigate = useNavigate()
+  const invite = useMemo(() => { try { return JSON.parse(m.body ?? '') as ClassInvite } catch { return null } }, [m.body])
+  const [st, setSt] = useState<OnlineClassStatus | null>(null)
+  const [gone, setGone] = useState(false)
+  useEffect(() => {
+    if (!invite?.onlineClassId) return
+    let live = true
+    const load = () => acadApi.onlineClass(invite.onlineClassId).then((x) => live && setSt(x), () => live && setGone(true))
+    void load()
+    const t = window.setInterval(load, 60_000)
+    return () => { live = false; window.clearInterval(t) }
+  }, [invite?.onlineClassId])
+  if (!invite) return null
+  const fmt = (u: string) => parseUtc(u).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+  const state = gone ? 'UNAVAILABLE' : st?.state ?? '…'
+  return (
+    <div className="my-3 flex justify-center" data-seq={m.seq} data-testid="chat-invite">
+      <div className="w-full max-w-sm rounded-2xl border border-[var(--ios-separator,#ddd)] bg-[var(--ios-bg2,#fff)] p-4 shadow-sm">
+        <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ios-blue,#0a84ff)]"><MonitorPlay className="size-4" /> Online class</div>
+        <p className="mt-1 text-[15px] font-semibold">{invite.title}</p>
+        <p className="text-[13px] text-[var(--ios-gray)]">{[invite.subject, invite.division, invite.faculty].filter(Boolean).join(' · ')}</p>
+        <p className="mt-1 text-[13px]">{fmt(invite.startUtc)} – {parseUtc(invite.endUtc).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <span className="rounded-full bg-[var(--ios-gray5,#eee)] px-2 py-0.5 text-[11px] font-semibold">{state}</span>
+          {st?.canJoin && (
+            <button type="button" onClick={() => navigate(`/meetings/${st.meetingId}/room`)} className="inline-flex items-center gap-1 rounded-full bg-[var(--ios-green,#34c759)] px-3 py-1 text-[13px] font-semibold text-white active:opacity-70" data-testid="chat-invite-join">
+              <Video className="size-3.5" /> {st.isHost ? 'Start class' : 'Join class'}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
   )
 }

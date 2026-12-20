@@ -92,7 +92,7 @@ export function ConsentPopup({
             <div className="h-[3px] w-full bg-gradient-to-r from-[#EF4444]/0 via-[#EF4444]/80 to-[#22D3EE]/0" aria-hidden />
             <div className="flex flex-col gap-4 p-5 sm:p-6">
               <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                <ConnectMark size={16} /> OneInsure Connect
+                <ConnectMark size={16} /> NMITD Smart Class
               </div>
               <div className="flex items-start gap-3.5">
                 <RecIcon />

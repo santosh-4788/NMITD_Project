@@ -334,7 +334,7 @@ function BackgroundCallKeeper({ title }: { title: string }) {
     const ms = (navigator as Navigator & { mediaSession?: MediaSession }).mediaSession
     if (!ms) return
     try {
-      ms.metadata = new MediaMetadata({ title, artist: 'OneInsure Connect - call in progress' })
+      ms.metadata = new MediaMetadata({ title, artist: 'NMITD Smart Class - call in progress' })
       ms.playbackState = 'playing'
     } catch {
       /* not supported */

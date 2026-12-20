@@ -1,4 +1,4 @@
-# Software Licences — OneInsure Connect
+# Software Licences — NMITD Smart Class
 
 Licences were verified against each project's source repository (GitHub licence metadata and licence files) on **30 Oct 2026**. Re-verify when pinning versions. **Status:** ✅ selected · 🧪 selected pending a spike · ❌ rejected.
 
@@ -77,8 +77,8 @@ Intended use: internal enterprise production, self-hosted, **not redistributed**
 
 | Asset | Licence / ownership | Notes |
 |---|---|---|
-| OneInsure Connect logo (`assets/logo/connect/`, `frontend/src/components/brand/`) | Original work created for this project | |
-| OneInsure corporate logo (`assets/logo/oneinsure/`) | OneInsure trademark, from oneinsure.com | Used by OneInsure for its own internal product |
+| NMITD Smart Class logo (`assets/logo/connect/`, `frontend/src/components/brand/`) | Original work created for this project | |
+| NMITD corporate logo (`assets/logo/nmitd/`) | NMITD trademark, from nmitd.com | Used by NMITD for its own internal product |
 | Icons | Lucide (ISC) | |
 | Illustrations / animations | Original inline SVG + CSS | No Lottie or third-party assets used yet |
 | Font | Plus Jakarta Sans, SIL OFL-1.1 | |

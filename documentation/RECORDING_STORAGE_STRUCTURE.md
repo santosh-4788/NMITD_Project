@@ -1,6 +1,6 @@
 # Recording storage structure
 
-**Audience:** OneInsure Connect operators and developers. **In effect from:** 13 Nov 2026 (deployment of the 12–13 Nov batch).
+**Audience:** NMITD Smart Class operators and developers. **In effect from:** 13 Nov 2026 (deployment of the 12–13 Nov batch).
 
 ## Layout (new recordings)
 
@@ -23,9 +23,9 @@ The library root is `Recording:StorageRoot` in `deploy\api\appsettings.Productio
 | Collisions | If the name exists on disk, as a `.partial` file, or in `rec.MeetingRecordings.StorageKey` (unique index), a `-2`, `-3`, … suffix is added. |
 | Never in a name | Customer or participant names, e-mail addresses |
 
-Code: `backend/src/OneInsure.Connect.Api/Recording/RecordingStorageKeys.cs`, called from `RecorderWorker` when the verified MP4 is moved into the library.
+Code: `backend/src/NMITD.SmartClass.Api/Recording/RecordingStorageKeys.cs`, called from `RecorderWorker` when the verified MP4 is moved into the library.
 
-The MP4's own metadata carries the same identity: title `<PrarambhMainId>-<MeetingCode>` (PLVC) or `<MeetingCode>`, and comment `OneInsure Connect meeting <code>; Prarambh Main ID <id>`.
+The MP4's own metadata carries the same identity: title `<PrarambhMainId>-<MeetingCode>` (PLVC) or `<MeetingCode>`, and comment `NMITD Smart Class meeting <code>; Prarambh Main ID <id>`.
 
 ## Database
 

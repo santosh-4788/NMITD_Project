@@ -11,7 +11,7 @@ import { AccessToken, RoomServiceClient } from 'livekit-server-sdk'
 const run = promisify(execFile)
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 export const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
-export const RECORDER_EXE = process.env.OIC_RECORDER_EXE ?? path.join(ROOT, 'backend/src/OneInsure.Connect.Recorder/bin/Release/net10.0/OneInsure.Connect.Recorder.exe')
+export const RECORDER_EXE = process.env.OIC_RECORDER_EXE ?? path.join(ROOT, 'backend/src/NMITD.SmartClass.Recorder/bin/Release/net10.0/NMITD.SmartClass.Recorder.exe')
 export const SPOOL = path.join(ROOT, 'recording/spool')
 // Real FFmpeg binaries (the PATH entry on this PC is a Chocolatey shim, which hides FFmpeg's CPU usage).
 export const FFMPEG_DIR = process.env.OIC_FFMPEG_DIR ?? 'C:/ffmpeg/ffmpeg-7.1.1-essentials_build/bin'
@@ -190,7 +190,7 @@ export async function killRecorderBrowser(jobId) {
 
 /** Listening sockets owned by recorder-related processes (should be none). */
 export async function recorderListeningPorts() {
-  const ps = `$ids = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'OneInsure.Connect.Recorder.exe' -or $_.CommandLine -like '*oic-rec-*' } | ForEach-Object { $_.ProcessId }); netstat -ano | Select-String 'LISTENING' | Where-Object { $ids -contains [int](($_ -split '\\s+')[-1]) } | ForEach-Object { $_.Line.Trim() }`
+  const ps = `$ids = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'NMITD.SmartClass.Recorder.exe' -or $_.CommandLine -like '*oic-rec-*' } | ForEach-Object { $_.ProcessId }); netstat -ano | Select-String 'LISTENING' | Where-Object { $ids -contains [int](($_ -split '\\s+')[-1]) } | ForEach-Object { $_.Line.Trim() }`
   const { stdout } = await run('powershell', ['-NoProfile', '-Command', ps])
   return stdout.split(/\r?\n/).filter(Boolean)
 }

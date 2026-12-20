@@ -14,6 +14,7 @@ type Banner = { key: string; conversationId: string; senderId: string | null; se
 
 /** What the banner says about a message (text, or the file's name). */
 function preview(m: ChatMessage) {
+  if (m.kind === 'INVITE') return { text: '📅 Online class invitation', file: false }
   if (m.file) return { text: m.body?.trim() || m.file.name || 'File', file: true }
   return { text: (m.body ?? '').replace(/\s+/g, ' ').trim() || 'New message', file: false }
 }

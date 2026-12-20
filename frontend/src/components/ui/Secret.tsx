@@ -97,7 +97,7 @@ export function OneTimePassword({ value, account }: { value: string; account?: s
 /** The 10 recovery codes in a two-column grid with copy and download. */
 export function RecoveryCodeList({ codes, className }: { codes: string[]; className?: string }) {
   const text = [
-    'OneInsure Connect: two-factor authentication recovery codes',
+    'NMITD Smart Class: two-factor authentication recovery codes',
     `Generated: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST`,
     'Each code can be used once. Keep them somewhere safe.',
     '',
@@ -116,7 +116,7 @@ export function RecoveryCodeList({ codes, className }: { codes: string[]; classN
       </ol>
       <div className="flex flex-wrap gap-2">
         <CopyButton text={codes.join('\n')} label="Copy codes" />
-        <DownloadButton filename="oneinsure-connect-recovery-codes.txt" text={text} />
+        <DownloadButton filename="nmitd-smart-class-recovery-codes.txt" text={text} />
       </div>
     </div>
   )

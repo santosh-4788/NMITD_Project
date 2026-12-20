@@ -38,7 +38,7 @@ export async function run() {
     const notice = await text(page.getByRole('status').filter({ hasText: 'not linked to an employee record' }))
     check(notice.includes('Administration → Users & roles'), `notice "${notice}"`)
     await fresh()
-    check((await text(userRow('superadmin@e2e.oneinsure.test'))).includes('No employee link'), 'no "No employee link" badge')
+    check((await text(userRow('superadmin@e2e.nmitd.test'))).includes('No employee link'), 'no "No employee link" badge')
     return `Notice: "${notice.slice(0, 140)}…"; badge shown.`
   })
 
@@ -138,7 +138,7 @@ export async function run() {
     await d.getByLabel('E-mail address').fill('svc.account@')
     await d.getByRole('button', { name: 'Create account' }).click()
     await d.getByText('Enter a valid e-mail address.').waitFor()
-    await d.getByLabel('E-mail address').fill('svc.account@e2e.oneinsure.test')
+    await d.getByLabel('E-mail address').fill('svc.account@e2e.nmitd.test')
     await d.getByRole('button', { name: 'Create account' }).click()
     const done = page.getByRole('dialog', { name: 'User account created' })
     const pw = (await done.getByLabel('One-time password').innerText()).trim()
@@ -148,7 +148,7 @@ export async function run() {
     check((await text(page.locator('tbody tr').first())).includes('Must change password'), 'new account not flagged "Must change password"')
     // The one-time password works once and forces a change.
     const u = await session()
-    await loginUI(u.page, 'svc.account@e2e.oneinsure.test', pw, { expectPath: /change-password/ })
+    await loginUI(u.page, 'svc.account@e2e.nmitd.test', pw, { expectPath: /change-password/ })
     await u.close()
     return `Validation OK; duplicate: "${dup}"; e-mail account created, flagged, one-time password leads to forced change.`
   })
@@ -292,7 +292,7 @@ export async function run() {
     const a = await signedIn(USERS.admin.email, PASSWORD)
     const priya = scalar(`SELECT PublicId FROM auth.Users WHERE Email = ${q(USERS.priya.email)}`)
     const sup = scalar(`SELECT PublicId FROM auth.Users WHERE Email = ${q(USERS.superadmin.email)}`)
-    const r1 = await a.post('/admin/users', { email: 'evil@e2e.oneinsure.test', roles: ['SuperAdmin'] })
+    const r1 = await a.post('/admin/users', { email: 'evil@e2e.nmitd.test', roles: ['SuperAdmin'] })
     const r2 = await a.put(`/admin/users/${priya}/roles`, { roles: ['SuperAdmin'] })
     const r3 = await a.post(`/admin/users/${sup}/reset-password`)
     const r4 = await a.put('/admin/roles/Admin/permissions', { permissions: ['roles.manage'] })

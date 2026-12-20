@@ -1,12 +1,12 @@
 // Phase 4 — video meeting room, end to end in Microsoft Edge (headless, fake camera/microphone) through playwright-core.
 //
 // Isolated environment (never the developer instance on 7180/5173/5080):
-//   database  OneInsureVideoMeetingDB_Room on (localdb)\MSSQLLocalDB   (scripts/setup-room-db.ps1)
+//   database  NMITDVideoMeetingDB_Room on (localdb)\MSSQLLocalDB   (scripts/setup-room-db.ps1)
 //   API       https://localhost:7191, LiveKit webhooks on http://127.0.0.1:5091   (scripts/start-room-api.ps1)
 //   web       Vite dev server http://127.0.0.1:5175 proxying /api to 7191  (OIC_API_TARGET)
 //   LiveKit   local dev server ws://127.0.0.1:7880 started with webhooks to 5091 (video-server/start-dev.ps1 -WebhookUrls ...)
 //
-// Run:  cd "E:\OneInsure Connect\tests\e2e"; node room\room.mjs
+// Run:  cd "E:\NMITD Smart Class\tests\e2e"; node room\room.mjs
 //
 // Proves: host and employee join from the UI and receive each other's audio + video (WebRTC inbound bytes), chat goes
 // live over LiveKit and is persisted (history loads for a later joiner), screen share arrives, a guest waits in the
@@ -22,12 +22,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots')
 const WEB = process.env.ROOM_WEB ?? 'http://127.0.0.1:5175'
-const DB = process.env.ROOM_DB ?? 'OneInsureVideoMeetingDB_Room'
+const DB = process.env.ROOM_DB ?? 'NMITDVideoMeetingDB_Room'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const HEADLESS = process.env.E2E_HEADED !== '1'
 const PASSWORD = 'Room!Strong#Pass2026' // local test database only (scripts/setup-room-db.ps1)
-const HOST = { email: 'hema.host@room.oneinsure.test', name: 'Hema Host' }
-const EMP = { email: 'esha.employee@room.oneinsure.test', name: 'Esha Employee' }
+const HOST = { email: 'hema.host@room.nmitd.test', name: 'Hema Host' }
+const EMP = { email: 'esha.employee@room.nmitd.test', name: 'Esha Employee' }
 const GUEST = { email: 'gopal.guest@example.test', invited: 'Gopal Guest', shown: 'Gopal G. (Acme Corp)' }
 
 if (!/_Room$/.test(DB)) throw new Error('Only a database whose name ends in _Room may be used.')

@@ -1,18 +1,18 @@
-# OneInsure Connect Chat and audio calls: how it works and where the data is kept
+# NMITD Smart Class Chat and audio calls: how it works and where the data is kept
 
 For managers and IT. Last updated 20 Nov 2026.
 
 ## In one minute
 
-- Chat and calls run **entirely on OneInsure's own servers**. There is no WhatsApp, Google, Microsoft Teams, cloud service, paid service or AI involved.
-- **Messages, groups, tasks and notes** are stored in OneInsure's own SQL Server database (`<production-db>`). **Files** sent in chat are stored on OneInsure's own server disk.
+- Chat and calls run **entirely on NMITD's own servers**. There is no WhatsApp, Google, Microsoft Teams, cloud service, paid service or AI involved.
+- **Messages, groups, tasks and notes** are stored in NMITD's own SQL Server database (`<production-db>`). **Files** sent in chat are stored on NMITD's own server disk.
 - **Nothing is stored on phones or laptops.** The browser or the app only shows what the server sends. A lost phone holds no chat history; signing out (or the session ending) removes access.
 - **Audio calls are never recorded.** Only who called whom, when and for how long is kept.
 
 ## 1. How chat works
 
 1. An employee opens **Chat** (the menu on a computer, the Chat tab on a phone, or the Android app) and starts a chat with a colleague or creates a group.
-2. When they press send, the message goes over an encrypted connection (HTTPS) to the OneInsure server.
+2. When they press send, the message goes over an encrypted connection (HTTPS) to the NMITD server.
 3. The server checks the sender is allowed to write in that chat and saves the message in the database.
 4. The server pushes the message straight away to every member who has the portal open, on any device. This uses a live connection (SignalR), which is part of the server software.
 5. Ticks show *sent* (saved on the server), *delivered* (the colleague's device received it) and *read* (the colleague opened the chat).
@@ -60,7 +60,7 @@ For managers and IT. Last updated 20 Nov 2026.
 ## 3. How audio calls work
 
 1. In a chat, the employee taps the **phone button**. In a group it calls everyone, up to 10 people.
-2. The server creates a private, **audio-only** call room on OneInsure's own video server, the same one used for meetings.
+2. The server creates a private, **audio-only** call room on NMITD's own video server, the same one used for meetings.
 3. Each invited colleague **rings** on every open portal page or app: a ringtone and an Accept / Decline screen, full screen on phones. Answering on one device stops the others ringing.
 4. On **Accept**, the server gives that person a short-lived key that allows **microphone only**, for that call only. The phone or browser connects and the audio flows.
 5. During the call:
@@ -95,7 +95,7 @@ Switching any of these off hides the feature for everyone straight away. **Nothi
 
 ## 5. Android app
 
-- Download: `https://www.oneinsure.com/meet/get-app`. Version **1.1.0** (20 Nov 2026).
+- Download: `https://www.nmitd.com/meet/get-app`. Version **1.1.0** (20 Nov 2026).
 - People with the app are offered the update when they open it.
 - The app is the same portal inside a secure shell. It gets every new website feature automatically, with no reinstall. It adds:
   - presenting the phone screen in meetings;

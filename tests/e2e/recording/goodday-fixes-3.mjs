@@ -4,7 +4,7 @@
 // Checks: full-size close targets (× and "OK, got it"), an off-centre tap closes it, it stays closed, height capped on a phone,
 // the internal "Wording not confirmed" note only for the host (never the customer), the acknowledgement still recorded for both.
 //
-// Isolated environment ONLY: LocalDB OneInsureVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176 (Vite --mode api),
+// Isolated environment ONLY: LocalDB NMITDVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176 (Vite --mode api),
 // isolated LiveKit 127.0.0.1:7890.   Run:  cd tests\e2e; node recording\goodday-fixes-3.mjs
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -16,10 +16,10 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'goodday-fixes-3')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const HOST = 'rekha.host@rec.oneinsure.test'
+const HOST = 'rekha.host@rec.nmitd.test'
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(WEB)) throw new Error('Local web server only.')
 fs.mkdirSync(SHOTS, { recursive: true })
@@ -84,7 +84,7 @@ const ok1 = await tc('GD3-01', 'Host (desktop): PLVC notice banner with internal
   await host.getByRole('button', { name: 'Sign In' }).click()
   await host.waitForURL(/\/dashboard/)
   const created = await api(host, 'POST', '/meetings/instant', { category: 'CUSTOMER_PLVC', durationMinutes: 30, prarambhMainId: '140216',
-    participants: [{ name: 'Kavita Customer', email: 'kavita.customer@rec.oneinsure.test' }] })
+    participants: [{ name: 'Kavita Customer', email: 'kavita.customer@rec.nmitd.test' }] })
   check(created.status === 201, `instant ${created.status}`)
   meeting = created.body
   mid = Number(sqlcmd(`SELECT MeetingId FROM mtg.Meetings WHERE PublicId = '${meeting.id}'`))
@@ -176,7 +176,7 @@ if (meeting) await api(host, 'POST', `/meetings/${meeting.id}/room/end`).catch((
 // GoodDay CVPJMP (reopened 13 Nov): "did not receive any popup after 15 minutes" - meeting 09:15-09:30 started at 09:02.
 host && await tc('GD3-05', 'Scheduled 15-minute meeting started 12 minutes early: the room\'s end time and automatic end follow the actual start', async () => {
   const start = new Date(Date.now() + 12 * 60_000), end = new Date(start.getTime() + 15 * 60_000)
-  const ravi = sqlcmd(`SELECT e.PublicId FROM org.Employees e JOIN auth.Users u ON u.EmployeeId = e.EmployeeId WHERE u.Email = 'ravi.employee@rec.oneinsure.test'`)
+  const ravi = sqlcmd(`SELECT e.PublicId FROM org.Employees e JOIN auth.Users u ON u.EmployeeId = e.EmployeeId WHERE u.Email = 'ravi.employee@rec.nmitd.test'`)
   const created = await api(host, 'POST', '/meetings', { title: 'GD3-05 early start', category: 'TEAM', startUtc: start.toISOString(), endUtc: end.toISOString(),
     employeeIds: [ravi], status: 'SCHEDULED', waitingRoomEnabled: false, allowConflicts: true })
   check(created.status === 201, `create ${created.status} ${JSON.stringify(created.body).slice(0, 300)}`)

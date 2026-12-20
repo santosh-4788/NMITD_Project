@@ -10,7 +10,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $Database = 'OneInsureVideoMeetingDB_E2E',
+    [string] $Database = 'NMITDVideoMeetingDB_E2E',
     [switch] $FromBackup
 )
 $ErrorActionPreference = 'Stop'

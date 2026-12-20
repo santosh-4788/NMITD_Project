@@ -80,7 +80,7 @@ export type Conversation = {
 
 export type ChatMember = ChatPerson & { role: 'ADMIN' | 'MEMBER'; readSeq: number; deliveredSeq: number; visibleFromSeq: number; joinedUtc: string; me: boolean }
 
-export type MessageKind = 'TEXT' | 'FILE' | 'SYSTEM'
+export type MessageKind = 'TEXT' | 'FILE' | 'SYSTEM' | 'INVITE'
 export type FileStatus = 'PENDING' | 'CLEAN' | 'BLOCKED' | 'ERROR' | 'REMOVED'
 export type ChatFile = { id: string; name: string; size: number; extension: string; category: string; status: FileStatus; inline: boolean }
 export type Reaction = { emoji: string; userIds: string[]; names: string[] }
@@ -214,7 +214,7 @@ export function uploadFile(
     if (xsrf) xhr.setRequestHeader('X-XSRF-TOKEN', decodeURIComponent(xsrf))
     xhr.setRequestHeader('Accept', 'application/json')
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total)
-    xhr.onerror = () => reject(new ApiError(0, 'NETWORK', 'Unable to reach the OneInsure Connect server. Check your connection and try again.'))
+    xhr.onerror = () => reject(new ApiError(0, 'NETWORK', 'Unable to reach the NMITD Smart Class server. Check your connection and try again.'))
     xhr.onabort = () => reject(new ApiError(0, 'NETWORK', 'Upload cancelled.'))
     xhr.onload = () => {
       let data: { detail?: string; title?: string; code?: string; errors?: Record<string, string> } | ChatMessage | null = null

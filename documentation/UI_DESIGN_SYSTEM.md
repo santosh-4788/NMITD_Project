@@ -1,4 +1,4 @@
-# UI Design System — OneInsure Connect
+# UI Design System — NMITD Smart Class
 
 Single source of truth: [`frontend/src/styles/theme.css`](../frontend/src/styles/theme.css) (CSS tokens via Tailwind v4 `@theme`) and [`frontend/src/design/tokens.ts`](../frontend/src/design/tokens.ts) (the same values for JS: charts, motion). **Never hard-code a hex value in a component.** Always use a token.
 
@@ -6,12 +6,12 @@ Single source of truth: [`frontend/src/styles/theme.css`](../frontend/src/styles
 
 | Element | Rule |
 |---|---|
-| Product name | **OneInsure Connect** (always both words; never "OI Connect" in the UI) |
+| Product name | **NMITD Smart Class** (always both words; never "Smart Class" in the UI) |
 | Tagline | *Connect. Collaborate. Grow.* |
 | Product mark | "Connect ring": an open **C** (connection) carrying a **play/video** glyph, with two cyan **nodes** at the ring ends (participants joining). Navy→electric-blue tile. Component: `<ConnectLogo />` |
 | Lock-ups | `variant="full"` (mark + wordmark), `"mark"` (mark only: favicon, collapsed sidebar, mobile), `tone="light"\|"dark"` |
-| Parent brand | Official OneInsure logo (`assets/logo/oneinsure/logo-white.png`, from oneinsure.com). Shown as "A OneInsure platform" on the login panel and the sidebar footer. Do not recolour, stretch or crop it. Minimum height 20 px |
-| OneInsure orange | Part of the parent logo **only**. Not used in the Connect UI palette, to avoid clashing with the Warning colour |
+| Parent brand | Official NMITD logo (`assets/logo/nmitd/logo-white.png`, from nmitd.com). Shown as "A NMITD platform" on the login panel and the sidebar footer. Do not recolour, stretch or crop it. Minimum height 20 px |
+| NMITD orange | Part of the parent logo **only**. Not used in the Connect UI palette, to avoid clashing with the Warning colour |
 | Favicon | `frontend/public/favicon.svg` (mark only) |
 
 ## 2. Colour
@@ -79,7 +79,7 @@ Rules: animate only `transform` and `opacity`. Stagger card entrances by 40 ms (
 
 ## 6. Components (inventory)
 
-Built in Phase 1 (prototype): Button, IconButton, TextField, PasswordField, Checkbox, Alert, Card, StatCard (counter), Badge/StatusBadge, Avatar, Skeleton, EmptyState, ErrorState, ConnectLogo, OneInsureLogo, AuthLayout, AppLayout (Sidebar + Header), NetworkIllustration, charts.
+Built in Phase 1 (prototype): Button, IconButton, TextField, PasswordField, Checkbox, Alert, Card, StatCard (counter), Badge/StatusBadge, Avatar, Skeleton, EmptyState, ErrorState, ConnectLogo, NMITDLogo, AuthLayout, AppLayout (Sidebar + Header), NetworkIllustration, charts.
 
 Phase 2+: Select/Combobox, DatePicker, TimePicker, Table (TanStack), Pagination, Tabs, Breadcrumbs, Modal, Drawer, Toast, SearchField, MeetingCard, CalendarEvent, VideoControlBar, ParticipantTile, NetworkQualityIndicator, RecordingIndicator.
 

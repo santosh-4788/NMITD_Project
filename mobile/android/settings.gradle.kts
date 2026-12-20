@@ -1,4 +1,4 @@
-// OneInsure Connect - Android app (portal in a secure WebView + phone screen sharing).
+// NMITD Smart Class - Android app (portal in a secure WebView + phone screen sharing).
 // Free and open-source build tools and libraries only (Android SDK, Gradle, AndroidX, LiveKit Android - Apache 2.0).
 pluginManagement {
     repositories {
@@ -16,5 +16,5 @@ dependencyResolutionManagement {
         maven("https://jitpack.io") { content { includeGroup("com.github.davidliu") } }
     }
 }
-rootProject.name = "OneInsureConnect"
+rootProject.name = "NMITDSmartClass"
 include(":app")

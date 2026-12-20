@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds the OneInsure Connect release package for a Windows Server (x64): deployment\out\OneInsureConnect-<version>.zip
+    Builds the NMITD Smart Class release package for a Windows Server (x64): deployment\out\NMITDSmartClass-<version>.zip
 
 .DESCRIPTION
     1. Tests: backend unit + API integration tests (LocalDB) unless -SkipTests.
@@ -20,7 +20,7 @@ $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $dotnet = Join-Path $env:USERPROFILE '.dotnet\dotnet.exe'
 if (-not (Test-Path $dotnet)) { $dotnet = 'dotnet' }
-$name = "OneInsureConnect-$Version"
+$name = "NMITDSmartClass-$Version"
 $out = Join-Path $PSScriptRoot 'out'
 $stage = Join-Path $out $name
 function Step($t) { Write-Host "`n== $t" -ForegroundColor Cyan }
@@ -34,7 +34,7 @@ New-Item -ItemType Directory -Force $stage | Out-Null
 
 if (-not $SkipTests) {
     Step 'Backend tests'
-    Run $dotnet @('test', 'OneInsure.Connect.sln', '-c', 'Debug', '--nologo', '-v', 'q') (Join-Path $repo 'backend')
+    Run $dotnet @('test', 'NMITD.SmartClass.sln', '-c', 'Debug', '--nologo', '-v', 'q') (Join-Path $repo 'backend')
 }
 
 Step 'Web app'
@@ -47,9 +47,9 @@ Copy-Item (Join-Path $repo 'recording\layout\dist') (Join-Path $stage 'recorder-
 
 Step '.NET publish (self-contained, win-x64)'
 $common = @('-c', 'Release', '-r', 'win-x64', '--self-contained', 'true', '--nologo', '-v', 'q', '-p:DebugType=none', "-p:InformationalVersion=$Version")
-Run $dotnet (@('publish', 'src\OneInsure.Connect.Api\OneInsure.Connect.Api.csproj', '-o', (Join-Path $stage 'api')) + $common) (Join-Path $repo 'backend')
-Run $dotnet (@('publish', 'src\OneInsure.Connect.Recorder\OneInsure.Connect.Recorder.csproj', '-o', (Join-Path $stage 'recorder')) + $common) (Join-Path $repo 'backend')
-Run $dotnet (@('publish', 'src\OneInsure.Connect.ServiceHost\OneInsure.Connect.ServiceHost.csproj', '-o', (Join-Path $stage 'tools\servicehost')) + $common) (Join-Path $repo 'backend')
+Run $dotnet (@('publish', 'src\NMITD.SmartClass.Api\NMITD.SmartClass.Api.csproj', '-o', (Join-Path $stage 'api')) + $common) (Join-Path $repo 'backend')
+Run $dotnet (@('publish', 'src\NMITD.SmartClass.Recorder\NMITD.SmartClass.Recorder.csproj', '-o', (Join-Path $stage 'recorder')) + $common) (Join-Path $repo 'backend')
+Run $dotnet (@('publish', 'src\NMITD.SmartClass.ServiceHost\NMITD.SmartClass.ServiceHost.csproj', '-o', (Join-Path $stage 'tools\servicehost')) + $common) (Join-Path $repo 'backend')
 # Development settings never ship.
 Get-ChildItem $stage -Recurse -Include 'appsettings.Development.json', 'appsettings.*.local.json' | Remove-Item -Force
 
@@ -71,7 +71,7 @@ New-Item -ItemType Directory -Force (Join-Path $stage 'database') | Out-Null
 Copy-Item (Join-Path $repo 'database\migrations') (Join-Path $stage 'database\migrations') -Recurse
 Copy-Item (Join-Path $repo 'database\deploy-database.ps1'), (Join-Path $repo 'database\README.md') (Join-Path $stage 'database')
 Copy-Item (Join-Path $PSScriptRoot 'server') (Join-Path $stage 'server') -Recurse
-Copy-Item (Join-Path $PSScriptRoot 'server\install-oneinsure-connect.ps1') $stage
+Copy-Item (Join-Path $PSScriptRoot 'server\install-nmitd-smart-class.ps1') $stage
 New-Item -ItemType Directory -Force (Join-Path $stage 'docs') | Out-Null
 foreach ($d in 'PRODUCTION_DEPLOYMENT_GUIDE.md', 'GO_LIVE_CHECKLIST.md', 'NETWORK_FIREWALL_REQUIREMENTS.md', 'UAT_TESTING_REPORT.md', 'RECORDING_POLICY_CONFIGURATION.md') {
     $f = Join-Path $repo "documentation\$d"
@@ -79,7 +79,7 @@ foreach ($d in 'PRODUCTION_DEPLOYMENT_GUIDE.md', 'GO_LIVE_CHECKLIST.md', 'NETWOR
 }
 Copy-Item (Join-Path $repo 'documentation\PRODUCTION_DEPLOYMENT_GUIDE.md') (Join-Path $stage 'README.md')
 @"
-OneInsure Connect $Version
+NMITD Smart Class $Version
 Built $(Get-Date -Format 'yyyy-MM-dd HH:mm') on $env:COMPUTERNAME
 Contents: web (static site for IIS), api (self-contained, win-x64), recorder (R2, proof of concept), tools\servicehost,
 video-server (LiveKit $((& $exe --version 2>$null) -join ' ')), database (migrations V001-V0xx), server (templates), docs.

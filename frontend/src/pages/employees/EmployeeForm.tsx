@@ -159,7 +159,7 @@ export function EmployeeFormDrawer({ employee, masters, onClose, defaults }: {
         </div>
         <TextField label="Display name (optional)" value={form.displayName} onChange={set('displayName')} error={errors.displayName} hint="Defaults to first and last name." autoComplete="off" />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <TextField label="Official e-mail" type="email" value={form.officialEmail} onChange={set('officialEmail')} error={errors.officialEmail} autoComplete="off" placeholder="name@oneinsure.com" />
+          <TextField label="Official e-mail" type="email" value={form.officialEmail} onChange={set('officialEmail')} error={errors.officialEmail} autoComplete="off" placeholder="name@nmitd.com" />
           <TextField label="Mobile (optional)" type="tel" value={form.mobile} onChange={set('mobile')} error={errors.mobile} autoComplete="off" placeholder="+919876543210" />
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

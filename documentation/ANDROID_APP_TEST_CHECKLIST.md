@@ -1,6 +1,6 @@
-# OneInsure Connect Android app — real-phone test checklist
+# NMITD Smart Class Android app — real-phone test checklist
 
-Version 1.0.0 (code 1). Download: https://www.oneinsure.com/meet/get-app (after the deploy).
+Version 1.0.0 (code 1). Download: https://www.nmitd.com/meet/get-app (after the deploy).
 Fill in one column per phone. Mark each row Pass / Fail, and for a Fail write what you saw (a screenshot helps).
 
 **Phones to cover, at least:**
@@ -24,9 +24,9 @@ The rows below need a real phone.
 
 | # | Steps | Expected |
 |---|---|---|
-| A1 | Open /meet/get-app in Chrome on the phone and tap Download | The file `OneInsureConnect.apk` (about 26 MB) downloads |
-| A2 | Open the file. Allow "install unknown apps" if asked, then Install | Installs. The icon "OneInsure Connect" appears |
-| A3 | Open the app | The sign-in page of OneInsure Connect. No browser address bar |
+| A1 | Open /meet/get-app in Chrome on the phone and tap Download | The file `NMITDSmartClass.apk` (about 26 MB) downloads |
+| A2 | Open the file. Allow "install unknown apps" if asked, then Install | Installs. The icon "NMITD Smart Class" appears |
+| A3 | Open the app | The sign-in page of NMITD Smart Class. No browser address bar |
 | A4 | Sign in (with MFA if it is on), close the app, open it again | Still signed in |
 | A5 | Turn on airplane mode and open the app | "No internet connection" with **Try again**. Turn the internet on, tap it, and the page loads |
 
@@ -34,7 +34,7 @@ The rows below need a real phone.
 
 | # | Steps | Expected |
 |---|---|---|
-| B1 | In WhatsApp or e-mail, tap a meeting link (`…/meet/m/…`) | Android offers "OneInsure Connect". The link page opens in the app |
+| B1 | In WhatsApp or e-mail, tap a meeting link (`…/meet/m/…`) | Android offers "NMITD Smart Class". The link page opens in the app |
 | B2 | Tap a personal customer/guest link (`…/meet/join/…`) | It opens in the app, at the join page for that person |
 | B3 | In the app, tap **Invite → WhatsApp** (or E-mail) | WhatsApp (or the mail app) opens with the message. Going back returns to the meeting |
 | B4 | Tap any link to a different website (if any) | It opens in Chrome, not inside the app |
@@ -44,7 +44,7 @@ The rows below need a real phone.
 | # | Steps | Expected |
 |---|---|---|
 | C1 | Join a meeting with camera and microphone on | Android asks for Camera and Microphone **once**. Others see and hear you |
-| C2 | Deny the camera, then turn it on in the meeting | A clear message. After allowing it in Settings → Apps → OneInsure Connect → Permissions, it works |
+| C2 | Deny the camera, then turn it on in the meeting | A clear message. After allowing it in Settings → Apps → NMITD Smart Class → Permissions, it works |
 | C3 | Mute/unmute and camera on/off several times | Works every time, with no "being used by another app" message |
 | C4 | Chat, raise hand, participants list, polls (if switched on) | As on the website |
 | C5 | Rotate the phone during the meeting | The call continues. The layout fits |
@@ -55,7 +55,7 @@ The rows below need a real phone.
 
 | # | Steps | Expected |
 |---|---|---|
-| D1 | In a meeting, press Home and open WhatsApp for about 1 minute | A notification "In a OneInsure Connect meeting" shows. **Others still hear you.** Your video pauses |
+| D1 | In a meeting, press Home and open WhatsApp for about 1 minute | A notification "In a NMITD Smart Class meeting" shows. **Others still hear you.** Your video pauses |
 | D2 | Tap that notification | Back in the meeting. Your video resumes |
 | D3 | Leave the meeting | The notification disappears |
 | D4 | In a meeting, swipe the app away from recent apps | You leave the meeting. No notification stays behind |
@@ -64,7 +64,7 @@ The rows below need a real phone.
 
 | # | Steps | Expected |
 |---|---|---|
-| E1 | In a meeting, tap **More (⋯) → Present** | Android asks "Start recording or casting with OneInsure Connect?" (on Android 14+ you can pick "A single app" or "Entire screen") |
+| E1 | In a meeting, tap **More (⋯) → Present** | Android asks "Start recording or casting with NMITD Smart Class?" (on Android 14+ you can pick "A single app" or "Entire screen") |
 | E2 | Tap **Start now** | A notification "You are presenting your screen" with **Stop presenting**. In the meeting, a bar "You're presenting your phone screen · Stop" |
 | E3 | Others in the meeting (on a computer and on a phone) | They see your phone screen with "**your name** is presenting". The participant count does **not** go up |
 | E4 | Open other apps (Gallery, a PDF, WhatsApp) while presenting | Others see whatever is on your screen, readable |

@@ -1,5 +1,5 @@
 /* ============================================================
-   OneInsure Connect — video meeting room (Phase 4)
+   NMITD Smart Class — video meeting room (Phase 4)
    Dark meeting canvas built on the brand tokens (styles/theme.css). Overrides the LiveKit component
    theme (@livekit/components-styles, scoped to [data-lk-theme]) so the room reads as part of the product.
    Loaded only with the lazy room chunk.

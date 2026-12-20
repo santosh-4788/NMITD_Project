@@ -5,7 +5,7 @@
 @custom-variant tiny (@media (max-height: 700px));
 
 /* ============================================================
-   OneInsure Connect — design tokens (single source of truth)
+   NMITD Smart Class — design tokens (single source of truth)
    Mirrored for JS in src/design/tokens.ts. See documentation/UI_DESIGN_SYSTEM.md
    ============================================================ */
 @theme {

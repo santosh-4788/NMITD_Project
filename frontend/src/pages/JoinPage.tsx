@@ -89,7 +89,7 @@ export function JoinPage() {
         icon={m.status === 'CANCELLED' ? <CalendarX2 className="size-6" /> : <Video className="size-6" />}
         tone={m.status === 'CANCELLED' ? 'danger' : 'brand'}
         title={m.title}
-        description={<>You have been invited to a OneInsure meeting. {status[m.status]}</>}
+        description={<>You have been invited to a NMITD meeting. {status[m.status]}</>}
       />
       <dl className="flex flex-col gap-3 rounded-md border border-line bg-surface-muted p-4">
         <Row icon={<CalendarClock className="size-4" />} label={`When (${label})`}>{formatRange(m.startUtc, m.endUtc, tz)}</Row>

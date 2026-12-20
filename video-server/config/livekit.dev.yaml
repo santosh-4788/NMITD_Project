@@ -26,7 +26,7 @@ rtc:
 room:
   empty_timeout: 300
   departure_timeout: 20
-  # Recordings are produced by the separate OneInsure recorder component (R2), never by the SFU.
+  # Recordings are produced by the separate NMITD recorder component (R2), never by the SFU.
   enabled_codecs:
     - mime: audio/opus
     - mime: video/vp8

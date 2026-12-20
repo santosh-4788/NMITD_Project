@@ -6,7 +6,7 @@ import {
 } from 'recharts'
 import {
   ArrowRight, CalendarCheck, CalendarClock, CalendarDays, ChevronDown, ChevronRight, ChevronUp, CircleAlert, CircleCheck, Clapperboard, Clock,
-  Handshake, Hourglass, LogIn, RefreshCw, UserCheck, Users, Video, Radio,
+  Hourglass, LogIn, RefreshCw, UserCheck, Users, Video, Radio,
 } from 'lucide-react'
 import { dashboardApi } from '../api'
 import type { ActivityItem, DashboardSummary, MeetingSummary, TeamMember } from '../api/types'
@@ -200,7 +200,6 @@ function DashboardContent({ data, fmt, reloading, onReload }: { data: DashboardS
     { label: "Today's Meetings", value: k.todaysMeetings, icon: <CalendarCheck className="size-[18px]" />, accent: 'brand', footnote: 'Scheduled today', to: can('meetings.view.own') ? '/meetings?tab=today' : undefined },
     { label: 'Upcoming Meetings', value: k.upcomingMeetings, icon: <CalendarClock className="size-[18px]" />, accent: 'cyan', footnote: 'Next 7 days', to: can('meetings.view.own') ? '/meetings?tab=upcoming' : undefined },
     { label: 'Internal Meetings', value: k.internalMeetings, icon: <Video className="size-[18px]" />, accent: 'brand', footnote: 'This month', to: can('meetings.view.own') ? '/internal' : undefined },
-    { label: 'Customer Meetings', value: k.customerMeetings, icon: <Handshake className="size-[18px]" />, accent: 'success', footnote: 'This month', to: can('customer.meetings.view') ? '/customer-meetings' : undefined },
     { label: 'Completed Meetings', value: k.completedMeetings, icon: <CircleCheck className="size-[18px]" />, accent: 'success', footnote: 'This month', to: can('reports.view') ? '/reports' : can('meetings.view.own') ? '/meetings' : undefined },
     { label: 'Total Recordings', value: k.totalRecordings, icon: <Clapperboard className="size-[18px]" />, accent: 'violet', footnote: 'Verified', to: can('recordings.view.own') ? '/recordings' : undefined },
     { label: 'Pending Recordings', value: k.pendingRecordings, icon: <Hourglass className="size-[18px]" />, accent: 'warning', footnote: 'Processing / queued', to: can('recordings.view.own') ? '/recordings' : undefined },
@@ -498,7 +497,7 @@ function WeeklyTrend({ data }: { data: DashboardSummary['weeklyTrend'] }) {
 function DepartmentChart({ data }: { data: DashboardSummary['departmentMeetings'] }) {
   return (
     <Card className="h-full">
-      <CardHeader title="Department-wise meetings" subtitle="This month" action={<Legend items={[{ label: 'Internal', color: meetingCategoryColors.internal }, { label: 'Customer', color: meetingCategoryColors.customer }]} />} />
+      <CardHeader title="Department-wise meetings" subtitle="This month" action={<Legend items={[{ label: 'Internal', color: meetingCategoryColors.internal }]} />} />
       <div className="h-[280px] px-2 pb-3">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 16, left: -12, bottom: 0 }} barGap={4}>
@@ -507,7 +506,6 @@ function DepartmentChart({ data }: { data: DashboardSummary['departmentMeetings'
             <YAxis {...axisProps} allowDecimals={false} />
             <Tooltip content={<ChartTooltip />} cursor={{ fill: '#F1F5FB' }} />
             <Bar dataKey="internal" name="Internal" fill={meetingCategoryColors.internal} radius={[5, 5, 0, 0]} maxBarSize={22} animationDuration={900} />
-            <Bar dataKey="customer" name="Customer" fill={meetingCategoryColors.customer} radius={[5, 5, 0, 0]} maxBarSize={22} animationDuration={900} />
           </BarChart>
         </ResponsiveContainer>
       </div>

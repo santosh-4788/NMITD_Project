@@ -13,7 +13,7 @@ export const bridge = (): Bridge | null => {
   return b && typeof b.postMessage === 'function' ? b : null
 }
 
-/** True inside the OneInsure Connect Android app. */
+/** True inside the NMITD Smart Class Android app. */
 export const inAndroidApp = () => bridge() !== null
 
 /**

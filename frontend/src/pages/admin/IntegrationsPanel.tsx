@@ -221,7 +221,7 @@ function IntegrationDetail({ id, scopes, events, onClose }: { id: string; scopes
 
         <section className="flex flex-col gap-3">
           <h3 className="text-[14px] font-bold text-ink">Webhook</h3>
-          <TextField label="Endpoint URL (https)" value={hookUrl} onChange={(e) => setHookUrl(e.target.value)} placeholder="https://portal.example.com/oneinsure/webhook" data-testid="webhook-url" />
+          <TextField label="Endpoint URL (https)" value={hookUrl} onChange={(e) => setHookUrl(e.target.value)} placeholder="https://portal.example.com/nmitd/webhook" data-testid="webhook-url" />
           <fieldset className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <legend className="mb-2 text-[13px] font-semibold text-ink">Events</legend>
             {events.map((ev) => (

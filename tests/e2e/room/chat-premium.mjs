@@ -13,7 +13,7 @@ const REVIEW = process.env.REVIEW_DIR ?? path.resolve('..', '..', 'Chat_UI_Revie
 fs.mkdirSync(REVIEW, { recursive: true })
 const shot = (page, name, opts = {}) => page.screenshot({ path: path.join(REVIEW, `${name}.png`), ...opts })
 // Two made-up colleagues (test database only) carrying the two designations of the 24 Nov request.
-const ASHIT = 'pm.tester@room.oneinsure.test', RK = 'th.tester@room.oneinsure.test'
+const ASHIT = 'pm.tester@room.nmitd.test', RK = 'th.tester@room.nmitd.test'
 
 exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey IN ('CHAT', 'CHAT_CALLS', 'CHAT_TASKS', 'TASK_COLLAB', 'CHAT_ADVANCED')")
 exec("UPDATE chat.TRN_ChatCall SET [Status] = 'ENDED', EndedUtc = SYSUTCDATETIME() WHERE [Status] IN ('RINGING', 'ACTIVE')")

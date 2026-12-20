@@ -1,12 +1,13 @@
 import type { LucideIcon } from 'lucide-react'
 import {
-  Bell, Building, CalendarDays, CalendarPlus, ChartColumn, Clapperboard, FileCode2, Handshake, IdCard, LayoutDashboard, ListTodo, MessagesSquare, ScrollText, Settings, ShieldCheck, Sparkles, StickyNote, Sun, Users, Video,
+  Award, BadgeCheck, Briefcase, PartyPopper, UserCheck, Bell, Building, CalendarRange, ClipboardCheck, DoorOpen, FolderOpen, GraduationCap, LineChart, Megaphone, MonitorPlay, School, ShieldAlert, UserRoundCog, Wrench, CalendarDays, CalendarPlus, ChartColumn, Clapperboard, FileCode2, IdCard, LayoutDashboard, ListTodo, MessagesSquare, ScrollText, Settings, ShieldCheck, Sparkles, StickyNote, Sun, Users, Video,
 } from 'lucide-react'
 
 export type NavItem = {
   to: string
   label: string
   icon: LucideIcon
+  /** One permission, or several separated by | (any of them grants access). */
   permission?: string
   /** Delivery phase for modules not yet built; drives the honest "planned" page (and the planned areas on /admin). */
   phase?: number
@@ -23,13 +24,40 @@ export const navigation: NavSection[] = [
     items: [{ to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, permission: 'dashboard.view' }],
   },
   {
+    // SmartClass academic module (V038, Dec 2026).
+    title: 'Academics',
+    items: [
+      { to: '/my-timetable', label: 'My Timetable', icon: CalendarRange, permission: 'academic.view' },
+      { to: '/academic/attendance', label: 'Attendance', icon: UserCheck, permission: 'academic.view|attendance.mark' },
+      { to: '/academic/results', label: 'Marks & Results', icon: Award, permission: 'academic.view|marks.enter' },
+      { to: '/academic/placements', label: 'Placements', icon: Briefcase, permission: 'placements.apply|placements.manage|placements.view' },
+      { to: '/academic/online-classes', label: 'Online Classes', icon: MonitorPlay, permission: 'academic.view' },
+      { to: '/academic/rooms', label: 'Rooms & Booking', icon: DoorOpen, permission: 'rooms.book' },
+      { to: '/academic/substitutions', label: 'Substitutions', icon: UserRoundCog, permission: 'substitution.request' },
+      { to: '/academic/timetable', label: 'Timetable Builder', icon: GraduationCap, permission: 'timetable.edit' },
+      { to: '/academic/exams', label: 'Exams & Events', icon: ClipboardCheck, permission: 'exams.manage' },
+      { to: '/academic/analytics', label: 'Academic Analytics', icon: LineChart, permission: 'analytics.view' },
+      { to: '/academic/setup', label: 'Academic Set-up', icon: School, permission: 'academic.manage' },
+    ],
+  },
+  {
+    title: 'Campus',
+    items: [
+      { to: '/notices', label: 'Notice Board', icon: Megaphone },
+      { to: '/academic/visitors', label: 'Visitors & Gate Pass', icon: BadgeCheck, permission: 'visitors.invite|visitors.desk' },
+      { to: '/academic/events', label: 'Events & Venues', icon: PartyPopper, permission: 'academic.view|events.request' },
+      { to: '/academic/resources', label: 'Resource Library', icon: FolderOpen, permission: 'resources.view' },
+      { to: '/academic/maintenance', label: 'Maintenance', icon: Wrench, permission: 'maintenance.report' },
+      { to: '/academic/moderation', label: 'Chat Moderation', icon: ShieldAlert, permission: 'chat.moderate' },
+    ],
+  },
+  {
     title: 'Meetings',
     items: [
       { to: '/meetings', label: 'My Meetings', icon: Video, permission: 'meetings.view.own' },
       { to: '/calendar', label: 'Meeting Calendar', icon: CalendarDays, permission: 'calendar.view' },
       { to: '/schedule', label: 'Schedule Meeting', icon: CalendarPlus, permission: 'meetings.create' },
       { to: '/internal', label: 'Internal Meetings', icon: Users, permission: 'meetings.view.own' },
-      { to: '/customer-meetings', label: 'Customer Meetings', icon: Handshake, permission: 'customer.meetings.view' },
     ],
   },
   {

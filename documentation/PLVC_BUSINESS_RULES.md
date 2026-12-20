@@ -41,7 +41,7 @@ Status 13 Nov 2026, live since 16:20 IST (migration V024).
 
 ## 4. Recording notice wording
 
-- **Wording on all five policies:** the owner-approved text: "This meeting may be recorded by OneInsure for business, service, quality assurance and compliance purposes, as applicable. The recording will be securely stored and accessed only by authorised personnel."
+- **Wording on all five policies:** the owner-approved text: "This meeting may be recorded by NMITD for business, service, quality assurance and compliance purposes, as applicable. The recording will be securely stored and accessed only by authorised personnel."
 - **Versions:** `PLVC-NOTICE-1.0`, `CUSTMEET-NOTICE-1.0`, `CUSTAUDIO-NOTICE-1.0`, `INTERNAL-NOTICE-1.0`, `TRAINING-NOTICE-1.0`.
 - **Approval reference:** the product owner (Santosh Yadav), 13 Nov 2026.
 

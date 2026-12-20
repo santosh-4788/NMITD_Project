@@ -1,7 +1,7 @@
 {
-  "name": "OneInsure Connect",
-  "short_name": "OI Connect",
-  "description": "Connect. Collaborate. Grow. Enterprise video meetings for OneInsure.",
+  "name": "NMITD Smart Class",
+  "short_name": "Smart Class",
+  "description": "Connect. Collaborate. Grow. Enterprise video meetings for NMITD.",
   "id": ".",
   "start_url": "dashboard",
   "scope": ".",

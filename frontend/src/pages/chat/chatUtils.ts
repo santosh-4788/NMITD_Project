@@ -109,6 +109,7 @@ export function linkify(text: string): { text: string; href?: string }[] {
 /** Preview line in the conversation list. */
 export function previewOf(kind: string, preview: string | null, fileName: string | null, deleted: boolean) {
   if (deleted) return 'Message deleted'
+  if (kind === 'INVITE') return '📅 Online class invitation'
   if (kind === 'FILE') return `📎 ${preview && preview !== fileName ? preview : fileName ?? 'File'}`
   return preview ?? ''
 }

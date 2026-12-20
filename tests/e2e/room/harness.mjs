@@ -10,12 +10,12 @@ export const HERE = path.dirname(fileURLToPath(import.meta.url))
 export const RESULTS = path.join(HERE, 'results')
 export const SHOTS = path.join(RESULTS, 'screenshots')
 export const WEB = process.env.ROOM_WEB ?? 'http://127.0.0.1:5175'
-export const DB = process.env.ROOM_DB ?? 'OneInsureVideoMeetingDB_Room'
+export const DB = process.env.ROOM_DB ?? 'NMITDVideoMeetingDB_Room'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const HEADLESS = process.env.E2E_HEADED !== '1'
 export const PASSWORD = 'Room!Strong#Pass2026' // local test database only (scripts/setup-room-db.ps1)
-export const HOST = { email: 'hema.host@room.oneinsure.test', name: 'Hema Host' }
-export const EMP = { email: 'esha.employee@room.oneinsure.test', name: 'Esha Employee' }
+export const HOST = { email: 'hema.host@room.nmitd.test', name: 'Hema Host' }
+export const EMP = { email: 'esha.employee@room.nmitd.test', name: 'Esha Employee' }
 
 if (!/_Room$/.test(DB)) throw new Error('Only a database whose name ends in _Room may be used.')
 if (/:7180|:5173/.test(WEB)) throw new Error('Never run against the developer instance (7180/5173).')

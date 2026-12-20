@@ -11,18 +11,18 @@ val keystorePropsFile = file(System.getenv("OIC_KEYSTORE_PROPERTIES") ?: "C:/And
 val keystoreProps = Properties().apply { if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) } }
 
 android {
-    namespace = "com.oneinsure.connect"
+    namespace = "com.nmitd.smartclass"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.oneinsure.connect"
+        applicationId = "com.nmitd.smartclass"
         minSdk = 26          // Android 8.0+
         targetSdk = 35
         versionCode = 6
         versionName = "1.2.2"
         // The portal the app opens. Only this host + path prefix is loaded inside the app; everything else opens outside.
-        buildConfigField("String", "PORTAL_URL", "\"https://www.oneinsure.com/meet/\"")
-        buildConfigField("String", "PORTAL_HOST", "\"www.oneinsure.com\"")
+        buildConfigField("String", "PORTAL_URL", "\"https://www.nmitd.com/meet/\"")
+        buildConfigField("String", "PORTAL_HOST", "\"www.nmitd.com\"")
         buildConfigField("String", "PORTAL_PATH", "\"/meet\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

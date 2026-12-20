@@ -1,4 +1,4 @@
--- Schema behaviour tests for OneInsureVideoMeetingDB. Run ONLY against a disposable test database
+-- Schema behaviour tests for NMITDVideoMeetingDB. Run ONLY against a disposable test database
 -- (tests\database\Test-Database.ps1 creates and drops one). Uses fictitious *.invalid addresses.
 SET NOCOUNT ON;
 CREATE TABLE #results (Seq INT IDENTITY, Name NVARCHAR(200), Pass BIT, Detail NVARCHAR(4000));

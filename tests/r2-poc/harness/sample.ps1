@@ -7,12 +7,12 @@ $ErrorActionPreference = 'SilentlyContinue'
 "ts,role,pid,cpuSec,wsMB,privMB" | Out-File -FilePath $OutFile -Encoding ascii
 while (-not (Test-Path $StopFile)) {
     $ts = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
-    $all = Get-CimInstance Win32_Process -Filter "Name='msedge.exe' OR Name='OneInsure.Connect.Recorder.exe' OR Name='ffmpeg.exe' OR Name='livekit-server.exe'"
+    $all = Get-CimInstance Win32_Process -Filter "Name='msedge.exe' OR Name='NMITD.SmartClass.Recorder.exe' OR Name='ffmpeg.exe' OR Name='livekit-server.exe'"
     $role = @{}
     foreach ($p in $all) {
         $cl = [string]$p.CommandLine
         switch -Wildcard ($p.Name) {
-            'OneInsure.Connect.Recorder.exe' { $role[$p.ProcessId] = 'recorder-host' }
+            'NMITD.SmartClass.Recorder.exe' { $role[$p.ProcessId] = 'recorder-host' }
             'ffmpeg.exe' { $role[$p.ProcessId] = 'ffmpeg' }
             'livekit-server.exe' { $role[$p.ProcessId] = 'livekit' }
             default {

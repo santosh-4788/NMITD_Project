@@ -1,5 +1,5 @@
-// 30 Nov 2026: "users not able to play recordings" on oneinsure.com/meet. The API builds the play link from WebBaseUrl
-// (https://www.oneinsure.com/meet) and answers with Cross-Origin-Resource-Policy: same-origin, so a user on https://oneinsure.com/meet
+// 30 Nov 2026: "users not able to play recordings" on nmitd.com/meet. The API builds the play link from WebBaseUrl
+// (https://www.nmitd.com/meet) and answers with Cross-Origin-Resource-Policy: same-origin, so a user on https://nmitd.com/meet
 // loads the video cross-origin: blocked (or 401 when not signed in on the other host). Fix: the portal loads the link from its own origin.
 // Same situation here: the test API builds links on http://127.0.0.1:5175; the portal is opened at http://localhost:5175.
 // Needs the test API started with Recording__StorageRoot = recording\e2e\library (scratchpad start-room-api-rec.ps1).
@@ -8,7 +8,7 @@ setTimeout(() => { console.log('WATCHDOG: still running after 6 min'); process.e
 import path from 'node:path'
 import { HOST, SHOTS, check, closeAll, newPage, scalar, tc, until, writeResults } from './harness.mjs'
 
-const OTHER = 'http://localhost:5175' // the "other" host (like oneinsure.com vs www.oneinsure.com)
+const OTHER = 'http://localhost:5175' // the "other" host (like nmitd.com vs www.nmitd.com)
 const LINK = 'http://127.0.0.1:5175' // the host the API puts in its links (like WebBaseUrl)
 const rec = scalar(`SELECT TOP 1 CONVERT(varchar(36), r.PublicId) AS v FROM rec.MeetingRecordings r JOIN mtg.Meetings m ON m.MeetingId = r.MeetingId
   JOIN org.Employees e ON e.EmployeeId = m.HostEmployeeId JOIN auth.Users u ON u.EmployeeId = e.EmployeeId
@@ -59,7 +59,7 @@ await tc('RP-02', 'Fixed: Recordings page on the other host → Play → the vid
   return `src on ${new URL(src).origin}; plays (currentTime > 1 s)`
 })
 
-await tc('RP-03', 'Fixed: signed in ONLY on the other host (like most oneinsure.com users) → plays too', 'playing', async () => {
+await tc('RP-03', 'Fixed: signed in ONLY on the other host (like most nmitd.com users) → plays too', 'playing', async () => {
   const fresh = await newPage()
   await signIn(fresh, OTHER)
   await fresh.goto(`${OTHER}/recordings/${rec}`)

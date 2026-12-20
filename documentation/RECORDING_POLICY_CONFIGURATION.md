@@ -1,9 +1,9 @@
 # Recording Policy Configuration
 
-**Status (updated 31 Oct 2026):** customer recording is an **existing, approved OneInsure business activity**. The company already records customer audio calls and customer meetings held on Zoom, and stores them on internal systems. OneInsure Connect supports that existing process. It is **not** treated as a new or unapproved activity.
+**Status (updated 31 Oct 2026):** customer recording is an **existing, approved NMITD business activity**. The company already records customer audio calls and customer meetings held on Zoom, and stores them on internal systems. NMITD Smart Class supports that existing process. It is **not** treated as a new or unapproved activity.
 
 - Development and testing of recording are **never blocked** by approval status.
-- OneInsure Connect **reuses the existing policy's** consent/notification wording, retention period and access rules. The software never invents legal wording, retention periods or policies.
+- NMITD Smart Class **reuses the existing policy's** consent/notification wording, retention period and access rules. The software never invents legal wording, retention periods or policies.
 - The values shipped in configuration are **placeholders to be replaced with the existing policy's values**. They block only Pilot/Production, and only until replaced.
 - Every value is configuration. Changing it needs no code change: **Administration → Recording policies** (section 5).
 
@@ -17,15 +17,15 @@ Customer recording itself is already approved. What the team needs to supply or 
 | 2 | **The consent/notification wording used today** for recorded Zoom meetings (and its version) | Shown to participants verbatim; stored with every consent decision |
 | 3 | **The retention period and the action at expiry** used today for call and Zoom recordings | `RetentionDays`, `ActionOnRetentionExpiry` |
 | 4 | **Who may play and download recordings today** (roles or teams) | Mapped to `PlaybackRoles`, `DownloadRoles`, owner and team-leader access |
-| 5 | **Whether the existing policy wording already covers recordings made on a new internal platform** (OneInsure Connect instead of Zoom) | If it names Zoom specifically, a one-line confirmation that it also applies to OneInsure Connect |
+| 5 | **Whether the existing policy wording already covers recordings made on a new internal platform** (NMITD Smart Class instead of Zoom) | If it names Zoom specifically, a one-line confirmation that it also applies to NMITD Smart Class |
 | 6 | **Whether internal (employee-only) meetings** are covered by the same policy or need separate HR wording | `InternalRecordingEnabled` and internal consent text |
-| 7 | (Optional) **Where existing recordings are stored**, if OneInsure Connect recordings should go to the same internal store or archive | `ArchiveLocation` / storage path |
+| 7 | (Optional) **Where existing recordings are stored**, if NMITD Smart Class recordings should go to the same internal store or archive | `ArchiveLocation` / storage path |
 
 Once items 1–4 are supplied, set `ApprovalStatus = ExistingBusinessPolicy` with the real values. The gate then allows customer recording in Pilot/Production, subject to consent.
 
 ## 1. Enforcement (implemented and tested)
 
-`RecordingPolicyGate` (`backend/src/OneInsure.Connect.Domain/Recording/RecordingPolicy.cs`) is evaluated **before the recorder joins a room**:
+`RecordingPolicyGate` (`backend/src/NMITD.SmartClass.Domain/Recording/RecordingPolicy.cs`) is evaluated **before the recorder joins a room**:
 
 | Rule | Result | Test evidence |
 |---|---|---|
@@ -97,7 +97,7 @@ Customer recording may be switched on in a Pilot or Production environment only 
 
 Each policy holds: name, version, effective date, approval status (`PENDING_CONFIRMATION` / `EXISTING_BUSINESS_POLICY` / `APPROVED`), policy reference, approved by/on, enabled, requirement (`DISABLED` / `OPTIONAL` / `MANDATORY`), consent mode (`CONSENT_REQUIRED` = Accept/Decline, `NOTIFICATION_ONLY` = acknowledge) with the wording and its version, consent from all participants (yes/no), stop on withdrawal, retention days (**empty = not set → never deleted or archived automatically**), action at expiry (`REVIEW_ONLY` / `ARCHIVE` + archive location / `DELETE`), legal hold allowed, dual approval for deletion and the deletion-approver roles, playback roles, download roles, owner can play / download, team-leader access, department-head access, signed-link lifetime (30–3600 s).
 
-**Shipped values are placeholders** — wording `[PLACEHOLDER - NOT CONFIRMED] …`, version `PLACEHOLDER-0`, no retention, no playback/download/approver roles, owner may play but not download, no team-leader or department-head access. Nothing is invented: the real values come from the existing OneInsure recording policy (section 0).
+**Shipped values are placeholders** — wording `[PLACEHOLDER - NOT CONFIRMED] …`, version `PLACEHOLDER-0`, no retention, no playback/download/approver roles, owner may play but not download, no team-leader or department-head access. Nothing is invented: the real values come from the existing NMITD recording policy (section 0).
 
 **"Not confirmed" banner:** every policy shows "Not confirmed — values pending internal confirmation" (with the list of open items) unless its status is `EXISTING_BUSINESS_POLICY` or `APPROVED` **and** a policy reference is entered. Participants in the meeting room see "Wording not confirmed" above placeholder wording.
 

@@ -9,9 +9,9 @@ import { Api, EMP, HOST, RESULTS, SHOTS, check, closeAll, exec, loginUI, newPage
 const tag = Date.now().toString(36).slice(-5)
 exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey = 'CHAT'")
 // The third colleague signs in on the phone: same test password as the others (test database only).
-exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.oneinsure.test') WHERE Email = 'tst.e1@room.oneinsure.test'")
+exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.nmitd.test') WHERE Email = 'tst.e1@room.nmitd.test'")
 const ok = {}
-const THIRD = { email: 'tst.e1@room.oneinsure.test', name: 'Test Emp One' }
+const THIRD = { email: 'tst.e1@room.nmitd.test', name: 'Test Emp One' }
 
 const hema = await newPage({ width: 1366, height: 860 })
 await loginUI(hema, HOST.email)

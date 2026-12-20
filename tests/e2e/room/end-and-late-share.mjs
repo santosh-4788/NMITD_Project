@@ -1,11 +1,11 @@
-// 13 Nov 2026 (Oneinsure_connect_bugs.docx):
+// 13 Nov 2026 (NMITD_smart_class_bugs.docx):
 //  1. Recording notice redesign: one title, the policy wording, the support address, ONE "OK, got it"; no placeholder / version /
 //     policy details for participants; compact on a phone; the acknowledgement is still recorded.
 //  2. Late joiners must see a screen share that started before they joined (host + A sharing → B joins → C joins → A stops → B shares).
 //  3. Host ends the meeting: everyone sees "Meeting Ended" at once (not "Reconnecting…"), also a participant whose network was down
 //     at that moment; ending again is idempotent; the link afterwards says the meeting has ended.
 //
-// Isolated environment ONLY: LocalDB OneInsureVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176 (Vite --mode api),
+// Isolated environment ONLY: LocalDB NMITDVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176 (Vite --mode api),
 // isolated LiveKit 127.0.0.1:7890.   Run:  cd tests\e2e; node room\end-and-late-share.mjs
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -17,11 +17,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RESULTS = path.join(HERE, '..', 'recording', 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'end-and-late-share')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const HOST = 'rekha.host@rec.oneinsure.test'
-const NOTICE = 'This meeting may be recorded by OneInsure for business, service, quality assurance and compliance purposes, as applicable. The recording will be securely stored and accessed only by authorised personnel.'
+const HOST = 'rekha.host@rec.nmitd.test'
+const NOTICE = 'This meeting may be recorded by NMITD for business, service, quality assurance and compliance purposes, as applicable. The recording will be securely stored and accessed only by authorised personnel.'
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(WEB)) throw new Error('Local web server only.')
 fs.mkdirSync(SHOTS, { recursive: true })
@@ -97,7 +97,7 @@ await host.getByLabel('Password', { exact: true }).fill(PASSWORD)
 await host.getByRole('button', { name: 'Sign In' }).click()
 await host.waitForURL(/\/dashboard/)
 const created = await api(host, 'POST', '/meetings/instant', { category: 'CUSTOMER_PLVC', durationMinutes: 30, prarambhMainId: '131120',
-  participants: [{ name: 'Asha Customer', email: 'asha.customer@rec.oneinsure.test' }, { name: 'Bala Guest', email: 'bala.guest@rec.oneinsure.test' }, { name: 'Chitra Guest', email: 'chitra.guest@rec.oneinsure.test' }] })
+  participants: [{ name: 'Asha Customer', email: 'asha.customer@rec.nmitd.test' }, { name: 'Bala Guest', email: 'bala.guest@rec.nmitd.test' }, { name: 'Chitra Guest', email: 'chitra.guest@rec.nmitd.test' }] })
 if (created.status !== 201) throw new Error(`instant ${created.status} ${JSON.stringify(created.body)}`)
 const meeting = created.body
 const mid = Number(sqlcmd(`SELECT MeetingId FROM mtg.Meetings WHERE PublicId = '${meeting.id}'`))
@@ -132,7 +132,7 @@ await tc('RN-01', 'Customer on a phone (390×844): one clean notice - title, app
   const text = await card.innerText()
   check(text.includes('Meeting Recording Notice'), 'title missing')
   check(text.includes(NOTICE), 'approved wording missing')
-  check(text.includes('For assistance: support@oneinsure.com'), 'support line missing')
+  check(text.includes('For assistance: support@nmitd.com'), 'support line missing')
   for (const bad of ['PLACEHOLDER', 'Notice version', 'Wording not confirmed', 'not confirmed', 'Customer PLVC', 'PLVC-NOTICE']) check(!text.includes(bad), `customer sees "${bad}"`)
   const buttons = await card.locator('button').allInnerTexts()
   check(buttons.filter((t) => t.trim()).length === 1 && /OK, got it/.test(buttons.join('')), `buttons with text: ${JSON.stringify(buttons)}`)

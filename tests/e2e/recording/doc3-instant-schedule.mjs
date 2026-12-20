@@ -1,4 +1,4 @@
-﻿// 13 Nov 2026 (Oneinsure_connect_bugs.docx, part 3 - the parts approved for now):
+﻿// 13 Nov 2026 (NMITD_smart_class_bugs.docx, part 3 - the parts approved for now):
 //  - Instant meeting: every participant is e-mailed their OWN personal link when the host starts (queued in app.EmailOutbox);
 //    a removed row gets nothing; double click creates one meeting; delivery status + "Send again" for the host.
 //  - Schedule Meeting: compact two-column layout, every field still there, PLVC scheduling + Save as draft still work,
@@ -16,10 +16,10 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'doc3-instant-schedule')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const HOST = 'rekha.host@rec.oneinsure.test'
+const HOST = 'rekha.host@rec.nmitd.test'
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(WEB)) throw new Error('Local web server only.')
 fs.mkdirSync(SHOTS, { recursive: true })
@@ -74,7 +74,7 @@ sqlcmd(`UPDATE mtg.Meetings SET [Status] = 'COMPLETED', ActualEndUtc = COALESCE(
 sqlcmd(`UPDATE rec.RecordingPolicies SET IsEnabled = 1, Requirement = 'MANDATORY', ConsentMode = 'NOTIFICATION_ONLY', ApprovalStatus = 'PENDING_CONFIRMATION',
   PolicyReference = N'Approved by product owner (Santosh Yadav), 13 Nov 2026', ApprovedBy = N'Santosh Yadav (product owner)', ApprovedOn = '2026-11-13' WHERE PolicyCode = 'CUSTOMER_PLVC'`)
 const tag = Date.now().toString(36).slice(-5)
-const mail = (n) => `${n}.${tag}@rec.oneinsure.test`
+const mail = (n) => `${n}.${tag}@rec.nmitd.test`
 
 const host = await newPage({ width: 1366, height: 860 })
 await login(host)
@@ -165,7 +165,7 @@ await tc('IM-03', 'Validation: an invalid e-mail and a half-filled row are rejec
   // The browser's own e-mail check stops the form first (a native message on the field); fix that one, then the form's own check runs.
   const native = await host.getByTestId('participant-email').nth(0).evaluate((e) => e.validationMessage)
   check(native.length > 0, 'invalid e-mail accepted by the browser')
-  await host.getByTestId('participant-email').nth(0).fill('bad.mail@rec.oneinsure.test')
+  await host.getByTestId('participant-email').nth(0).fill('bad.mail@rec.nmitd.test')
   await host.getByTestId('start-instant').click()
   await host.getByText('Please correct the highlighted fields.').waitFor()
   const msgs = [native, ...await host.getByRole('dialog').getByRole('alert').allInnerTexts()]
@@ -296,7 +296,7 @@ await tc('RP-01', 'Reports: Prarambh Main ID column shows the ID; search by Prar
   // The host role has no reports.view - use the (local) super admin.
   const host2 = await newPage({ width: 1366, height: 860 })
   await host2.goto('/login')
-  await host2.getByLabel('Official Email / Employee ID').fill('superadmin@rec.oneinsure.test')
+  await host2.getByLabel('Official Email / Employee ID').fill('superadmin@rec.nmitd.test')
   await host2.getByLabel('Password', { exact: true }).fill(PASSWORD)
   await host2.getByRole('button', { name: 'Sign In' }).click()
   await host2.waitForURL(/\/dashboard/)

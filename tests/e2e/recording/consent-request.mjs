@@ -2,7 +2,7 @@
 // R2 recorder - the host manually starts recording during a live meeting and every participant (employees + a guest on a phone-sized
 // screen) must accept before anything is recorded.
 //
-// Isolated environment ONLY (never production): database OneInsureVideoMeetingDB_Rec on LocalDB, API https://localhost:7192,
+// Isolated environment ONLY (never production): database NMITDVideoMeetingDB_Rec on LocalDB, API https://localhost:7192,
 // web http://127.0.0.1:5176 (Vite proxy), an isolated LiveKit instance. Recorder processes are matched by their build path, so a
 // production recorder on the same machine is never touched.
 //
@@ -18,18 +18,18 @@ const ROOT = path.resolve(HERE, '../../..')
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'consent')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const FFPROBE = path.join(process.env.OIC_FFMPEG_DIR ?? 'C:/ffmpeg/bin', 'ffprobe.exe')
 const LIBRARY = path.join(ROOT, 'recording/e2e/library')
-const RECORDER_BUILD = path.join(ROOT, 'backend', 'src', 'OneInsure.Connect.Recorder', 'bin').toLowerCase()
+const RECORDER_BUILD = path.join(ROOT, 'backend', 'src', 'NMITD.SmartClass.Recorder', 'bin').toLowerCase()
 const HEADLESS = process.env.E2E_HEADED !== '1'
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const SUPER = 'superadmin@rec.oneinsure.test'
-const HOST = { email: 'rekha.host@rec.oneinsure.test', name: 'Rekha Host' }
-const RAVI = { email: 'ravi.employee@rec.oneinsure.test', name: 'Ravi Employee' }
-const PRIYA = { email: 'priya.sharma@rec.oneinsure.test', name: 'Priya Sharma' }
-const ARJUN = { email: 'arjun.mehta@rec.oneinsure.test', name: 'Arjun Mehta' }
+const SUPER = 'superadmin@rec.nmitd.test'
+const HOST = { email: 'rekha.host@rec.nmitd.test', name: 'Rekha Host' }
+const RAVI = { email: 'ravi.employee@rec.nmitd.test', name: 'Ravi Employee' }
+const PRIYA = { email: 'priya.sharma@rec.nmitd.test', name: 'Priya Sharma' }
+const ARJUN = { email: 'arjun.mehta@rec.nmitd.test', name: 'Arjun Mehta' }
 const GUEST_NAME = 'Neha Guest'
 
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
@@ -164,7 +164,7 @@ const recStatus = (p) => p.evaluate(() => document.querySelector('[data-testid="
 /** Our test recorder processes only (by executable path) - never a production recorder on this machine. */
 function testRecorderPids() {
   const out = execFileSync('powershell', ['-NoProfile', '-Command',
-    "Get-CimInstance Win32_Process -Filter \"Name='OneInsure.Connect.Recorder.exe'\" | ForEach-Object { \"$($_.ProcessId)|$($_.ExecutablePath)\" }"], { encoding: 'utf8' })
+    "Get-CimInstance Win32_Process -Filter \"Name='NMITD.SmartClass.Recorder.exe'\" | ForEach-Object { \"$($_.ProcessId)|$($_.ExecutablePath)\" }"], { encoding: 'utf8' })
   return out.split(/\r?\n/).filter(Boolean).map((l) => l.split('|')).filter(([, p]) => (p ?? '').toLowerCase().startsWith(RECORDER_BUILD)).map(([pid]) => Number(pid))
 }
 function ffprobe(file) {

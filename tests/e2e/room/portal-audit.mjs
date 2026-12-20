@@ -2,7 +2,7 @@
 // and phone sizes. Flags: sideways page scroll; text or controls cut off without "…" (overflow hidden, no ellipsis);
 // elements sticking out of the screen outside a scrolling area; script errors. Screenshots: results/screenshots/pa-*.png
 // Isolated environment only (LocalDB *_Room, API 7191, Vite 5175).
-// Run:  cd "E:\OneInsure Connect\tests\e2e"; node room\portal-audit.mjs [admin|chat]
+// Run:  cd "E:\NMITD Smart Class\tests\e2e"; node room\portal-audit.mjs [admin|chat]
 setTimeout(() => { console.log('WATCHDOG: audit still running after 9.5 min - giving up'); process.exit(2) }, 570_000).unref()
 import fs from 'node:fs'
 import path from 'node:path'
@@ -10,7 +10,7 @@ import { chromium, devices } from 'playwright-core'
 import { HOST, PASSWORD, RESULTS, SHOTS, WEB, exec, log } from './harness.mjs'
 
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
-const ADMIN = 'superadmin@room.oneinsure.test'
+const ADMIN = 'superadmin@room.nmitd.test'
 const part = process.argv[2] ?? 'admin'
 const SIZES = [
   { name: 'pc-1920', ctx: { viewport: { width: 1920, height: 1080 } } },

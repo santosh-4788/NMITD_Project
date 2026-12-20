@@ -21,7 +21,7 @@ for (const [name, viewport] of [['desktop', { width: 1366, height: 900 }], ['pho
   const page = await (await browser.newContext({ baseURL: WEB, viewport, locale: 'en-IN', timezoneId: 'Asia/Kolkata' })).newPage()
   page.setDefaultTimeout(15_000)
   await page.goto('/login')
-  await page.getByLabel('Official Email / Employee ID').fill('rekha.host@rec.oneinsure.test')
+  await page.getByLabel('Official Email / Employee ID').fill('rekha.host@rec.nmitd.test')
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
   await page.getByRole('button', { name: 'Sign In' }).click()
   await page.waitForURL(/\/dashboard/, { timeout: 20_000 })

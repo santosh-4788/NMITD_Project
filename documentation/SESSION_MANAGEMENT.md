@@ -1,6 +1,6 @@
 # Session management
 
-**Audience:** OneInsure Connect operators and developers. **In effect from:** 13 Nov 2026.
+**Audience:** NMITD Smart Class operators and developers. **In effect from:** 13 Nov 2026.
 
 ## Policy
 

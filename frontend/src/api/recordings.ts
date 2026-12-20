@@ -195,8 +195,8 @@ export type SignedLink = { url: string; expiresUtc: string }
 const one = (id: string) => `/recordings/${encodeURIComponent(id)}`
 
 /**
- * 30 Nov 2026: the API builds the signed link from PublicEndpoints:WebBaseUrl (https://www.oneinsure.com/meet), but people also use
- * https://oneinsure.com/meet. The API answers with Cross-Origin-Resource-Policy: same-origin, so a link on the other host is a
+ * 30 Nov 2026: the API builds the signed link from PublicEndpoints:WebBaseUrl (https://www.nmitd.com/meet), but people also use
+ * https://nmitd.com/meet. The API answers with Cross-Origin-Resource-Policy: same-origin, so a link on the other host is a
  * cross-origin load: Chrome blocks the video (it starts, aborts, "error") and the download fetch fails. Always load it from the
  * address the user is on - same path and token, this page's origin. Links that are not on this app's path are left alone.
  */

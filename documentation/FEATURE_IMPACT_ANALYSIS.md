@@ -2,7 +2,7 @@
 
 **Phase 1 (inspection only) — 12 Nov 2026.** No schema, production data or deployment changes were made.
 
-**Repository:** `E:\Beeinsured.com\MeetIQ`. The prompt names `E:\OneInsure Connect`, which is not where the project lives on this server.
+**Repository:** `E:\Beeinsured.com\MeetIQ`. The prompt names `E:\NMITD Smart Class`, which is not where the project lives on this server.
 
 **Stack:**
 - ASP.NET Core minimal API (.NET 10, Dapper)

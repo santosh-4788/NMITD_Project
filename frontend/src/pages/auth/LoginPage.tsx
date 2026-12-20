@@ -78,8 +78,8 @@ export function LoginPage() {
     <div className="w-full max-w-[400px]">
       <AuthCard>
         <div className="mb-6 text-center short:mb-5">
-          <h1 className="text-[21px] leading-7 font-bold tracking-[-0.015em] text-ink">Sign in to Connect</h1>
-          <p className="mt-1.5 text-[13.5px] text-ink-secondary">Use your official OneInsure e-mail or employee code.</p>
+          <h1 className="text-[21px] leading-7 font-bold tracking-[-0.015em] text-ink">Sign in to Smart Class</h1>
+          <p className="mt-1.5 text-[13.5px] text-ink-secondary">Use your official NMITD e-mail or employee code.</p>
         </div>
 
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4.5 short:gap-4">
@@ -92,7 +92,7 @@ export function LoginPage() {
             label="Official Email / Employee ID"
             name="username"
             autoComplete="username"
-            placeholder="name@oneinsure.com or OIC-1001"
+            placeholder="name@nmitd.com or OIC-1001"
             leftIcon={<UserRound className="size-[18px]" />}
             value={login}
             onChange={(e) => {
@@ -121,7 +121,7 @@ export function LoginPage() {
             error={errors.password}
           />
           <div className="flex items-center justify-between">
-            <span className="text-[12.5px] text-ink-muted" data-testid="login-stay-note">You stay signed in while you use Connect</span>
+            <span className="text-[12.5px] text-ink-muted" data-testid="login-stay-note">You stay signed in while you use Smart Class</span>
             <Link to="/forgot-password" className="text-[13px] font-semibold text-brand-700 hover:text-brand-500 hover:underline">
               Forgot password?
             </Link>

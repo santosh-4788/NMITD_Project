@@ -12,7 +12,7 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const MAC_CHROME = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 const MAC_SAFARI = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15'
-const APP_UA = devices['Pixel 7'].userAgent + ' OneInsureConnectApp/1.2.2'
+const APP_UA = devices['Pixel 7'].userAgent + ' NMITDSmartClassApp/1.2.2'
 
 const PROFILES = {
   'windows-chrome': { engine: 'chromium', exe: CHROME, ctx: { viewport: { width: 1440, height: 900 } }, phone: false },

@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-    Starts an ISOLATED OneInsure Connect API instance for the E2E suite.
+    Starts an ISOLATED NMITD Smart Class API instance for the E2E suite.
 
-    - Database: local LocalDB database OneInsureVideoMeetingDB_E2E only (never a shared server).
+    - Database: local LocalDB database NMITDVideoMeetingDB_E2E only (never a shared server).
     - E-mail: disabled (messages stay in app.EmailOutbox of the E2E database).
     - Port: https://localhost:7190 (the developer API on 7180 is not touched).
     - Runs the Debug build with the per-user .NET 10 runtime.
@@ -11,27 +11,27 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $Database = 'OneInsureVideoMeetingDB_E2E',
+    [string] $Database = 'NMITDVideoMeetingDB_E2E',
     [int] $Port = 7190,
     [int] $WebPort = 5174,
     [switch] $SetupAdmin,
-    [string] $AdminEmail = 'superadmin@e2e.oneinsure.test'
+    [string] $AdminEmail = 'superadmin@e2e.nmitd.test'
 )
 $ErrorActionPreference = 'Stop'
 if ($Database -notmatch '_E2E$') { throw 'The E2E API only runs against a database whose name ends in _E2E.' }
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
-$apiDir = Join-Path $root 'backend\src\OneInsure.Connect.Api'
-$dll = Join-Path $apiDir 'bin\Debug\net10.0\OneInsure.Connect.Api.dll'
+$apiDir = Join-Path $root 'backend\src\NMITD.SmartClass.Api'
+$dll = Join-Path $apiDir 'bin\Debug\net10.0\NMITD.SmartClass.Api.dll'
 $dotnet = Join-Path $env:USERPROFILE '.dotnet\dotnet.exe'
 if (-not (Test-Path $dll)) { throw "Debug build not found: $dll. Run: & `"$dotnet`" build -c Debug (in backend)." }
 
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
 $env:ASPNETCORE_URLS = "https://localhost:$Port"
-$env:ConnectionStrings__OneInsure = "Server=(localdb)\MSSQLLocalDB;Database=$Database;Integrated Security=true;TrustServerCertificate=true"
+$env:ConnectionStrings__NMITD = "Server=(localdb)\MSSQLLocalDB;Database=$Database;Integrated Security=true;TrustServerCertificate=true"
 $env:Email__Enabled = 'false'
 $env:Email__Procedure = 'dbo.E2E_EmailDisabled'
-$env:Email__RedirectAllTo = 'nobody@e2e.oneinsure.test'
+$env:Email__RedirectAllTo = 'nobody@e2e.nmitd.test'
 $env:Security__LoginPermitPerMinute = '1000'
 $env:Security__PasswordResetPermitPer5Minutes = '1000'
 $env:Security__AllowedOrigins__0 = "http://localhost:$WebPort"

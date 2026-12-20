@@ -27,7 +27,7 @@ Plan: `CHAT_MODULE_PHASE1.md`, approved on 20 Nov 2026 with decisions D1 to D10.
 
 ## How it is built
 
-- **API:** `backend/src/OneInsure.Connect.Api/Chat/`
+- **API:** `backend/src/NMITD.SmartClass.Api/Chat/`
   - `ChatCore.cs`: access rules, presence, live push;
   - `ChatHub.cs`: SignalR hub plus a 30-second session check;
   - `ChatEndpoints.cs`: REST API;

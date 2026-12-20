@@ -9,9 +9,9 @@
 
 | Component | Location | Separate from media server? |
 |---|---|---|
-| Recorder host (.NET 10 console → Windows Service later) | `backend/src/OneInsure.Connect.Recorder` | Yes. Talks to LiveKit only as a client |
+| Recorder host (.NET 10 console → Windows Service later) | `backend/src/NMITD.SmartClass.Recorder` | Yes. Talks to LiveKit only as a client |
 | Composite layout page (headless Chromium) | `recording/layout` | Yes |
-| Recording policy gate (shared domain library) | `backend/src/OneInsure.Connect.Domain/Recording` | n/a |
+| Recording policy gate (shared domain library) | `backend/src/NMITD.SmartClass.Domain/Recording` | n/a |
 | LiveKit server (media infrastructure) | `video-server/` (native Windows binary, checksum-verified) | Separate process / server |
 | Test harness (synthetic participants, fault injection, media analysis) | `tests/r2-poc/` | n/a |
 

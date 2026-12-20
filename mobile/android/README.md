@@ -1,6 +1,6 @@
-# OneInsure Connect — Android app
+# NMITD Smart Class — Android app
 
-The portal (https://www.oneinsure.com/meet) in a locked-down WebView, plus what a phone browser cannot do:
+The portal (https://www.nmitd.com/meet) in a locked-down WebView, plus what a phone browser cannot do:
 
 - **presenting the phone screen**: a second, screen-only connection to our own video server; server side in `ScreenCompanion`;
 - **keeping the call alive** while another app is open (`MeetingService`).
@@ -20,13 +20,13 @@ $env:ANDROID_HOME = 'C:\Android\sdk'                                   # SDK 35,
 .\publish-apk.ps1        # copies the APK to frontend\public\app + writes android.json
 ```
 
-The website build (`npm run build` in `frontend`) then publishes the APK at `/meet/app/OneInsureConnect.apk`.
+The website build (`npm run build` in `frontend`) then publishes the APK at `/meet/app/NMITDSmartClass.apk`.
 
 **For every release, raise `versionCode` and `versionName`** in `app/build.gradle.kts`. The app offers the update when `android.json` has a higher `versionCode`.
 
 ## Signing key — keep it safe
 
-The key is in `C:\Android\keys\oneinsure-connect.jks`, with its passwords in `keystore.properties` next to it. It is outside the repository and readable only by administrators.
+The key is in `C:\Android\keys\nmitd-smart-class.jks`, with its passwords in `keystore.properties` next to it. It is outside the repository and readable only by administrators.
 
 **Back up both files** to a safe place. Without this key, phones that already have the app **cannot install updates**; everyone would have to uninstall and reinstall.
 
@@ -34,9 +34,9 @@ Certificate SHA-256: `b0e35fac2cba39e6c30751cd2650c1b4134904434a1747d6bd1b2374de
 
 ## Security
 
-- **What runs inside the app:** only `https://www.oneinsure.com/meet/...`. Other links open in the browser. `javascript:`, `file:`, `data:` and `intent:` are blocked. HTTPS only, with system certificates only.
-- **The bridge to the page** (`window.OicAndroid`, androidx.webkit `WebMessageListener`) exists only on pages from `https://www.oneinsure.com`, and only in the main frame.
-- **Where the phone screen goes:** only to `wss://www.oneinsure.com/...`, with a token from our server. That token may publish only a screen; it cannot see, hear, chat or administer. It is short-lived, it is audited (`ROOM_SCREEN_APP_TOKEN_ISSUED`), and it is cut when the person is removed.
+- **What runs inside the app:** only `https://www.nmitd.com/meet/...`. Other links open in the browser. `javascript:`, `file:`, `data:` and `intent:` are blocked. HTTPS only, with system certificates only.
+- **The bridge to the page** (`window.OicAndroid`, androidx.webkit `WebMessageListener`) exists only on pages from `https://www.nmitd.com`, and only in the main frame.
+- **Where the phone screen goes:** only to `wss://www.nmitd.com/...`, with a token from our server. That token may publish only a screen; it cannot see, hear, chat or administer. It is short-lived, it is audited (`ROOM_SCREEN_APP_TOKEN_ISSUED`), and it is cut when the person is removed.
 - **App data:** no backup or device transfer of app data. WebView debugging is on only in debug builds.
 
 ## Tests

@@ -162,7 +162,7 @@ export function NewMeetingDialog({ open, onClose }: { open: boolean; onClose: ()
     >
       <form id="new-meeting" onSubmit={start} className="flex flex-col gap-4">
         {error && <Alert tone="danger">{error}</Alert>}
-        <TextField label="Title" aria-required value={title} maxLength={200} placeholder={`e.g. ${user?.displayName ?? 'Team'} – policy discussion`}
+        <TextField label="Title" aria-required value={title} maxLength={200} placeholder={`e.g. ${user?.displayName ?? 'Team'} – weekly review`}
           error={fieldErrors.title || undefined} data-testid="instant-title"
           onChange={(e) => { setTitle(e.target.value); setFieldErrors((x) => ({ ...x, title: '' })) }} />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

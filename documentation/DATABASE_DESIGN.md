@@ -1,4 +1,4 @@
-# Database Design — OneInsureVideoMeetingDB
+# Database Design — NMITDVideoMeetingDB
 
 **Status:** design for review (Phase 1). DDL/migration scripts are written in Phase 2 after approval.
 **Engine:** Microsoft SQL Server 2019+ (dev: SQL Server Express on the developer PC).
@@ -98,7 +98,7 @@
 
 ## 3. BRD table mapping
 
-| BRD (p.11–13) | OneInsure Connect |
+| BRD (p.11–13) | NMITD Smart Class |
 |---|---|
 | VM_Meeting | mtg.Meetings (EmployeeId → CreatedByEmployeeId; EmployeeName/CustomerName not denormalised, joined instead) |
 | VM_Participant | mtg.MeetingParticipants + mtg.MeetingAttendance (join/leave) |

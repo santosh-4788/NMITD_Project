@@ -1,12 +1,12 @@
 // Phase 5 — recording management, end to end on localhost in Microsoft Edge (headless, fake camera/microphone) with the REAL R2 recorder.
 //
 // Isolated environment (never the developer instance on 7180/5173/5080):
-//   database  OneInsureVideoMeetingDB_Rec on (localdb)\MSSQLLocalDB          (scripts/setup-rec-db.ps1)
+//   database  NMITDVideoMeetingDB_Rec on (localdb)\MSSQLLocalDB          (scripts/setup-rec-db.ps1)
 //   API       https://localhost:7192 (recorder worker in-process, R2 recorder as a separate process)   (scripts/start-rec-api.ps1)
 //   web       Vite dev server http://127.0.0.1:5176 proxying /api to 7192 (OIC_API_TARGET)
 //   LiveKit   the running local dev server ws://127.0.0.1:7880 (not restarted; no webhooks needed)
 //
-// Run:  cd "E:\OneInsure Connect\tests\e2e"; node recording\recording.mjs
+// Run:  cd "E:\NMITD Smart Class\tests\e2e"; node recording\recording.mjs
 //
 // Proves: an administrator configures the training & team policy through the admin API (placeholder wording stays flagged as not
 // confirmed); host and employee join from the UI; both get the policy notice and accept it (append-only consent rows with evidence
@@ -26,16 +26,16 @@ const ROOT = path.resolve(HERE, '../../..')
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const FFPROBE = path.join(process.env.OIC_FFMPEG_DIR ?? 'C:/ffmpeg/ffmpeg-7.1.1-essentials_build/bin', 'ffprobe.exe')
 const LIBRARY = path.join(ROOT, 'recording/e2e/library')
 const HEADLESS = process.env.E2E_HEADED !== '1'
 const RECORD_SECONDS = +(process.env.REC_SECONDS ?? 30)
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only (scripts/setup-rec-db.ps1)
-const SUPER = 'superadmin@rec.oneinsure.test'
-const HOST = { email: 'rekha.host@rec.oneinsure.test', name: 'Rekha Host' }
-const EMP = { email: 'ravi.employee@rec.oneinsure.test', name: 'Ravi Employee' }
+const SUPER = 'superadmin@rec.nmitd.test'
+const HOST = { email: 'rekha.host@rec.nmitd.test', name: 'Rekha Host' }
+const EMP = { email: 'ravi.employee@rec.nmitd.test', name: 'Ravi Employee' }
 
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
 if (/:7180|:5173/.test(WEB)) throw new Error('Never run against the developer instance (7180/5173).')
@@ -255,7 +255,7 @@ ok.start = ok.consent && await tc('REC-05', 'Host starts recording; the R2 recor
     await until(() => p.evaluate(() => document.querySelector('[data-testid="rec-indicator"]')?.getAttribute('data-status') === 'RECORDING'), 'REC indicator not shown', 30_000)
   await view(emp, 'rec-indicator-employee')
   await view(host, 'rec-indicator-host')
-  const procs = execFileSync('powershell', ['-NoProfile', '-Command', "(Get-Process OneInsure.Connect.Recorder -ErrorAction SilentlyContinue | Measure-Object).Count"], { encoding: 'utf8' }).trim()
+  const procs = execFileSync('powershell', ['-NoProfile', '-Command', "(Get-Process NMITD.SmartClass.Recorder -ErrorAction SilentlyContinue | Measure-Object).Count"], { encoding: 'utf8' }).trim()
   return `recording ${recId} RECORDING; REC visible to both; recorder processes: ${procs}`
 })
 

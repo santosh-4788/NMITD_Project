@@ -1,10 +1,10 @@
-# Production Approval Checklist: OneInsure Connect
+# Production Approval Checklist: NMITD Smart Class
 
 Every item must be ✅ with an owner and evidence before production deployment. Status on 31 Oct 2026: **nothing is approved**.
 
 | # | Area | Item | Owner | Status | Evidence |
 |---|---|---|---|---|---|
-| 1 | Domain | Ownership and DNS control of `meet.oneinsure.com` confirmed | IT | ⛔ Pending | |
+| 1 | Domain | Ownership and DNS control of `meet.nmitd.com` confirmed | IT | ⛔ Pending | |
 | 2 | Domain | Final hostnames approved (meet / media / turn) | IT | ⛔ Pending | NETWORK_FIREWALL_REQUIREMENTS §2 |
 | 3 | TLS | Publicly trusted certificate issued; renewal process defined | IT | ⛔ Pending | §3 |
 | 4 | Network | Public IP(s) + 1:1 NAT for media server | Network team | ⛔ Pending | §4 |
@@ -18,7 +18,7 @@ Every item must be ✅ with an owner and evidence before production deployment. 
 | 12 | Recording policy | Existing retention period and expiry action entered | Compliance | ⏳ Values to be supplied | §0 item 3 |
 | 13 | Recording policy | Existing legal-hold practice mapped (if any) | Compliance | ⏳ To confirm | |
 | 14 | Recording policy | Existing play/download access rules mapped to roles | Compliance | ⏳ Values to be supplied | §0 item 4 |
-| 15 | Recording policy | Status set to `ExistingBusinessPolicy` with the policy reference (confirm it covers OneInsure Connect, §0 item 5) | Compliance + Admin | ⏳ | Enforced by RecordingPolicyGate |
+| 15 | Recording policy | Status set to `ExistingBusinessPolicy` with the policy reference (confirm it covers NMITD Smart Class, §0 item 5) | Compliance + Admin | ⏳ | Enforced by RecordingPolicyGate |
 | 16 | Recording | R2 PoC: all mandatory tests PASS on Windows Server 2019 | Dev + you | ⏳ In progress | R2_RECORDER_POC_REPORT |
 | 17 | Recording | Capacity for the target number of concurrent recorded meetings measured | Dev | ⏳ Not started | |
 | 18 | Security | OWASP ASVS L2 verification, threat model, penetration test | Security | ⏳ Not started | |

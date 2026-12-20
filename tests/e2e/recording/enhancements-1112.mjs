@@ -4,7 +4,7 @@
 // one-time API key, revocation), the external API driving a real PLVC recording (date-wise IST folder, file name starting with the Prarambh ID,
 // completion report, signed download) and signed webhooks, and the no-idle-timeout session.
 //
-// Isolated environment ONLY: LocalDB OneInsureVideoMeetingDB_Rec, API https://localhost:7192 (started with Integrations__AllowPrivateWebhookTargets=true),
+// Isolated environment ONLY: LocalDB NMITDVideoMeetingDB_Rec, API https://localhost:7192 (started with Integrations__AllowPrivateWebhookTargets=true),
 // web http://127.0.0.1:5176 (Vite --mode api), isolated LiveKit 127.0.0.1:7890.   Run:  cd tests\e2e; node recording\enhancements-1112.mjs
 import { execFileSync } from 'node:child_process'
 import crypto from 'node:crypto'
@@ -19,13 +19,13 @@ const ROOT = path.resolve(HERE, '../../..')
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'enhancements-1112')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const FF = process.env.OIC_FFMPEG_DIR ?? 'C:/ffmpeg/bin'
 const LIBRARY = path.join(ROOT, 'recording/e2e/library')
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const HOST = 'rekha.host@rec.oneinsure.test'
-const ADMIN = 'superadmin@rec.oneinsure.test'
+const HOST = 'rekha.host@rec.nmitd.test'
+const ADMIN = 'superadmin@rec.nmitd.test'
 
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(WEB)) throw new Error('Local web server only.')
@@ -132,17 +132,17 @@ const ok1 = await tc('EN-01', 'Instant meeting → Customer PLVC: Prarambh Main 
   await host.getByTestId('prarambh-main-id').fill(PRARAMBH_UI)
   const rows = host.getByTestId('participant-row')
   await rows.nth(0).getByTestId('participant-name').fill('Kavita Customer')
-  await rows.nth(0).getByTestId('participant-email').fill('kavita.customer@rec.oneinsure.test')
+  await rows.nth(0).getByTestId('participant-email').fill('kavita.customer@rec.nmitd.test')
   await host.getByTestId('participant-add').click()
   await rows.nth(1).getByTestId('participant-name').fill('Nikhil Nominee')
-  await rows.nth(1).getByTestId('participant-email').fill('KAVITA.customer@rec.oneinsure.test')
+  await rows.nth(1).getByTestId('participant-email').fill('KAVITA.customer@rec.nmitd.test')
   await host.getByTestId('participant-add').click()
   check((await rows.count()) === 3, 'add (+) did not add a row')
   await rows.nth(2).getByTestId('participant-remove').click()
   check((await rows.count()) === 2, 'remove (×) did not remove the row')
   await host.getByTestId('start-instant').click()
   await host.getByText('This participant is listed twice.').waitFor()
-  await rows.nth(1).getByTestId('participant-email').fill('nikhil.nominee@rec.oneinsure.test')
+  await rows.nth(1).getByTestId('participant-email').fill('nikhil.nominee@rec.nmitd.test')
   await shot(host, 'en01-plvc-instant-dialog')
   const t0 = Date.now()
   await host.getByTestId('start-instant').click()
@@ -153,7 +153,7 @@ const ok1 = await tc('EN-01', 'Instant meeting → Customer PLVC: Prarambh Main 
   const row = sql(`SELECT m.PrarambhMainId, c.FullName, c.Email, c.CustomerRef, (SELECT COUNT(*) FROM mtg.MeetingParticipants p WHERE p.MeetingId = m.MeetingId AND p.ParticipantType = 'GUEST') AS Guests
     FROM mtg.Meetings m JOIN crm.Customers c ON c.CustomerId = m.CustomerId WHERE m.PublicId = '${id}'`)[0]
   check(row?.PrarambhMainId === PRARAMBH_UI, `stored Prarambh ${row?.PrarambhMainId}`)
-  check(row.Email === 'kavita.customer@rec.oneinsure.test' && row.Guests === 1, `customer/guests ${JSON.stringify(row)}`)
+  check(row.Email === 'kavita.customer@rec.nmitd.test' && row.Guests === 1, `customer/guests ${JSON.stringify(row)}`)
   await host.getByRole('button', { name: 'Start meeting' }).click()
   await host.locator('[data-testid="meeting-room"]').waitFor({ timeout: 25_000 })
   const links = await until(async () => (await host.getByTestId('customer-link').count()) >= 2 && host.getByTestId('customer-link').count(), 'invite dialog did not list both participant links', 15_000)
@@ -172,7 +172,7 @@ ok1 && await tc('EN-02', 'Schedule meeting → Customer PLVC: participant rows +
   await host.getByTestId('prarambh-main-id').fill(prarambh)
   const rows = host.getByTestId('participant-row')
   await rows.nth(0).getByTestId('participant-name').fill('Meera Customer')
-  await rows.nth(0).getByTestId('participant-email').fill('meera.customer@rec.oneinsure.test')
+  await rows.nth(0).getByTestId('participant-email').fill('meera.customer@rec.nmitd.test')
   await shot(host, 'en02-schedule-plvc')
   // The form defaults to the next free slot today (always in the future).
   await host.getByRole('button', { name: 'Schedule meeting', exact: true }).click()
@@ -184,7 +184,7 @@ ok1 && await tc('EN-02', 'Schedule meeting → Customer PLVC: participant rows +
   const shown = (await host.getByTestId('detail-prarambh').innerText()).trim()
   check(shown === prarambh, `detail shows "${shown}"`)
   const id = host.url().match(/meetings\/([0-9a-f-]{36})/)[1]
-  const mails = scalar(`SELECT COUNT(*) AS v FROM app.EmailOutbox o JOIN mtg.Meetings m ON m.MeetingId = o.RelatedMeetingId WHERE m.PublicId = '${id}' AND o.ToAddress = N'meera.customer@rec.oneinsure.test'`)
+  const mails = scalar(`SELECT COUNT(*) AS v FROM app.EmailOutbox o JOIN mtg.Meetings m ON m.MeetingId = o.RelatedMeetingId WHERE m.PublicId = '${id}' AND o.ToAddress = N'meera.customer@rec.nmitd.test'`)
   await shot(host, 'en02-detail-prarambh')
   await api(host, 'POST', `/meetings/${id}/cancel`, { reason: 'E2E cleanup' })
   return `scheduled; detail page Prarambh Main ID ${shown}; invitation e-mails queued for the customer: ${mails}`
@@ -280,7 +280,7 @@ ok5 && await tc('EN-06', 'External API → real PLVC recording: IST date folder,
     const prarambh = String(Number(PRARAMBH_UI) + 2)
     const created = await ext(apiKey, 'POST', '/meetings', {
       category: 'Customer-PLVC', meetingType: 'Instant', meetingTitle: 'API PLVC call', prarambhMainId: prarambh, host: { email: HOST },
-      participants: [{ name: 'Kavita Customer', email: 'kavita.customer@rec.oneinsure.test' }], durationMinutes: 15, externalReference: 'E2E-REF-9',
+      participants: [{ name: 'Kavita Customer', email: 'kavita.customer@rec.nmitd.test' }], durationMinutes: 15, externalReference: 'E2E-REF-9',
     }, { 'Idempotency-Key': `e2e-${prarambh}` })
     check(created.status === 201, `create ${created.status} ${JSON.stringify(created.body)}`)
     const code = created.body.meetingId

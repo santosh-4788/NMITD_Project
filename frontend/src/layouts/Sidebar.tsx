@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { LogOut, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { ConnectLogo, ConnectMark } from '../components/brand/ConnectLogo'
-import { OneInsureLogo } from '../components/brand/OneInsureLogo'
+import { NMITDLogo } from '../components/brand/NMITDLogo'
 import { useAuth } from '../auth/AuthContext'
 import { cn } from '../lib/cn'
 import { navigation } from './navigation'
@@ -134,7 +134,7 @@ export function Sidebar({ collapsed, onToggle, mobile, onClose }: Props) {
         {!narrow && (
           <div className="mt-2 flex items-center justify-between gap-2 rounded-md bg-white/4 px-3 py-2">
             <span className="text-[10.5px] leading-tight text-white/45">A platform by</span>
-            <OneInsureLogo height={18} />
+            <NMITDLogo height={18} />
           </div>
         )}
       </div>

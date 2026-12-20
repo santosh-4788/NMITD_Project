@@ -8,7 +8,7 @@ import { inAndroidApp } from './room/androidBridge'
 type AppInfo = { versionCode: number; versionName: string; url: string; sizeMb?: number; sha256?: string; minAndroid?: string; released?: string }
 
 /**
- * /get-app (public): the OneInsure Connect Android app, downloaded from our own server (no store, no paid service).
+ * /get-app (public): the NMITD Smart Class Android app, downloaded from our own server (no store, no paid service).
  * The app adds what phone browsers cannot do: presenting the phone screen, and keeping the call going while another app
  * is open. iPhones keep using the browser (presenting works there from iOS 27.2).
  */
@@ -27,7 +27,7 @@ export function AppDownloadPage() {
 
   return (
     <AuthCard wide>
-      <AuthHeading icon={<Smartphone className="size-6" />} title="OneInsure Connect for Android"
+      <AuthHeading icon={<Smartphone className="size-6" />} title="NMITD Smart Class for Android"
         description="Join meetings from your phone and present your phone screen - which phone browsers cannot do." />
       {inAndroidApp() ? (
         <p className="rounded-md bg-success-soft px-3.5 py-3 text-[13.5px] text-success" data-testid="app-already">You are using the app{info ? ` (latest version ${info.versionName})` : ''}.</p>
@@ -43,13 +43,13 @@ export function AppDownloadPage() {
       <ol className="mt-5 flex flex-col gap-3">
         <li className={step}><span className={num}>1</span>Open this page on your Android phone (Android {info?.minAndroid ?? '8'} or newer) and tap Download.</li>
         <li className={step}><span className={num}>2</span>Open the downloaded file. If asked, allow your browser to "install unknown apps" (Settings → Apps → Chrome → Install unknown apps), then tap Install.</li>
-        <li className={step}><span className={num}>3</span>Open OneInsure Connect and sign in, or open a meeting link - it opens in the app.</li>
+        <li className={step}><span className={num}>3</span>Open NMITD Smart Class and sign in, or open a meeting link - it opens in the app.</li>
       </ol>
 
       <div className="mt-5 flex flex-col gap-2.5 rounded-md border border-line bg-surface-muted p-3.5 text-[12.5px] leading-5 text-ink-secondary">
         <p className="flex gap-2"><MonitorUp className="mt-0.5 size-4 shrink-0 text-brand-600" /><span className="min-w-0">In a meeting, tap More (⋯) → Present, then Start now. A notification shows while your screen is shared; tap Stop there or in the meeting.</span></p>
         <p className="flex gap-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-600" />
-          <span className="min-w-0">Downloaded only from oneinsure.com. The app opens only OneInsure Connect pages and sends your screen only to our own server.
+          <span className="min-w-0">Downloaded only from nmitd.com. The app opens only NMITD Smart Class pages and sends your screen only to our own server.
             {info?.sha256 ? <> File check (SHA-256): <code className="break-all text-[11px]">{info.sha256}</code></> : null}</span>
         </p>
       </div>

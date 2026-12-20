@@ -3,11 +3,11 @@ import { useParticipants } from '@livekit/components-react'
 import type { Participant } from 'livekit-client'
 
 /**
- * The OneInsure Connect Android app (mobile/android, 19 Nov 2026). The app shows this website in a WebView and adds what a
+ * The NMITD Smart Class Android app (mobile/android, 19 Nov 2026). The app shows this website in a WebView and adds what a
  * phone browser cannot do: presenting the phone screen (a second, screen-only connection "<identity>.screen" - see
  * ScreenCompanion on the server) and keeping the call alive in the background.
  *
- * `window.OicAndroid` exists only inside the app, only on https://www.oneinsure.com pages (Android WebMessageListener,
+ * `window.OicAndroid` exists only inside the app, only on https://www.nmitd.com pages (Android WebMessageListener,
  * origin-locked by the WebView itself). Messages are JSON strings; see MainActivity.kt for the protocol.
  */
 

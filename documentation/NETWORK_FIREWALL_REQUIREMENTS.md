@@ -1,23 +1,23 @@
-# OneInsure Connect — Network & Firewall Requirements
+# NMITD Smart Class — Network & Firewall Requirements
 
-**Audience:** OneInsure IT / network / security team
+**Audience:** NMITD IT / network / security team
 **Status:** REQUEST FOR REVIEW. **Nothing here has been approved or configured.** No rule may be applied until the authorised network team approves it.
 **Version:** 0.1 (31 Oct 2026)
 
-> **Not decided yet.** Hostnames, IP addresses and port choices below are *proposals*. The customer URL `meet.oneinsure.com` depends on confirming domain ownership, DNS control and IT approval. All names are configuration values in the application and can change without code changes.
+> **Not decided yet.** Hostnames, IP addresses and port choices below are *proposals*. The customer URL `meet.nmitd.com` depends on confirming domain ownership, DNS control and IT approval. All names are configuration values in the application and can change without code changes.
 
 ---
 
 ## 1. What needs to be reachable, and why
 
-OneInsure Connect has four server roles, all on OneInsure premises, on Windows Server 2019:
+NMITD Smart Class has four server roles, all on NMITD premises, on Windows Server 2019:
 
 | Role | Software | Reachable from the internet? |
 |---|---|---|
 | **A. Application server** | IIS 10: web app + ASP.NET Core API + SignalR, Windows background worker | **Yes**: HTTPS 443 only, through the perimeter firewall/reverse proxy |
 | **B. Media server** | LiveKit SFU (WebRTC), embedded TURN | **Yes**: HTTPS/WSS 443 (via A's reverse proxy) + WebRTC media ports |
-| **C. Recording server** | OneInsure recorder service (headless Chromium + FFmpeg) | **No**: internal only |
-| **D. Existing SQL Server** | OneInsureVideoMeetingDB | **No**: internal only |
+| **C. Recording server** | NMITD recorder service (headless Chromium + FFmpeg) | **No**: internal only |
+| **D. Existing SQL Server** | NMITDVideoMeetingDB | **No**: internal only |
 | Supporting | Company SMTP relay, monitoring (Prometheus/Grafana), backup share | **No**: internal only |
 
 Customers join from ordinary browsers on home Wi-Fi, mobile data and corporate networks. They install nothing. Employees join from the LAN/VPN or remotely.
@@ -26,9 +26,9 @@ Customers join from ordinary browsers on home Wi-Fi, mobile data and corporate n
 
 | Proposed name | Points to | Purpose |
 |---|---|---|
-| `meet.oneinsure.com` | Public IP-1 (application / reverse proxy) | Web app, customer join links, REST API (`/api`), SignalR (`/hubs`) |
-| `media.meet.oneinsure.com` | Public IP-1 (WSS signalling via reverse proxy) | LiveKit signalling over WSS. Media itself uses IP-2 (see §4) |
-| `turn.meet.oneinsure.com` | Public IP-2 (media server) | TURN/TLS relay for networks that block UDP |
+| `meet.nmitd.com` | Public IP-1 (application / reverse proxy) | Web app, customer join links, REST API (`/api`), SignalR (`/hubs`) |
+| `media.meet.nmitd.com` | Public IP-1 (WSS signalling via reverse proxy) | LiveKit signalling over WSS. Media itself uses IP-2 (see §4) |
+| `turn.meet.nmitd.com` | Public IP-2 (media server) | TURN/TLS relay for networks that block UDP |
 
 - **Split-horizon DNS recommended.** Internal DNS resolves the same names to internal addresses, so employee traffic stays on the LAN and no hairpin NAT is needed.
 - Records: A records (IPv4). See §7 for IPv6.
@@ -36,7 +36,7 @@ Customers join from ordinary browsers on home Wi-Fi, mobile data and corporate n
 
 ## 3. TLS certificates
 
-- A certificate from a **publicly trusted CA** covering `meet.oneinsure.com`, `media.meet.oneinsure.com` and `turn.meet.oneinsure.com` (SAN or wildcard `*.meet.oneinsure.com` + apex). Browsers refuse camera/microphone access and secure WebSockets without a trusted certificate.
+- A certificate from a **publicly trusted CA** covering `meet.nmitd.com`, `media.meet.nmitd.com` and `turn.meet.nmitd.com` (SAN or wildcard `*.meet.nmitd.com` + apex). Browsers refuse camera/microphone access and secure WebSockets without a trusted certificate.
 - TLS 1.2 minimum, TLS 1.3 preferred. Legacy protocols and ciphers disabled on IIS (IIS Crypto or registry, per your hardening standard).
 - Renewal: your existing CA process, or ACME (win-acme, free) if policy allows. Needs IT decision.
 
@@ -49,7 +49,7 @@ Customers join from ordinary browsers on home Wi-Fi, mobile data and corporate n
 
 The media server must know its own public address (LiveKit `rtc.node_ip`, set explicitly). We deliberately do **not** let it discover the address through public STUN servers, so no third-party service is contacted.
 
-## 5. Inbound firewall rules (internet → OneInsure)
+## 5. Inbound firewall rules (internet → NMITD)
 
 | # | Source | Destination | Protocol / port | Purpose | Required? |
 |---|---|---|---|---|---|
@@ -60,7 +60,7 @@ The media server must know its own public address (LiveKit `rtc.node_ip`, set ex
 | IN-5 | Any | IP-2 → Media server | UDP 3478 | TURN/UDP | Yes |
 | IN-6 | Any | IP-2 → Media server | TCP 443 (2-IP option) **or** TCP 5349 (1-IP option) | TURN/TLS for UDP-blocked networks | Yes |
 
-**Reverse-proxy rule for IN-1:** forward `wss://media.meet.oneinsure.com/rtc*` to LiveKit `:7880` and **block `/twirp/*` from the internet**. That path is LiveKit's server-administration API, used only internally by the application server.
+**Reverse-proxy rule for IN-1:** forward `wss://media.meet.nmitd.com/rtc*` to LiveKit `:7880` and **block `/twirp/*` from the internet**. That path is LiveKit's server-administration API, used only internally by the application server.
 
 ## 6. Internal traffic (LAN only, never exposed)
 
@@ -95,7 +95,7 @@ The media server must know its own public address (LiveKit `rtc.node_ip`, set ex
 | All servers | Windows Update / WSUS, NTP, CA OCSP/CRL endpoints | Patching, time sync, certificate revocation checks |
 | App server | Company SMTP relay (internal) | Email |
 | Media / recording servers | **No internet access required** | Verified in the PoC: clients receive **no third-party STUN/TURN servers**. LiveKit is configured not to query public STUN |
-| Customer / employee browsers | `meet.oneinsure.com` TCP 443; IP-2 UDP 7882, TCP 7881, UDP 3478, TCP 443/5349 | Joining meetings |
+| Customer / employee browsers | `meet.nmitd.com` TCP 443; IP-2 UDP 7882, TCP 7881, UDP 3478, TCP 443/5349 | Joining meetings |
 
 No paid or third-party cloud service is contacted at runtime.
 
@@ -105,10 +105,10 @@ Templates only. Do not apply without approval. Scope `RemoteAddress` per your zo
 
 ```powershell
 # Media server (inbound from Internet via NAT)
-New-NetFirewallRule -DisplayName "OIC LiveKit RTC UDP 7882" -Direction Inbound -Protocol UDP -LocalPort 7882 -Action Allow -Program "D:\OneInsureConnect\video-server\bin\livekit-server.exe"
-New-NetFirewallRule -DisplayName "OIC LiveKit RTC TCP 7881" -Direction Inbound -Protocol TCP -LocalPort 7881 -Action Allow -Program "D:\OneInsureConnect\video-server\bin\livekit-server.exe"
-New-NetFirewallRule -DisplayName "OIC TURN UDP 3478"        -Direction Inbound -Protocol UDP -LocalPort 3478 -Action Allow -Program "D:\OneInsureConnect\video-server\bin\livekit-server.exe"
-New-NetFirewallRule -DisplayName "OIC TURN TLS"             -Direction Inbound -Protocol TCP -LocalPort 443  -Action Allow -Program "D:\OneInsureConnect\video-server\bin\livekit-server.exe"
+New-NetFirewallRule -DisplayName "OIC LiveKit RTC UDP 7882" -Direction Inbound -Protocol UDP -LocalPort 7882 -Action Allow -Program "D:\NMITDSmartClass\video-server\bin\livekit-server.exe"
+New-NetFirewallRule -DisplayName "OIC LiveKit RTC TCP 7881" -Direction Inbound -Protocol TCP -LocalPort 7881 -Action Allow -Program "D:\NMITDSmartClass\video-server\bin\livekit-server.exe"
+New-NetFirewallRule -DisplayName "OIC TURN UDP 3478"        -Direction Inbound -Protocol UDP -LocalPort 3478 -Action Allow -Program "D:\NMITDSmartClass\video-server\bin\livekit-server.exe"
+New-NetFirewallRule -DisplayName "OIC TURN TLS"             -Direction Inbound -Protocol TCP -LocalPort 443  -Action Allow -Program "D:\NMITDSmartClass\video-server\bin\livekit-server.exe"
 # LiveKit API/signalling 7880: only from the app server and recording server
 New-NetFirewallRule -DisplayName "OIC LiveKit API (internal)" -Direction Inbound -Protocol TCP -LocalPort 7880 -RemoteAddress <APP_SERVER_IP>,<RECORDER_IP> -Action Allow
 ```
@@ -125,7 +125,7 @@ New-NetFirewallRule -DisplayName "OIC LiveKit API (internal)" -Direction Inbound
 
 ## 11. Validation once configured (performed with the network team)
 
-1. External TLS test of `meet.oneinsure.com` (certificate chain, TLS ≥ 1.2).
+1. External TLS test of `meet.nmitd.com` (certificate chain, TLS ≥ 1.2).
 2. From a mobile-data device: open a test meeting and confirm media flows over **UDP 7882**.
 3. Block UDP on a test network: confirm fallback to **TCP 7881**, then **TURN/TLS**.
 4. From a strict corporate network (only 443 allowed): confirm TURN/TLS works.
@@ -136,7 +136,7 @@ New-NetFirewallRule -DisplayName "OIC LiveKit API (internal)" -Direction Inbound
 
 | Item | Approved by | Date | Reference |
 |---|---|---|---|
-| Domain `meet.oneinsure.com` ownership / DNS control | | | |
+| Domain `meet.nmitd.com` ownership / DNS control | | | |
 | Public IP(s) and NAT | | | |
 | Inbound rules IN-1 … IN-6 | | | |
 | TLS certificate | | | |

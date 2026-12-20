@@ -13,7 +13,7 @@ const apiTarget = env.OIC_API_TARGET || 'https://localhost:7180'
 const allowedHosts = ['startling-affair-constrict.ngrok-free.dev', ...(env.OIC_ALLOWED_HOSTS ?? '').split(',').map((h) => h.trim()).filter(Boolean)]
 
 export default defineConfig(({ command }) => ({
-  // Production build is served under https://www.oneinsure.com/meet/ (IIS sub-application);
+  // Production build is served under https://www.nmitd.com/meet/ (IIS sub-application);
   // dev server keeps serving from the origin root.
   base: command === 'build' ? '/meet/' : '/',
   plugins: [react(), tailwindcss()],

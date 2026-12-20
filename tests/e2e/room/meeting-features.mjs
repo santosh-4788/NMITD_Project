@@ -18,12 +18,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots')
 const WEB = process.env.ROOM_WEB ?? 'http://127.0.0.1:5175'
-const DB = process.env.ROOM_DB ?? 'OneInsureVideoMeetingDB_Room'
+const DB = process.env.ROOM_DB ?? 'NMITDVideoMeetingDB_Room'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const PASSWORD = 'Room!Strong#Pass2026' // local test database only (scripts/setup-room-db.ps1)
-const ADMIN = 'superadmin@room.oneinsure.test'
-const HOST = { email: 'hema.host@room.oneinsure.test', name: 'Hema Host' }
-const EMP = { email: 'esha.employee@room.oneinsure.test', name: 'Esha Employee' }
+const ADMIN = 'superadmin@room.nmitd.test'
+const HOST = { email: 'hema.host@room.nmitd.test', name: 'Hema Host' }
+const EMP = { email: 'esha.employee@room.nmitd.test', name: 'Esha Employee' }
 const GUEST = { email: 'gita.guest@example.test', name: 'Gita Guest' }
 const KEYS = ['REACTIONS', 'POLLS', 'PRIVATE_CHAT', 'WHITEBOARD', 'BACKGROUND_EFFECTS', 'NOISE_SUPPRESSION', 'CAMERA_FLIP', 'MEETING_MINUTES']
 
@@ -432,7 +432,7 @@ ok.late = ok.board && await tc('MF-07', 'Late joiner (guest, on a 390 px phone) 
 })
 
 ok.bg = ok.join && await tc('MF-08', 'Background blur and image (processed in the browser, assets from our own server)',
-  'Employee chooses Blur, then "OneInsure blue"; no error; the host still receives the employee’s video; the MediaPipe files come from the app’s own origin only', async () => {
+  'Employee chooses Blur, then "NMITD blue"; no error; the host still receives the employee’s video; the MediaPipe files come from the app’s own origin only', async () => {
     await emp.getByTestId('ctl-tools').click()
     await emp.getByTestId('tools-effects').click()
     await emp.getByTestId('effects-settings').waitFor()

@@ -1,6 +1,6 @@
-# OneInsure Connect API (v1)
+# NMITD Smart Class API (v1)
 
-Base path `/api/v1`. JSON in and out. ASP.NET Core 10 (`backend/src/OneInsure.Connect.Api`). Status: Phase 2.
+Base path `/api/v1`. JSON in and out. ASP.NET Core 10 (`backend/src/NMITD.SmartClass.Api`). Status: Phase 2.
 
 ## Conventions
 
@@ -94,7 +94,7 @@ Guards:
 
 - `GET /health` → `{status:"Healthy"}` or 503. No details.
 - `setup-admin --email <e-mail>` (command line, not HTTP): creates the first SuperAdmin with a one-time password.
-- Configuration: `ConnectionStrings:OneInsure` (user secrets / environment only), `Security:*`, `PublicEndpoints:WebBaseUrl`, `DataProtection:KeysPath` (production; back it up, because it encrypts the MFA secrets).
+- Configuration: `ConnectionStrings:NMITD` (user secrets / environment only), `Security:*`, `PublicEndpoints:WebBaseUrl`, `DataProtection:KeysPath` (production; back it up, because it encrypts the MFA secrets).
 
 ---
 

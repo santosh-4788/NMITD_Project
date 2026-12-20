@@ -1,4 +1,4 @@
-# Development Recovery Report: OneInsure Connect
+# Development Recovery Report: NMITD Smart Class
 
 **Date:** 31 Oct 2026
 **Reason:** the developer laptop shut down unexpectedly during development, and the previous Claude Code conversation is not available.
@@ -9,12 +9,12 @@
 ## 1. Project structure (actual)
 
 ```
-E:\OneInsure Connect
+E:\NMITD Smart Class
 ├─ frontend/            React 19 + TS + Vite + Tailwind v4 SPA: design system, auth screens, app shell, dashboard (demo data)
-├─ backend/             OneInsure.Connect.sln (.NET 10)
-│  ├─ src/OneInsure.Connect.Domain     Recording policy + enforcement gate
-│  ├─ src/OneInsure.Connect.Recorder   R2 recorder host (Playwright/headless Chromium + FFmpeg), PoC
-│  └─ tests/OneInsure.Connect.Domain.Tests   15 xUnit tests
+├─ backend/             NMITD.SmartClass.sln (.NET 10)
+│  ├─ src/NMITD.SmartClass.Domain     Recording policy + enforcement gate
+│  ├─ src/NMITD.SmartClass.Recorder   R2 recorder host (Playwright/headless Chromium + FFmpeg), PoC
+│  └─ tests/NMITD.SmartClass.Domain.Tests   15 xUnit tests
 ├─ recording/layout/    Composite layout page run inside the recorder's headless Chromium
 ├─ recording/spool, recording/output   PoC artefacts (git-ignored)
 ├─ video-server/        LiveKit 1.13.11 native Windows binary (checksum-verified), dev config, start script
@@ -24,7 +24,7 @@ E:\OneInsure Connect
 ├─ database/            NEW (this session): migrations V001–V010, runner, README
 ├─ tests/database/      NEW (this session): DB test driver + assertions
 ├─ backups/             NEW (this session): pre-resume snapshot (git-ignored)
-└─ assets/logo/         Connect mark, OneInsure corporate logo
+└─ assets/logo/         Connect mark, NMITD corporate logo
 ```
 
 ## 2. Technology stack (existing; unchanged)
@@ -34,7 +34,7 @@ E:\OneInsure Connect
 | Frontend | React 19, TypeScript, Vite 8 (rolldown), Tailwind CSS v4, React Router, Motion, Plus Jakarta Sans (self-hosted) | `frontend/package.json`, build output |
 | Backend | .NET 10 (SDK 10.0.403, user-profile install `%USERPROFILE%\.dotnet`) | `dotnet --list-sdks` |
 | Media server | LiveKit Server 1.13.11, native Windows | `video-server/bin` |
-| Recorder (PoC) | .NET 10 + Microsoft.Playwright (Edge/Chromium headless) + FFmpeg 7.1.1 | `backend/src/OneInsure.Connect.Recorder` |
+| Recorder (PoC) | .NET 10 + Microsoft.Playwright (Edge/Chromium headless) + FFmpeg 7.1.1 | `backend/src/NMITD.SmartClass.Recorder` |
 | Database | SQL Server 2019+ design; SQL Server 2022 Express installed; LocalDB 2019 available | `sqlcmd`, `sqllocaldb` |
 | Tooling | Node 22.14, sqlcmd (ODBC 17) | |
 
@@ -65,7 +65,7 @@ A "planned page" is the honest placeholder `PlannedModulePage`, not an implement
 | Automated reminders | P (DB only) | — | — | `mtg.MeetingReminders` (dedupe key), `mtg.usp_ClaimDueReminders` | DB assertions |
 | Notification centre | UI shell (demo list) | `layouts/Header.tsx` `NotificationBell` | — | `mtg.MeetingNotifications` | — |
 | Recording consent | P | Policy gate `Domain/Recording/RecordingPolicy.cs` (CT); consent capture UI NS | — | `mtg.MeetingConsent` (append-only) | 15/15 unit, 4/4 e2e refusals |
-| Recording engine (R2) | P, **PoC only** | `backend/src/OneInsure.Connect.Recorder/*`, `recording/layout` | CLI `record` | `rec.RecordingJobs`, `rec.usp_ClaimRecordingJobs` | See §7. **Not production-ready** |
+| Recording engine (R2) | P, **PoC only** | `backend/src/NMITD.SmartClass.Recorder/*`, `recording/layout` | CLI `record` | `rec.RecordingJobs`, `rec.usp_ClaimRecordingJobs` | See §7. **Not production-ready** |
 | Recording library | NS | planned page | — | `rec.MeetingRecordings`, `rec.RecordingAccessLog` | — |
 | Recording verification | IT/P | `Recorder/Finalizer.cs` (ffprobe, full decode, faststart, SHA-256) | — | `CHECK` COMPLETED ⇒ verified | Exercised in PoC; rejected 3 bad files |
 | Attendance | NS | — | — | `mtg.MeetingAttendance` | — |
@@ -128,7 +128,7 @@ The whole Phase 2 API is missing: ASP.NET Core API, authentication (login, MFA, 
 
 **R2 status:** still a **proof-of-concept**. Not yet run: T08 (30-min soak), T09 (concurrency), Firefox/Safari/iOS playback, and everything on the Windows Server 2019 host.
 
-### 7b. Database (LocalDB 2019, disposable `OneInsureVideoMeetingDB_Test_*`, dropped afterwards)
+### 7b. Database (LocalDB 2019, disposable `NMITDVideoMeetingDB_Test_*`, dropped afterwards)
 
 `tests/database/Test-Database.ps1`: deploy V001–V010 ✅ · re-deploy is a no-op ✅ · editing an applied migration is refused ✅ · `assertions.sql` **37/37** ✅. The assertions cover 35 tables, 2 views, trusted constraints, RCSI, a seed with no credentials and with wider recording access unassigned, owner immutability, customer/host/participant rules, reminder dedupe, lease-based claiming and re-claim, availability (overlap, declined, cancelled, back-to-back, leave, reschedule exclusion), booking app-locks, recording owner and verification rules, StorageKey path safety, append-only consent and audit, computed attendance, and least privilege for `oic_app_role`.
 
@@ -184,7 +184,7 @@ No TODO/FIXME/NotImplemented markers exist in project source. The only hits are 
 
 1. A snapshot was taken first: `backups/recovery-snapshot-2026-10-31-pre-resume.zip` (96 source and config files, **no secrets**, no binaries or recordings) with a SHA-256 manifest.
 2. R2 bench and T01–T07 were re-run **on mains power**. This was the interrupted task (§7a).
-3. **Phase 2, step 1: database migrations** for `OneInsureVideoMeetingDB` (`database/`), with an automated test suite (§7b).
+3. **Phase 2, step 1: database migrations** for `NMITDVideoMeetingDB` (`database/`), with an automated test suite (§7b).
 
 ## 12a. Continued (same day, after the recovery)
 

@@ -10,10 +10,10 @@ import { Api, EMP, HOST, PASSWORD, SHOTS, check, closeAll, exec, loginUI, newPag
 
 exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey IN ('CHAT', 'CHAT_CALLS', 'CHAT_TASKS', 'TASK_COLLAB')")
 exec("UPDATE chat.TRN_ChatCall SET [Status] = 'ENDED', EndedUtc = SYSUTCDATETIME() WHERE [Status] IN ('RINGING', 'ACTIVE')")
-exec("UPDATE chat.MST_ChatUserPreference SET Availability = 'AVAILABLE', QuietEnabled = 0 WHERE UserId IN (SELECT UserId FROM auth.Users WHERE Email IN ('hema.host@room.oneinsure.test', 'esha.employee@room.oneinsure.test'))")
+exec("UPDATE chat.MST_ChatUserPreference SET Availability = 'AVAILABLE', QuietEnabled = 0 WHERE UserId IN (SELECT UserId FROM auth.Users WHERE Email IN ('hema.host@room.nmitd.test', 'esha.employee@room.nmitd.test'))")
 // A made-up employee created the way the account script does it (employee code as login ID, shared default password stored
 // as a hash, change required), put back into its first-sign-in state on every run.
-const NEW = { code: 'XL-TEST-01', email: 'xl.tester@room.oneinsure.test', name: 'Excel Tester' }
+const NEW = { code: 'XL-TEST-01', email: 'xl.tester@room.nmitd.test', name: 'Excel Tester' }
 const DEFAULT_PW = 'Default#Start1' // test database only
 // Hash in the API's format (ASP.NET Identity v3: HMACSHA512, 100000 iterations, 16-byte salt).
 const firstHash = (() => {
@@ -31,7 +31,7 @@ BEGIN
   INSERT auth.UserRoles (UserId, RoleId) SELECT u.UserId, r.RoleId FROM auth.Users u CROSS JOIN auth.Roles r WHERE u.Email = '${NEW.email}' AND r.Code = 'Employee';
 END`)
 const tag = Date.now().toString(36).slice(-5)
-const ANDROID_UA = 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 OneInsureConnectApp/1.2.2'
+const ANDROID_UA = 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 NMITDSmartClassApp/1.2.2'
 const ok = {}
 
 // The live connection starts after the page loads: wait for it (signalr negotiate + a little time).
@@ -52,7 +52,7 @@ ok.login = await tc('LA-01', 'New employee signs in with the employee code and t
     exec(`UPDATE auth.Users SET PasswordHash = '${firstHash}', MustChangePassword = 1, FailedLoginCount = 0, LockoutEndUtc = NULL WHERE Email = '${NEW.email}'`)
     const p = await newPage({ width: 1280, height: 800 })
     await p.goto('/login')
-    check((await p.getByTestId('login-stay-note').innerText()).includes('while you use Connect'), 'no "stay signed in" note')
+    check((await p.getByTestId('login-stay-note').innerText()).includes('while you use Smart Class'), 'no "stay signed in" note')
     await p.getByLabel('Official Email / Employee ID').fill(NEW.code)
     await p.getByLabel('Password', { exact: true }).fill(DEFAULT_PW)
     await p.getByRole('button', { name: 'Sign In' }).click()

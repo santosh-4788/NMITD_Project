@@ -11,12 +11,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'api-docs-page')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const ADMIN = 'superadmin@rec.oneinsure.test'
-const VIEWER = 'arjun.mehta@rec.oneinsure.test' // an Employee; gets the API Documentation Viewer role during the test
-const EMPLOYEE = 'priya.sharma@rec.oneinsure.test'
+const ADMIN = 'superadmin@rec.nmitd.test'
+const VIEWER = 'arjun.mehta@rec.nmitd.test' // an Employee; gets the API Documentation Viewer role during the test
+const EMPLOYEE = 'priya.sharma@rec.nmitd.test'
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(WEB)) throw new Error('Local web server only.')
 fs.mkdirSync(SHOTS, { recursive: true })

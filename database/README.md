@@ -1,4 +1,4 @@
-# OneInsureVideoMeetingDB: migrations
+# NMITDVideoMeetingDB: migrations
 
 These scripts implement [documentation/DATABASE_DESIGN.md](../documentation/DATABASE_DESIGN.md) (rev 1.1). The result is 35 tables in the `auth`, `org`, `crm`, `mtg`, `rec` and `app` schemas, plus 2 views, 5 procedures, 1 table type and 2 database roles (V001–V010); V011–V012 add Phase 3 and recording-management objects. V013 adds instant meetings and shareable links. Applied to `<production-db>`: V001–V013 (verified 2 Nov 2026).
 
@@ -30,7 +30,7 @@ These scripts implement [documentation/DATABASE_DESIGN.md](../documentation/DATA
 # Developer PC (LocalDB: the Windows user owns the instance)
 .\database\deploy-database.ps1 -Server "(localdb)\MSSQLLocalDB" -CreateDatabase
 
-# Tests: create a disposable OneInsureVideoMeetingDB_Test_* database, run assertions, then drop it
+# Tests: create a disposable NMITDVideoMeetingDB_Test_* database, run assertions, then drop it
 powershell -File tests\database\Test-Database.ps1
 ```
 
@@ -43,7 +43,7 @@ On `.\SQLEXPRESS` on the developer PC, the current Windows login (`ROBIN\106433`
 3. Map the application service accounts with Windows authentication. A gMSA is recommended, because it needs no password:
    ```sql
    CREATE LOGIN [DOMAIN\gmsa-oic-api$] FROM WINDOWS;
-   USE OneInsureVideoMeetingDB;
+   USE NMITDVideoMeetingDB;
    CREATE USER [DOMAIN\gmsa-oic-api$] FOR LOGIN [DOMAIN\gmsa-oic-api$];
    ALTER ROLE oic_app_role ADD MEMBER [DOMAIN\gmsa-oic-api$];
    ```

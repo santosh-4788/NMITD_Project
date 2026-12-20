@@ -57,7 +57,7 @@ export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
             </>
           )}
         </nav>
-        <p className="truncate text-[16px] leading-6 font-bold text-ink">{current?.label ?? 'OneInsure Connect'}</p>
+        <p className="truncate text-[16px] leading-6 font-bold text-ink">{current?.label ?? 'NMITD Smart Class'}</p>
       </div>
       {DEMO_MODE && (
         <span className="hidden md:block">

@@ -42,11 +42,11 @@
 - **Deploy:** API swap (5.1 s down) + `npm run build`; no database change. Backup `deploy\_backup-20261130-132307`.
 - **Rollback:** copy `api` (excluding appsettings) and `frontend-dist` back from the backup, then restart MeetIQApi.
 
-## 30 Nov 2026, 13:03 IST — DEPLOYED: recordings play again for people using oneinsure.com/meet (without www)
+## 30 Nov 2026, 13:03 IST — DEPLOYED: recordings play again for people using nmitd.com/meet (without www)
 
 - **Cause:**
-  - The API builds play/download links from `PublicEndpoints:WebBaseUrl` (`https://www.oneinsure.com/meet`) and answers every request with `Cross-Origin-Resource-Policy: same-origin`.
-  - On `https://oneinsure.com/meet` the video was therefore a cross-origin load. Chrome started it, aborted it and reported an error (IIS: 206/502.3 code 64 after ~1 MB), and the player retried three times, then showed "Playback stopped". Each try logged a PLAY in `rec.RecordingAccessLog`.
+  - The API builds play/download links from `PublicEndpoints:WebBaseUrl` (`https://www.nmitd.com/meet`) and answers every request with `Cross-Origin-Resource-Policy: same-origin`.
+  - On `https://nmitd.com/meet` the video was therefore a cross-origin load. Chrome started it, aborted it and reported an error (IIS: 206/502.3 code 64 after ~1 MB), and the player retried three times, then showed "Playback stopped". Each try logged a PLAY in `rec.RecordingAccessLog`.
   - When the user was not also signed in on www, the result was a 401 instead.
   - Download failed the same way.
 - **Fix (website only):** `recordingsApi.play/download` now use the link's path and token on the page's own origin (`sameOriginLink` in `frontend/src/api/recordings.ts`). The API, its links, tokens, security headers and the integration API (`/api/ext`) are unchanged.
@@ -129,7 +129,7 @@
   - `room/browsers.mjs` 104/104, `room/chat-video.mjs` 69/69 + 14/14 (swap, group focus), `login-and-alerts` 7/7, `ios-look` 9/9.
 - **Deploy:**
   - pre-check: 0 live meetings, recordings or calls;
-  - backup `deploy_backup-20261125-143628` (api incl. appsettings, frontend-dist, git diff) + `Oneinsure_v_pre-inactivity-20261125-143628.bak`;
+  - backup `deploy_backup-20261125-143628` (api incl. appsettings, frontend-dist, git diff) + `NMITD_v_pre-inactivity-20261125-143628.bak`;
   - V037 alone;
   - settings;
   - self-contained API swap (4 s down);
@@ -175,7 +175,7 @@
   - new `room/chat-theme.mjs` 90/90 on 10 devices (Windows Chrome/Edge, MacBook, Android, Android app, iPhone/iPad sizes, Safari engine Mac/iPhone/iPad), including a second device picking up the saved theme;
   - `room/browsers.mjs` 104/104, `room/chat.mjs` 10/10, `room/chat-premium.mjs` 15/15, `call-speaker` OK;
   - backend: new `AppearanceTests`, `ChatCallTests` (video), `ChatProfileTests` pass. `AuthApiTests.Login_success…` fails on an older expectation (admins have `recordings.view.all` since V032) — unrelated, not changed.
-- **Deploy:** pre-check 0 live meetings / 0 busy recordings / 0 open calls → backup `deploy_backup-20261125-103939` (api, frontend-dist, git diff/status) + `Oneinsure_v_pre-video-theme-20261125-103939.bak` (copy-only, SQL Server default backup folder) → V035 + V036 → self-contained publish, service swap (4 s down, appsettings kept) → `npm run build`. Health: site 200, API 401 for signed-out requests on `/auth/me` and `/account/appearance`.
+- **Deploy:** pre-check 0 live meetings / 0 busy recordings / 0 open calls → backup `deploy_backup-20261125-103939` (api, frontend-dist, git diff/status) + `NMITD_v_pre-video-theme-20261125-103939.bak` (copy-only, SQL Server default backup folder) → V035 + V036 → self-contained publish, service swap (4 s down, appsettings kept) → `npm run build`. Health: site 200, API 401 for signed-out requests on `/auth/me` and `/account/appearance`.
 - **Rollback:** stop MeetIQApi, robocopy `_backup-20261125-103939api` back (excluding appsettings), start; copy `frontend-dist` back to `frontenddist`; run the V036 then V035 rollback scripts (or restore the .bak).
 
 ## 24 Nov 2026, 15:21–15:30 IST — DEPLOYED: chat enhancement (approved after screenshot review)
@@ -207,7 +207,7 @@
   - chat 10/10, calls 7/7, advanced 8/8, task-collab 15/15, login-and-alerts 7/7, android-app-chat 3/3, chat-phone-view 4/4, ios-look 9/9, call-speaker OK, tasks 7/7.
 - **Deploy:**
   - pre-check clear;
-  - backups: files in `deploy\_backup-20261124-152124`; database `Oneinsure_v_pre-chatpremium-20261124-152124.bak` (68.1 MB, verified);
+  - backups: files in `deploy\_backup-20261124-152124`; database `NMITD_v_pre-chatpremium-20261124-152124.bak` (68.1 MB, verified);
   - V034 applied alone; API restart 7 s, health Healthy; website `npm run build`; `/people/photos` answers 401 without sign-in.
 - **Undo:**
   - copy back `api` (service stopped) and `frontend-dist`;
@@ -239,7 +239,7 @@
   - Production check: one new account with the default password → PASSWORD_CHANGE_REQUIRED, cookie expires 23:30 IST, then logged out.
 - **Deploy:**
   - pre-check clear;
-  - backups: files in `deploy\_backup-20261123-163044`; database `Oneinsure_v_pre-employees-alerts-20261123-163044.bak` (65.1 MB, verified);
+  - backups: files in `deploy\_backup-20261123-163044`; database `NMITD_v_pre-employees-alerts-20261123-163044.bak` (65.1 MB, verified);
   - API restart about 12 s, health Healthy; website `npm run build`.
 - **Undo:** copy back `api` and `frontend-dist`; the new accounts can be deactivated in User Management, or restored from the database backup.
 
@@ -260,7 +260,7 @@
   - the reminder and RSVP tests were updated to the new counts.
 - **Deploy:**
   - pre-check clear;
-  - backups: files in `deploy\_backup-20261122-231941` (incl. the previous `appsettings.Production.json`); database `Oneinsure_v_pre-emailpolicy-20261122-231941.bak` (63.1 MB, verified);
+  - backups: files in `deploy\_backup-20261122-231941` (incl. the previous `appsettings.Production.json`); database `NMITD_v_pre-emailpolicy-20261122-231941.bak` (63.1 MB, verified);
   - API restart about 12 s, health Healthy; website `npm run build`.
 - **Undo:**
   - copy back `api` (service stopped), `frontend-dist` and the old `appsettings.Production.json`;
@@ -304,7 +304,7 @@
   - e2e `task-collab.mjs` 15/15 (new TC-15 repeats the user's steps on an existing task), tasks 7/7.
 - **Deploy:**
   - pre-check: 0 live meetings, recordings, jobs or meetings starting soon;
-  - backups: files in `deploy\_backup-20261121-173247`; database `Oneinsure_v_pre-assignexisting-20261121-173247.bak` (61.1 MB, CHECKSUM + VERIFYONLY);
+  - backups: files in `deploy\_backup-20261121-173247`; database `NMITD_v_pre-assignexisting-20261121-173247.bak` (61.1 MB, CHECKSUM + VERIFYONLY);
   - API: self-contained publish, service restart, about 10 s downtime, health Healthy; new endpoint answers 403 without sign-in, not 404;
   - website: `npm run build`.
 - **Undo:** copy `api` back to `deploy\api` (with the service stopped) and `frontend-dist` back to `frontend\dist`.
@@ -339,7 +339,7 @@
 - **Switch:** TASK_COLLAB is still **OFF** in production. Switching it on at deploy was blocked by a tool permission rule, so it was not done. An admin turns it on in Admin → Meeting Features → "Assign tasks and reviews". Until then, people get the new look, Top 3, quick add, checklists and note colours; assigning, reviews, comments, files and sharing stay hidden.
 - **Backups:**
   - files in `deploy\_backup-20261121-144957` (api, frontend-dist, git diff/status);
-  - database `Oneinsure_v_pre-taskcollab-20261121-144957.bak` (60.1 MB, verified).
+  - database `NMITD_v_pre-taskcollab-20261121-144957.bak` (60.1 MB, verified).
 - **Undo:**
   1. switch TASK_COLLAB off (normal);
   2. full rollback: stop MeetIQApi, copy `api` back from the backup, copy `frontend-dist` back to `frontend\dist`, start MeetIQApi, then run `database/rollback/V033__task_collaboration.rollback.sql`.
@@ -414,7 +414,7 @@ Reported from an iPhone (Chrome): inside a chat, the portal header and the botto
   - Regression: chat-downloads 6/6, chat 10/10, calls 7/7, tasks 7/7, advanced 8/8, sidebar 5/5, receipts 2/2, ios-look 9/9, user-access 3/3, 8 browsers 104/104, android-app-chat 3/3, portal audit 96 with 0 problems.
 - **Backups:**
   - website files in `deploy\_backup-20261120-174728`;
-  - database `Oneinsure_v_pre-phonechat-20261120-174728.bak` (verified).
+  - database `NMITD_v_pre-phonechat-20261120-174728.bak` (verified).
   - Pre-check: 0 live meetings, recordings or jobs.
   - API not restarted; no database change.
   - Undo: copy `frontend-dist` from the backup back to `frontend\dist`.
@@ -440,7 +440,7 @@ Reported from an iPhone (Chrome): inside a chat, the portal header and the botto
   - Full backend run: 132/132 with the required test settings (`OIC_TEST_DATA_PATH`, `OIC_FFMPEG_DIR`). An earlier run without `OIC_FFMPEG_DIR` showed 16 recording-related failures, and the last commit failed them the same way, so they were not real.
 - **Backups:**
   - files in `deploy\_backup-20261120-162056`;
-  - database `Oneinsure_v_pre-downloads-20261120-162056.bak`, 58.1 MB, verified.
+  - database `NMITD_v_pre-downloads-20261120-162056.bak`, 58.1 MB, verified.
   - Pre-check: no live meetings, recordings or jobs.
   - No database change.
 - **Incident during the deploy:** the first copy was a framework-dependent build. The live API is **self-contained** (`-r win-x64 --self-contained`), so the service would not start: "No frameworks were found". The API was down for about 3½ minutes, 17:00:40 to 17:04:12. It was fixed by publishing self-contained and copying again; health returned 200.
@@ -454,10 +454,10 @@ Reported from an iPhone (Chrome): inside a chat, the portal header and the botto
 
 ## 20 Nov 2026, 14:45 IST — APK link: every address form works (main website settings, approved)
 
-Administrator-approved change to the **main OneInsure website's** IIS settings (outside the portal).
-- **Backups:** IIS configuration backup `pre-oneinsure-http-20261120` (`appcmd restore backup` to undo), and the main website's `web.config` copied to `deploy\_backup-20261120-142243\main-website-web.config.bak`.
-- **Main website `web.config`** (`E:\Beeinsured.com\OneInsureWebSite_v2\one-insure-website`): one new first rule, "MeetIQ app links without /meet". It sends `/app/OneInsureConnect.apk`, `/app/android.json` and `/get-app` to the same addresses under `/meet` (302). These are the addresses the earlier broken redirect produced and browsers may have remembered.
-- **IIS site `v2.oneinsure.com`:** added the binding `http *:80:oneinsure.com`. Before, plain `http://oneinsure.com` had no live site and returned a bare 404. The stopped old site `v4.beeinsured.com` also lists this binding, as it already did for `www.oneinsure.com`.
+Administrator-approved change to the **main NMITD website's** IIS settings (outside the portal).
+- **Backups:** IIS configuration backup `pre-nmitd-http-20261120` (`appcmd restore backup` to undo), and the main website's `web.config` copied to `deploy\_backup-20261120-142243\main-website-web.config.bak`.
+- **Main website `web.config`** (`E:\Beeinsured.com\NMITDWebSite_v2\nmitd-website`): one new first rule, "MeetIQ app links without /meet". It sends `/app/NMITDSmartClass.apk`, `/app/android.json` and `/get-app` to the same addresses under `/meet` (302). These are the addresses the earlier broken redirect produced and browsers may have remembered.
+- **IIS site `v2.nmitd.com`:** added the binding `http *:80:nmitd.com`. Before, plain `http://nmitd.com` had no live site and returned a bare 404. The stopped old site `v4.beeinsured.com` also lists this binding, as it already did for `www.nmitd.com`.
 - **Checked afterwards:**
   - The APK downloads from https and http, with or without www, with or without `/meet`.
   - The download page opens; the main website home page is unchanged on https, http, www and no-www.
@@ -467,7 +467,7 @@ Administrator-approved change to the **main OneInsure website's** IIS settings (
 Deployed with approval. 0 live meetings and 0 calls; the next meeting was 68 minutes later.
 
 **Backups:**
-- Database `Oneinsure_v_preAccess_20261120-142243.bak` (verified, 56.1 MB). The earlier `Oneinsure_v_preITusers_20261120-134147.bak` was taken before the users were created.
+- Database `NMITD_v_preAccess_20261120-142243.bak` (verified, 56.1 MB). The earlier `NMITD_v_preITusers_20261120-134147.bak` was taken before the users were created.
 - Files `deploy\_backup-20261120-142243`.
 
 **Per-user module access (V032):**
@@ -503,15 +503,15 @@ Deployed with approval. 0 live meetings and 0 calls; the next meeting was 68 min
 - Audited `EMPLOYEE_CREATED` and `USER_CREATED`.
 
 **Link fix (13:58 IST):**
-- The portal's http→https redirect now keeps the full address, including `/meet` and the query (`frontend/public/web.config`). `http://www.oneinsure.com/meet/...` links, including the APK, work again.
-- `http://oneinsure.com` (no www, no https) still gets a 404 from the server itself: the main website has no plain-http binding for that name, which is outside the portal.
+- The portal's http→https redirect now keeps the full address, including `/meet` and the query (`frontend/public/web.config`). `http://www.nmitd.com/meet/...` links, including the APK, work again.
+- `http://nmitd.com` (no www, no https) still gets a 404 from the server itself: the main website has no plain-http binding for that name, which is outside the portal.
 
 ## 20 Nov 2026, 13:25 IST — Android app 1.1.1 published
 
 Requested by the administrator. versionCode 3. Same signing key, so it updates in place, and the app offers the update itself.
 - No change to the app's own behaviour since 1.1.0. All chat features (read receipts, menu, scrolling chips, Chats | Calls) come from the live website and were already in 1.1.0.
 - Build: unit tests and lint passed; signature checked by `publish-apk.ps1`.
-- `/meet/app/OneInsureConnect.apk`, 26.3 MB, SHA-256 `69e070df0fc8457c6e4131c243ca664e34fedc02c6c5df7ea4ff9af212c24904`.
+- `/meet/app/NMITDSmartClass.apk`, 26.3 MB, SHA-256 `69e070df0fc8457c6e4131c243ca664e34fedc02c6c5df7ea4ff9af212c24904`.
 - Website backup before publishing: `deploy\_backup-20261120-132407` (contains APK 1.1.0).
 
 ## 20 Nov 2026, 13:11 IST — DEPLOYED: chat switcher shows Chats | Calls only; filter chips on one scrolling line (website only)
@@ -559,7 +559,7 @@ Deployed with approval. Delivery note: `documentation/CHAT_MODULE_PHASE5.md`. Ho
 - 0 live meetings, 0 recordings, 0 calls. The next meeting was the following day.
 
 **Backups:**
-- Database `Oneinsure_v_preAdvanced_20261120-111508.bak` (copy-only, CHECKSUM, verified, 55.1 MB).
+- Database `NMITD_v_preAdvanced_20261120-111508.bak` (copy-only, CHECKSUM, verified, 55.1 MB).
 - Files `deploy\_backup-20261120-111508` (`api` 376, `frontend-dist` 56).
 
 **Database (additive):**
@@ -581,9 +581,9 @@ Deployed with approval. Delivery note: `documentation/CHAT_MODULE_PHASE5.md`. Ho
 
 **Android app 1.1.0** (versionCode 2):
 - Same signing key, so phones update in place, and the app offers the update itself.
-- Change: the background notification now reads "OneInsure Connect call or meeting in progress", because chat calls also keep the microphone alive.
+- Change: the background notification now reads "NMITD Smart Class call or meeting in progress", because chat calls also keep the microphone alive.
 - Build: unit tests and lint passed; signature checked by `publish-apk.ps1`.
-- `/meet/app/OneInsureConnect.apk`, SHA-256 `257a5a4fcccf5c27651aa81c8b32972cee66f26c43f5511c3d65191ea4065f9c`, 26.3 MB.
+- `/meet/app/NMITDSmartClass.apk`, SHA-256 `257a5a4fcccf5c27651aa81c8b32972cee66f26c43f5511c3d65191ea4065f9c`, 26.3 MB.
 
 **Tests (test environment):**
 - **Backend:** 125/125.
@@ -606,7 +606,7 @@ Deployed with approval. Delivery note: `documentation/CHAT_MODULE_PHASE4.md`.
 - 0 live meetings and 0 recordings. One meeting was due to start at 10:00 IST, so the API swap was done at 09:42, before joining opened. The API was down for about 10 s.
 
 **Backups:**
-- Database `Oneinsure_v_preTasks_20261120-093927.bak`: copy-only, CHECKSUM, RESTORE VERIFYONLY passed, 54.1 MB.
+- Database `NMITD_v_preTasks_20261120-093927.bak`: copy-only, CHECKSUM, RESTORE VERIFYONLY passed, 54.1 MB.
 - Files `deploy\_backup-20261120-093927` (`api` 376 files, `frontend-dist` 51 files, git diff and status).
 
 **Database (additive only):**
@@ -670,7 +670,7 @@ Deployed with approval. Delivery note: `documentation/CHAT_MODULE_PHASE3.md` (de
 
 **Pre-checks and backups:**
 - 0 live meetings, 0 recordings and 0 meetings starting soon, checked before the database change and again before the API swap.
-- Database backup `Oneinsure_v_preCalls_20261120-061740.bak`: copy-only, CHECKSUM, RESTORE VERIFYONLY passed, 53.1 MB, in the SQL Server default backup folder.
+- Database backup `NMITD_v_preCalls_20261120-061740.bak`: copy-only, CHECKSUM, RESTORE VERIFYONLY passed, 53.1 MB, in the SQL Server default backup folder.
 - Files backup `deploy\_backup-20261120-061740` (`api` 376 files, `frontend-dist` 47 files, `git-diff.patch`, `git-status.txt`).
 
 **Database `<production-db>` (additive only):**
@@ -717,7 +717,7 @@ Deployed with approval. Plan: `documentation/CHAT_MODULE_PHASE1.md` (approved, d
 
 **Pre-checks and backups:**
 - 0 live meetings and 0 recordings, checked before the database change and again before the API swap.
-- Database backup `Oneinsure_v_preChat_20261120-015326.bak`: copy-only, CHECKSUM, RESTORE VERIFYONLY passed, 53.1 MB, in the SQL Server default backup folder.
+- Database backup `NMITD_v_preChat_20261120-015326.bak`: copy-only, CHECKSUM, RESTORE VERIFYONLY passed, 53.1 MB, in the SQL Server default backup folder.
 - Files backup `deploy\_backup-20261120-015326` (`api`, `frontend-dist`, `git-diff.patch`, `git-status.txt`).
 
 **Database `<production-db>` (additive only):**
@@ -762,12 +762,12 @@ Deployed with approval. Plan: `documentation/CHAT_MODULE_PHASE1.md` (approved, d
 Deployed with approval: API, website and recording layout (no database change). Before the deploy: 0 live meetings, 0 active recordings, nothing starting in the next 30 min. API down about 7 s. Backup `deploy/_backup-20261119-141811` (`api`, `frontend-dist`, `recorder-layout`, `git-diff.patch`, `git-status.txt`).
 
 - **Android app** (`mobile/android`, new; free and open-source tools only, no store or paid service):
-  - what it is: the portal in a locked-down WebView, package `com.oneinsure.connect` 1.0.0, Android 8+, ARM, 26.3 MB, signed with our own key (certificate SHA-256 `b0e35fac…bc02`; key at `C:\Android\keys`, **back it up**);
-  - download: `/meet/get-app` (new public page) → `/meet/app/OneInsureConnect.apk`, SHA-256 `56dd0135…1fc46`; `android.json` drives the in-app update check;
+  - what it is: the portal in a locked-down WebView, package `com.nmitd.smartclass` 1.0.0, Android 8+, ARM, 26.3 MB, signed with our own key (certificate SHA-256 `b0e35fac…bc02`; key at `C:\Android\keys`, **back it up**);
+  - download: `/meet/get-app` (new public page) → `/meet/app/NMITDSmartClass.apk`, SHA-256 `56dd0135…1fc46`; `android.json` drives the in-app update check;
   - **presenting the phone screen** (phone browsers cannot): Android MediaProjection + a second, screen-only LiveKit connection `<identity>.screen`;
   - the call keeps going while another app is open (foreground service);
   - meeting/join links open in the app;
-  - security: only `https://www.oneinsure.com/meet/…` runs inside; other links go to the browser; the JS bridge is origin-locked to the main frame; the screen goes only to our own `wss://` server.
+  - security: only `https://www.nmitd.com/meet/…` runs inside; other links go to the browser; the JS bridge is origin-locked to the main frame; the screen goes only to our own `wss://` server.
 - **API** (`ScreenCompanion.cs`, `LiveKit.CreateScreenCompanionToken`, `RoomEndpoints.cs`):
   - `POST /meetings/{id}/room/screen-companion` (employees) and `POST /join/{token}/screen-companion` (admitted guests, rate-limited) give a token that may only publish a screen: no subscribe, no data, no admin, at most 10 minutes;
   - live meeting and publish rights required; audited `ROOM_SCREEN_APP_TOKEN_ISSUED`;
@@ -813,7 +813,7 @@ Deployed with approval: API only (no database or website change). Before the dep
 
 ## 18 Nov 2026, 22:58 IST — Phones: mic/camera "busy" message, join page fits, screen toolbar folds away
 
-Request: `Oneinsure_connect_bugs.docx` (18 Nov evening, 3 screenshots) plus the phone check of the screen-share view. Deployed with approval: website only (no API restart, no database change). Before the deploy: 0 live meetings, 0 active recordings, nothing starting in the next 30 min. Backup `deploy/_backup-20261118-225814` (`frontend-dist`, `git-diff.patch`, `git-status.txt`). Rollback: copy `frontend-dist\*` over `frontend\dist`.
+Request: `NMITD_smart_class_bugs.docx` (18 Nov evening, 3 screenshots) plus the phone check of the screen-share view. Deployed with approval: website only (no API restart, no database change). Before the deploy: 0 live meetings, 0 active recordings, nothing starting in the next 30 min. Backup `deploy/_backup-20261118-225814` (`frontend-dist`, `git-diff.patch`, `git-status.txt`). Rollback: copy `frontend-dist\*` over `frontend\dist`.
 
 - **"Your microphone/camera is being used by another app" on Android/iOS** (`MeetingRoom.tsx`):
   - cause: phones refuse a device for a moment (NotReadable/TrackStart/Abort) after it was released or after returning from another app; the first refusal was final, and the room-wide `onMediaDeviceFailure` showed the message at once (and reported a failed screen share as a microphone problem);
@@ -824,7 +824,7 @@ Request: `Oneinsure_connect_bugs.docx` (18 Nov evening, 3 screenshots) plus the 
 
 ## 18 Nov 2026, 16:55 IST — Screen sharing: sharp full-resolution picture, working fullscreen, zoom (Phase 2)
 
-Request: `Oneinsure_connect_bugs.docx` "Screen Sharing Quality, Fullscreen and Remote Control Enhancement" (two screenshots from OIC-261118-5YE5). Phase 1 report approved; remote control dropped by the user. Deployed with approval: website only (no API restart, no database change). Before the deploy: 0 live meetings, 0 active recordings, nothing starting in the next 30 min. Backup `deploy/_backup-20261118-165457` (`frontend-dist`, `git-diff.patch`, `git-status.txt`). Rollback: copy `frontend-dist\*` over `frontend\dist`.
+Request: `NMITD_smart_class_bugs.docx` "Screen Sharing Quality, Fullscreen and Remote Control Enhancement" (two screenshots from OIC-261118-5YE5). Phase 1 report approved; remote control dropped by the user. Deployed with approval: website only (no API restart, no database change). Before the deploy: 0 live meetings, 0 active recordings, nothing starting in the next 30 min. Backup `deploy/_backup-20261118-165457` (`frontend-dist`, `git-diff.patch`, `git-status.txt`). Rollback: copy `frontend-dist\*` over `frontend\dist`.
 
 - **Root causes** (measured, `tests/e2e/room/screen-share-probe.mjs`):
   - blurry text: adaptive stream requested the layer matching the shown size, so a 1920x1080 share shown ~1163x545 arrived as 960x540 and was stretched (production log: the share itself was sent at 1920x1080);
@@ -908,7 +908,7 @@ Deployed with approval: website only (no API restart, no database change). Befor
 
 - **Report:** the change-password page (shown at first sign-in) was too tall and had to be scrolled (screenshot at about 125% zoom).
 - **Change:**
-  - `AuthCard compact`: a small one-row brand, tighter padding; the in-card "OneInsure" line is hidden on very short screens.
+  - `AuthCard compact`: a small one-row brand, tighter padding; the in-card "NMITD" line is hidden on very short screens.
   - `AuthHeading compact`: no large icon.
   - Smaller gaps, strength meter and rules list (`PasswordPages.tsx`).
   - Applies to **Change password** and **Set a new password** only.
@@ -962,7 +962,7 @@ Deployed with approval: website only (no API restart, no database change). Befor
 
 ## 16 Nov 2026 — Reporting view `rpt.TRN_MeetingCallLog` (calling-portal call-back shape)
 
-Applied on 16 Nov 2026 to production `<production-db>` (run in SSMS, output checked) and to the test database `OneInsureVideoMeetingDB_Room`. Database only: one new schema `rpt` and one view. No table, procedure or application code changed; no restart.
+Applied on 16 Nov 2026 to production `<production-db>` (run in SSMS, output checked) and to the test database `NMITDVideoMeetingDB_Room`. Database only: one new schema `rpt` and one view. No table, procedure or application code changed; no restart.
 
 - **What it is:** one row per meeting, with the calling portal's field names.
 - **Fields:** `callid`, `Agentname`, `AgentUniqueID`, `CallerID`, `CampaignName`, `StartTime`/`EndTime` (IST), `CallDuration`, `RingingDuration`, `Duration`, `DialStatus`, `CustomerStatus`, `HangupBy`, `status`; plus Prarambh Main ID, external reference, recording status/duration and an `AudioFile` link (sign-in required).
@@ -1099,11 +1099,11 @@ Deployed with approval on 15 Nov 2026 ~10:05 IST (website only; backup `deploy/_
 
 ## 14 Nov 2026, 07:27–07:32 IST — DEPLOYED: optional meeting features + minutes of meeting
 
-Deployed with your approval to `https://www.oneinsure.com/meet` and database `<production-db>`. Covers the two sections below.
+Deployed with your approval to `https://www.nmitd.com/meet` and database `<production-db>`. Covers the two sections below.
 
 **Pre-checks and backups:**
 - No live meeting and no recording in progress (`LIVE=0;REC=0`), checked before the database change and again before the API swap.
-- Database backup: `Oneinsure_v_preMeetingFeatures_20261114.bak` (copy-only, CHECKSUM, `RESTORE VERIFYONLY` passed, 38.1 MB) in the SQL Server Backup folder.
+- Database backup: `NMITD_v_preMeetingFeatures_20261114.bak` (copy-only, CHECKSUM, `RESTORE VERIFYONLY` passed, 38.1 MB) in the SQL Server Backup folder.
 - Files backup: `deploy\_backup-20261114-072753` (`api`, `frontend-dist`, `git-diff.patch`).
 
 **Database:**
@@ -1354,7 +1354,7 @@ Deployed 14 Nov 2026 ~13:15 IST (website only; backup `deploy/_backup-20261114-1
 ## 13 Nov 2026 — API Documentation page: complete guide, admin-only with a grantable role (V025)
 
 **Deployed 13 Nov 2026 17:18 IST** with approval ("yes deploy"). No live meeting or recording at the time.
-- **Database:** backup `Oneinsure_v_preV025_20261113_1718.bak` (copy-only, with checksum, verified). Then **V025** in one transaction, with its `SchemaMigrations` row.
+- **Database:** backup `NMITD_v_preV025_20261113_1718.bak` (copy-only, with checksum, verified). Then **V025** in one transaction, with its `SchemaMigrations` row.
 - **Files:** backup `deploy\_backup-20261113-171841`.
 - **API:** 8 s of downtime; Healthy.
 - **Website:** rebuilt.
@@ -1387,7 +1387,7 @@ Deployed 14 Nov 2026 ~13:15 IST (website only; backup `deploy/_backup-20261114-1
 ## 13 Nov 2026 — "Skip details" / unidentified PLVC (V024), approved wording on every recording policy, PLVC recording fix
 
 **Deployed 13 Nov 2026 16:20 IST** with approval ("approved all the pending things related to recording … go live"). No live meeting or recording at the time.
-- **Database:** backup `Oneinsure_v_preV024_20261113_1618.bak` (copy-only, with checksum, verified; SQL Server default backup folder). Then **V024** in one transaction, with its `dbo.SchemaMigrations` row.
+- **Database:** backup `NMITD_v_preV024_20261113_1618.bak` (copy-only, with checksum, verified; SQL Server default backup folder). Then **V024** in one transaction, with its `dbo.SchemaMigrations` row.
 - **Files:** backup `deploy\_backup-20261113-161956` (api, frontend-dist, git-diff.patch, `policies-before.json`).
 - **API:** published self-contained; 7 s of downtime; Healthy.
 - **Website:** rebuilt; the new code is confirmed live.
@@ -1428,12 +1428,12 @@ Deployed 14 Nov 2026 ~13:15 IST (website only; backup `deploy/_backup-20261114-1
   - `end-and-late-share` **10/10**; RN-02 now also requires the PLVC recording to start.
   - `goodday-fixes-3` **5/5**, `consent-request` **15/15**. CR-02 now checks the configured wording instead of the placeholder.
 
-## 13 Nov 2026 — Oneinsure_connect_bugs.docx: recording notice redesign, "Meeting Ended" for everyone, late-joiner screen share, instant-meeting e-mails, compact Schedule page
+## 13 Nov 2026 — NMITD_smart_class_bugs.docx: recording notice redesign, "Meeting Ended" for everyone, late-joiner screen share, instant-meeting e-mails, compact Schedule page
 
 **Deployed 13 Nov 2026 14:37 IST** with approval ("complete it and deploy on live"); no live meeting or recording. Backup `deploy\_backup-20261113-143610` (api, frontend-dist, git-diff.patch, `policy-CUSTOMER_PLVC-before.json`). API published self-contained (production appsettings untouched), Healthy (`/meet/api/v1/health` 200). Live policy row CUSTOMER_PLVC updated in one transaction plus an audit row (`RECORDING_POLICY_UPDATED`, old and new values). Website rebuilt. Checked on the live site: the new notice, Meeting Ended, the in-band end message, the screen-share recovery, invitation e-mail status, the Schedule layout and the Reports column are all in the served code.
 
 - **Recording notice** (`RecordingControls.tsx`, `RecordingConsentUi.tsx`, `room.css`). A compact floating card over the video:
-  - Contents: the title "Meeting Recording Notice", the policy wording, "For assistance: support@oneinsure.com", and ONE "OK, got it". There is also a 44 px ×.
+  - Contents: the title "Meeting Recording Notice", the policy wording, "For assistance: support@nmitd.com", and ONE "OK, got it". There is also a 44 px ×.
   - Layout: aware of the iPhone safe area, height capped at 46% of the screen, with a fade-and-scale entrance.
   - Participants no longer see: the placeholder warning, the notice version, the policy name, or "Wording pending policy confirmation" (also removed from the Accept/Decline popup).
   - Hosts see a small "not confirmed" note only while the wording is unconfirmed.
@@ -1503,7 +1503,7 @@ Deployed 14 Nov 2026 ~13:15 IST (website only; backup `deploy/_backup-20261114-1
 
 **Deployed 13 Nov 2026 00:01 IST** with approval ("deploy all on live"). No live meeting or recording at the time.
 
-- **Database:** backup `Oneinsure_v_preV022_20261113.bak` (copy-only, with checksum, 35.1 MB; SQL Server default backup folder). Then **V022** and **V023**, each in one transaction with its `dbo.SchemaMigrations` row.
+- **Database:** backup `NMITD_v_preV022_20261113.bak` (copy-only, with checksum, 35.1 MB; SQL Server default backup folder). Then **V022** and **V023**, each in one transaction with its `dbo.SchemaMigrations` row.
 - **API:** published self-contained; about 8 s of downtime; Healthy.
 - **Production settings:** `deploy\api\appsettings.json` changed `Security:SessionIdleMinutes` from 30 to **0**. This is the only settings change.
 - **Website:** rebuilt.
@@ -1615,7 +1615,7 @@ Deployed earlier (22:59 IST): 80 → 68 px, and the support line moved into the 
    - Stop-Service MeetIQApi;
    - copy _backup-20261113-000118\api\* over deploy\api. This includes the old appsettings.json, which brings back the 30-minute idle timeout;
    - Start-Service MeetIQApi.
-3. **Database:** V022/V023 are additive, and the old API ignores them, so they can stay. Full reversal: the rollback SQL in the migration headers, or restore Oneinsure_v_preV022_20261113.bak (this loses data written since).
+3. **Database:** V022/V023 are additive, and the old API ignores them, so they can stay. Full reversal: the rollback SQL in the migration headers, or restore NMITD_v_preV022_20261113.bak (this loses data written since).
 
 ## Unreleased — 12 Nov 2026 — Mobile meeting toolbar, support e-mail, screen-share recording orientation
 
@@ -1626,7 +1626,7 @@ Deployed earlier (22:59 IST): 80 → 68 px, and the support line moved into the 
   - **Now:**
     - The footer gets class `oic-auth-footer` and is not rendered at all while a meeting room, pre-join or room status screen is open (`styles/theme.css`, `body:has(.oic-room, .oic-room-canvas)`).
     - The support contact now lives inside the room: the Settings panel on desktop and the More sheet on phones (`SupportLine` in `pages/room/RoomPanels.tsx`).
-- **Support e-mail.** `SUPPORT.email` (`frontend/src/config.ts`) changed from `it.support@oneinsure.com` to `support@oneinsure.com`. This one constant feeds the in-room support line, the sign-in/join footer, the join pages and the status pages.
+- **Support e-mail.** `SUPPORT.email` (`frontend/src/config.ts`) changed from `it.support@nmitd.com` to `support@nmitd.com`. This one constant feeds the in-room support line, the sign-in/join footer, the join pages and the status pages.
   - Not changed: SMTP `From`/`ReplyTo` (already `support@`) and the backend `Email:SupportEmail` shown in e-mail footers (`appsettings.json`, still `it.support@`; out of scope, change separately if wanted).
 - **Thinner toolbar (Module 7).**
   - Desktop/tablet bar height: 80 → 68 px.
@@ -1715,7 +1715,7 @@ No schema change. Tests:
   - employee 109812 Harsh Raj created and account 7 linked;
   - audit: `EMPLOYEE_UPDATED` ×2, `EMPLOYEE_CREATED`, `USER_EMPLOYEE_LINKED` (privileged).
 - **Verified:** the sign-in lookup resolves 6433, 5509, 109812, 0003 and 0002 to the right accounts.
-- **Backup:** `Oneinsure_v_preEmpCodes_20261112.bak` (34.1 MB). GoodDay #14197 is RESOLVED.
+- **Backup:** `NMITD_v_preEmpCodes_20261112.bak` (34.1 MB). GoodDay #14197 is RESOLVED.
 
 ## Unreleased — 12 Nov 2026 — GoodDay "Meet" bug batch (17 reports from Naved)
 
@@ -1736,7 +1736,7 @@ No schema change. Tests:
   - LiveKit's `disconnectOnPageLeave` disconnects on `beforeunload`, which Chrome and Edge also fire when a `mailto:` link opens the mail app;
   - the room now leaves only on `pagehide`, and the E-mail link opens in a separate context (`pages/room/MeetingRoom.tsx`, `pages/meetings/MeetingLinkShare.tsx`).
 - **#14205 Customer on iPhone could not use mic, camera and other buttons:**
-  - guests join from `/join` and `/m` pages under the sign-in layout, whose "Need help? / © OneInsure" footer was stacked above the full-screen room and covered the control bar;
+  - guests join from `/join` and `/m` pages under the sign-in layout, whose "Need help? / © NMITD" footer was stacked above the full-screen room and covered the control bar;
   - the content layer is now above the footer (`layouts/AuthLayout.tsx`).
 - **#14203 Tile expand button did nothing:** the stage now honours LiveKit's pinned track; pressing expand again returns to the grid.
 - **#14204 Shared screen small in recordings:**
@@ -1761,7 +1761,7 @@ No schema change. Tests:
 
 ## Unreleased — 12 Nov 2026 — new users without an employee record (no calendar, cannot schedule)
 
-**Deployed 12 Nov 2026 12:41 IST** with approval (after waiting for a live recorded meeting to end; its recording completed normally). Backups: `deploy_backup-20261112-123226` and copy-only `Oneinsure_v_preUserLink_20261112.bak` (34.1 MB). API downtime about 7 s. Tested before in the isolated local environment.
+**Deployed 12 Nov 2026 12:41 IST** with approval (after waiting for a live recorded meeting to end; its recording completed normally). Backups: `deploy_backup-20261112-123226` and copy-only `NMITD_v_preUserLink_20261112.bak` (34.1 MB). API downtime about 7 s. Tested before in the isolated local environment.
 
 ### Fixed — "Your user account is not linked to an employee record"
 - **Root cause:** Administration → Users & roles → *Create user* offered "E-mail only" with no way to add the person to the employee master. Meetings, the calendar and availability are per employee, so such accounts could sign in but saw "Unable to load the calendar" and could not schedule. Nothing ever linked them later, even after the employee record was added.
@@ -1778,7 +1778,7 @@ No schema change. Tests:
 
 ## Unreleased — 12 Nov 2026 — "Instant meeting" with PLVC / customer general; PLVC recording mandatory without acceptance
 
-**Deployed 12 Nov 2026 11:40–11:45 IST** to `https://www.oneinsure.com/meet` + `<production-db>` with the user's approval. Backups first: `deploy_backup-20261112-114010` (API, frontend `dist`, source diff) and copy-only `Oneinsure_v_preConsentPlvc_20261112.bak` (33.1 MB, checksum) on the SQL server. V020 + V021 applied (V001–V013 are recorded with LF line endings from the laptop; the runner was given an LF copy of those so history stays untouched). API downtime about 8 s; no meeting or recording was active. Tested before deployment in the isolated local environment.
+**Deployed 12 Nov 2026 11:40–11:45 IST** to `https://www.nmitd.com/meet` + `<production-db>` with the user's approval. Backups first: `deploy_backup-20261112-114010` (API, frontend `dist`, source diff) and copy-only `NMITD_v_preConsentPlvc_20261112.bak` (33.1 MB, checksum) on the SQL server. V020 + V021 applied (V001–V013 are recorded with LF line endings from the laptop; the runner was given an LF copy of those so history stays untouched). API downtime about 8 s; no meeting or recording was active. Tested before deployment in the isolated local environment.
 
 ### Changed — "New meeting" is now "Instant meeting", and offers customer types
 - **Dashboard:** the button that starts a meeting now (with a shareable link) is labelled **Instant meeting** (the test id is unchanged). The phone tab bar's centre button is "Start an instant meeting". The header's "New Meeting" button still opens the Schedule page and is unchanged.
@@ -1831,7 +1831,7 @@ No schema change. Tests:
 
 ## Unreleased — 12 Nov 2026 — recording consent requests: popup for every participant, live host status, premium UI
 
-**Deployed 12 Nov 2026** together with the instant-meeting / PLVC change above (same backups). Built and tested before that in an isolated local environment on the server (LocalDB `OneInsureVideoMeetingDB_Rec`, API on `https://localhost:7192`, Vite on 5176, a separate LiveKit instance on loopback ports 7890–7892). Production (`MeetIQApi`, `/meet`, `<production-db>`, LiveKit 7880–7882) was not touched.
+**Deployed 12 Nov 2026** together with the instant-meeting / PLVC change above (same backups). Built and tested before that in an isolated local environment on the server (LocalDB `NMITDVideoMeetingDB_Rec`, API on `https://localhost:7192`, Vite on 5176, a separate LiveKit instance on loopback ports 7890–7892). Production (`MeetIQApi`, `/meet`, `<production-db>`, LiveKit 7880–7882) was not touched.
 
 ### Fixed — participants did not get the consent popup when the host started recording
 - **Traced flow:** host Record → `POST /meetings/{id}/recording/start` → `RecordingService.StartAsync` → consent check → LiveKit data message → `useRoomRecording` (`RecordingControls.tsx`) → notice dialog → `POST …/recording/consent` → start. (There is no SignalR: room events go through LiveKit data messages on topic `oic.recording` plus room metadata.)
@@ -1862,7 +1862,7 @@ No schema change. Tests:
 
 ### Added — premium consent popup and host consent panel
 - **`RecordingConsentUi.tsx` → `ConsentPopup`.**
-  - Dark gradient card with backdrop blur, the OneInsure Connect mark, and a red recording dot with a pulse ring. Title "Recording Request" with the requested wording, the policy's notice text verbatim, and a policy/version line.
+  - Dark gradient card with backdrop blur, the NMITD Smart Class mark, and a red recording dot with a pulse ring. Title "Recording Request" with the requested wording, the policy's notice text verbatim, and a policy/version line.
   - **Accept & Continue** (primary) / **Decline** (secondary). Both lock while saving; a short confirmation appears only after the server confirms, then the popup closes. On failure, an error shows and both buttons work again.
   - Entrance animation (respects reduced motion), `alertdialog` with focus on Accept.
   - The dimmed backdrop does not take clicks, so the control bar stays usable. Responsive (stacked buttons at phone width).
@@ -1894,9 +1894,9 @@ No schema change. Tests:
   - V020 can stay (additive, unused by older builds), or be dropped with `DROP TABLE rec.RecordingRequestParticipants; DROP TABLE rec.RecordingRequests;` plus deleting the V020 row from `dbo.SchemaMigrations`.
 - **Source:** `git diff` against `84894f6` holds all changes (nothing is committed yet).
 
-## Unreleased — 11 Nov 2026 (`https://www.oneinsure.com/meet`, `<production-db>`) — recording, Recording Library and session fixes
+## Unreleased — 11 Nov 2026 (`https://www.nmitd.com/meet`, `<production-db>`) — recording, Recording Library and session fixes
 
-Deployed with the user's approval. Backups first: `deploy\_backup-20261111-150834` (API, recorder, recorder layout, frontend `dist`, uncommitted diff) and a copy-only full backup `Oneinsure_v_preBugfix_20261111.bak` on the SQL server. No schema migration was needed.
+Deployed with the user's approval. Backups first: `deploy\_backup-20261111-150834` (API, recorder, recorder layout, frontend `dist`, uncommitted diff) and a copy-only full backup `NMITD_v_preBugfix_20261111.bak` on the SQL server. No schema migration was needed.
 
 ### Fixed — recording consent dead end
 - **Root cause (data):** all four `rec.RecordingPolicies` rows are still the V012 seed: `ConsentMode = CONSENT_REQUIRED`, `ConsentFromAll = 1`, `ApprovalStatus = PENDING_CONFIRMATION`, placeholder notice. The server applies exactly that, so it waits for every participant's consent, and the "Wording not confirmed" placeholder is correct. **Not changed:** the approved wording, policy reference and whether click-through acceptance is needed must come from the policy administrator. Once entered as `NOTIFICATION_ONLY` + `EXISTING_BUSINESS_POLICY`/`APPROVED` in Administration → Recording policies (audited), recording starts without click-through, with the notice banner and REC indicator. No code change is needed for that.
@@ -1937,7 +1937,7 @@ Deployed with the user's approval. Backups first: `deploy\_backup-20261111-15083
   - `SessionAbsoluteHours` is 12 → 18; the daily logout is now the effective daily cap.
 - **Daily logout** (`Security:DailyLogout`, default `23:30` `Asia/Kolkata`, warning 5 min before):
   - The session handler refuses sessions created before the latest cutoff from the cutoff itself; `DailyLogoutService` marks them revoked (`DAILY_LOGOUT`, audited) every 30 s.
-  - The portal shows "Your OneInsure Connect session will end at 11:30 PM for daily security reset." with a countdown, then "Your daily session has ended. Please log in again to continue."
+  - The portal shows "Your NMITD Smart Class session will end at 11:30 PM for daily security reset." with a countdown, then "Your daily session has ended. Please log in again to continue."
   - LiveKit media and server-side recordings do not use the portal session and are unaffected.
 - **Test mode:** `POST /api/v1/admin/ops/daily-logout/test {minutes}` (admin.ops) ends only the caller's own sessions; it is in memory only and never changes the configured time. `GET /admin/ops/daily-logout/status` gives a dry-run count.
 - Files: `Security/DailyLogout.cs` (new), `SessionAuthentication.cs`, `Program.cs`, `appsettings.json` (source + deployed), `auth/AuthContext.tsx`, `api/session.ts` (new), `pages/auth/StatusPages.tsx`, `pages/room/MeetingRoom.tsx`.
@@ -1961,7 +1961,7 @@ Deployed with the user's approval. Backups first: `deploy\_backup-20261111-15083
   - attendee 404, admin 200;
   - daily-logout test mode in and out of a meeting.
 
-## Unreleased — 7 Nov 2026 (test deployment, `https://www.oneinsure.com/meet`) — part 2
+## Unreleased — 7 Nov 2026 (test deployment, `https://www.nmitd.com/meet`) — part 2
 
 ### Fixed — mobile layout: Recording Library table overflow and the clipped notifications panel
 From a mobile screenshot: the Recording Library's recordings list and "By employee" summary were rendering as fixed-width desktop tables (`min-w-[720px]`) with no mobile fallback — the one list-view page in the app that didn't follow the existing `hidden md:block` table / `md:hidden` card pattern already used by, e.g., the Employees page. On a ~390px phone this pushed the "Recorded"/duration/status columns off-screen with no visible way to reach them. Added the matching mobile card list for both tabs (`frontend/src/pages/recordings/RecordingsPage.tsx` — new `RecordingCard` component, and inline cards for "By employee").
@@ -1982,7 +1982,7 @@ On request: a "Delete recording" option for users, with the deletion recorded ra
 - **Verified live, not just code-reviewed**: a disposable QA account (owner, no special permission) requested deletion of a real test recording on the test deployment — the request correctly returned `PENDING, requiredApprovals=2` (its policy, Internal employee meetings, requires dual approval), the recording stayed playable and unchanged, the UI showed the pending state and a toast explaining admin approval is needed, and the request was written to `rec.RecordingDeletions` with `Source='MANUAL'`. The test request was cancelled afterwards (not approved) so it doesn't sit as a stray pending item for a real administrator to puzzle over.
 - Deployed: `dotnet build` (API, Recorder, Domain, both test projects) 0 warnings/0 errors; `npm run build` clean; migration V019 applied to `<production-db>` and recorded in `dbo.SchemaMigrations`; `MeetIQApi` redeployed, `/api/v1/health` → Healthy; frontend `dist` rebuilt and live.
 
-## Unreleased — 7 Nov 2026 (test deployment, `https://www.oneinsure.com/meet`)
+## Unreleased — 7 Nov 2026 (test deployment, `https://www.nmitd.com/meet`)
 
 ### Added — device-adaptive meeting recording (portrait/landscape), smallest safe change
 Investigated first, as instructed, before changing anything: the R2 compositor (`recording/layout/src/main.ts`) was never recording a fixed browser screen — it already decodes each participant's real WebRTC camera track frame-by-frame onto an HTML5 canvas (`MediaStreamTrackProcessor`, proof it reads genuine camera pixels, not a screenshot). The actual root cause was that this canvas was sized exactly once, at page load, from a single static server-side config value (1280×720), and that same fixed number was then duplicated into the FFmpeg `scale`/`pad` filter that builds the final MP4 and into `MediaVerifier`'s hard equality check on width/height before a recording could be marked `COMPLETED`. A phone held upright was therefore always cover-cropped into a landscape frame — faces and content cut off at the sides — no matter what the camera actually sent. These findings were shared with the user before any code was written; the user then approved a specific 7-point scope (one-to-one calls adapt, group calls never do, contain not cover rendering, no canvas change on mid-call rotation, no new recording architecture, no paid services) which this round implements exactly:
@@ -1995,7 +1995,7 @@ Investigated first, as instructed, before changing anything: the R2 compositor (
 - Deployed to the test environment: `dotnet build` (API, Recorder, Domain, both test projects) 0 warnings/0 errors; recorder layout rebuilt; `MeetIQApi` Windows service stopped, redeployed (self-contained win-x64, existing `appsettings.Production.json` untouched) and restarted, `/api/v1/health` → Healthy.
 - **Not done this round** (flagged, not silently dropped): a real mobile device's browser over LAN (the acceptance tests used a synthetic camera of known pixel dimensions, which exercises the same WebRTC-track-dimension code path a real phone uses, but is not a substitute for a hands-on device check); a 3+ participant call combined with a live rotation; re-running the 30-minute soak/concurrency scenarios against the new logic.
 
-## Unreleased — 6 Nov 2026 (test deployment, `https://www.oneinsure.com/meet`)
+## Unreleased — 6 Nov 2026 (test deployment, `https://www.nmitd.com/meet`)
 
 ### Fixed — disconnect and resume now works for everyone with a still-valid link
 The user's instruction on host-transfer reconnect ("everyone can disconnect and resume if meeting link is working and not expired") turned a narrow host-only question into a broader audit of reconnection for all three ways someone joins. A signed-in employee (host, co-host or attendee) already resumed cleanly — their role is a persisted database value, not tied to the live connection, and a lock set after they first joined never blocks their own reconnect (`HasAttendedAsync`). Two real gaps were found and fixed:
@@ -2024,13 +2024,13 @@ Closes the "no role can download anything, not even their own recording" gap fou
 - **Admin and SuperAdmin get full access to every recording**: granted `recordings.view.all` and `recordings.download` (both existed as permission codes since V010 but had never been granted to any role — not even SuperAdmin). Scoped to just these two roles; team/department-level access and the wider Compliance-approved access matrix (`PRODUCTION_APPROVAL_CHECKLIST.md` item 14) remain exactly as pending as before — this isn't a substitute for that.
 - **Recordings are now organised into day-wise folders on disk** (`StorageRoot/yyyy/MM/dd/...`, was `yyyy/MM/...`) — `RecorderWorker.cs`.
 - **The meeting code is now embedded in the MP4's own metadata** (title/comment tags, written via an FFmpeg stream-copy remux — no re-encode, no quality loss) so a recording is identifiable by opening it or running `ffprobe`, **without** changing the on-disk folder/filename itself, which stays a random opaque string by deliberate design (a documented, tested security pass-criterion: "no meeting, customer or employee data in folder or file names," `documentation/R2_RECORDER_POC_REPORT.md`). This was a direct choice between three options put to the user; the one that keeps raw file paths and backups free of any meeting-identifying string was chosen. The HTTP download filename already included the meeting code (`recording-{code}-{date}.mp4`) before this change — unaffected.
-- Verified live (not just code review): ran a fresh two-participant test meeting end to end; confirmed independently (filesystem `ls`, `sha256sum`, `ffprobe` — not the app's own claims) that the new recording landed at `.../2026/11/06/<opaque-hash>.mp4`, its metadata tags read `title=OIC-261106-YJ2A` / `comment=OneInsure Connect meeting OIC-261106-YJ2A`, and the meeting's own creator could download it directly with no manual policy override — byte-identical SHA-256 throughout.
+- Verified live (not just code review): ran a fresh two-participant test meeting end to end; confirmed independently (filesystem `ls`, `sha256sum`, `ffprobe` — not the app's own claims) that the new recording landed at `.../2026/11/06/<opaque-hash>.mp4`, its metadata tags read `title=OIC-261106-YJ2A` / `comment=NMITD Smart Class meeting OIC-261106-YJ2A`, and the meeting's own creator could download it directly with no manual policy override — byte-identical SHA-256 throughout.
 - Deployed: `dotnet build` (API, Recorder, both test projects) 0 warnings/0 errors; V017 applied to `<production-db>` and recorded in `dbo.SchemaMigrations`; `MeetIQApi` service redeployed (self-contained win-x64, config untouched) and restarted; `/api/v1/health` → Healthy.
 
 ### Recording consent — audited, one gap closed, wording still blocked on Legal/Compliance
 The user asked to "complete all the recording related things" against a 10-point checklist, stating the company's recording policy and consent wording are already approved and asking for the approved text to be used instead of the placeholder — or, if it isn't in the codebase, to be asked for it rather than inventing anything. A full repo search (code, SQL migrations, all documentation) turned up **no approved wording, policy name/version, or retention period anywhere** — every single occurrence is explicitly marked a placeholder pending confirmation, including in the project's own `documentation/RECORDING_POLICY_CONFIGURATION.md` and `documentation/PRODUCTION_APPROVAL_CHECKLIST.md` ("nothing is approved" as of 31 Oct 2026). Per the user's own instruction, the placeholder banner, `PLACEHOLDER-0` version and placeholder notice text were **left in place** rather than removed or replaced with invented text — removing them without real text would make genuinely-unconfirmed wording look approved, which is the one thing this project has been careful never to do. Asked the user directly for the actual text.
 - Everything else on the 10-point list was audited against the existing code and found **already fully implemented**: consent is captured with a timestamp, meeting ID, IP, user agent and a tamper-evident hash (`mtg.MeetingConsent`, append-only, V005); every consent decision and every recording start/stop is also written to the general `app.AuditLog` trail (same table the Audit Log viewer reads); the "REC" indicator is broadcast to and visible by every participant, not just the host; withdrawing consent already stops a consent-required recording automatically when the policy says so (`stopOnWithdrawal`); and employee and guest/customer meeting rooms already share one `RecordingControls` component and one backend code path, so the same notice/consent behaviour already applies to both consistently.
-- **New, built and deployed**: the only real gap found was that per-participant consent status (who has granted/is pending/declined) was only ever shown once, inside the pre-start "Start recording?" dialog. The host-only Participants panel now shows a live "Consented / Awaiting consent / Declined / Withdrawn" tag next to each required participant's name, fed by a new `decisions` field on the existing `GET /meetings/{id}/recording` consent payload (`RecordingService.StateAsync`) — no new endpoint, no new table, just surfacing data that was already being computed server-side. `backend/src/OneInsure.Connect.Api/Recording/RecordingService.cs`, `frontend/src/api/recordings.ts`, `frontend/src/pages/room/RoomPanels.tsx`, `MeetingRoom.tsx`.
+- **New, built and deployed**: the only real gap found was that per-participant consent status (who has granted/is pending/declined) was only ever shown once, inside the pre-start "Start recording?" dialog. The host-only Participants panel now shows a live "Consented / Awaiting consent / Declined / Withdrawn" tag next to each required participant's name, fed by a new `decisions` field on the existing `GET /meetings/{id}/recording` consent payload (`RecordingService.StateAsync`) — no new endpoint, no new table, just surfacing data that was already being computed server-side. `backend/src/NMITD.SmartClass.Api/Recording/RecordingService.cs`, `frontend/src/api/recordings.ts`, `frontend/src/pages/room/RoomPanels.tsx`, `MeetingRoom.tsx`.
 - Deployed: `dotnet build` 0 warnings/0 errors, `npm run build` clean; `MeetIQApi` Windows service stopped, new self-contained win-x64 build copied in (existing `appsettings*.json` left untouched), service restarted; `/api/v1/health` → `{"status":"Healthy"}` confirmed live. Frontend `dist` rebuilt and live (same IIS physical path as before).
 - **Still blocked on you**: the exact approved recording-notice wording, the policy's name/reference and version number, and the retention period for each of the four policy types (Customer Meeting, Customer Audio Call, Internal Meeting, Training/Team Meeting) — once supplied, these are pure configuration values entered via Administration → Recording policies (or a direct `rec.RecordingPolicies` update), no further code change needed to display them.
 
@@ -2053,7 +2053,7 @@ A reference image (login / dashboard / live meeting room) was provided as the pr
 - **Approved colour palette applied project-wide**: `frontend/src/styles/theme.css` and `frontend/src/design/tokens.ts` (its JS mirror) now use the approved hex values for primary blue, electric blue, cyan, teal, success, danger, background and border; the meeting room's own dark palette (kept intentionally distinct, per instructions, for the immersive video stage) was retuned to the same blue/cyan/teal family. This is a token-level change — most components picked it up automatically since they reference the tokens rather than hard-coded colours; a full manual per-component pass against the approved table was not done.
 - **Login background**: added a quiet animated network of connected nodes (dashed lines + pulsing cyan dots) over the existing drifting gradient, glow orbs and sparkles — connectivity-themed, not literal camera icons, so it reads as atmosphere rather than clutter behind the card.
 - **New font project-wide**: replaced Plus Jakarta Sans with **Inter** (self-hosted, free, OFL-licensed, same approach as before — no network calls added) across the entire app, including the meeting room. One line to change if a different face is wanted later: `--font-sans` in `frontend/src/styles/theme.css`.
-- **Login (and every auth screen) redesigned as one unified card**, replacing the old split brand-panel + form layout: a single centered card over an animated midnight-to-blue gradient backdrop with drifting glow orbs, a faint dot grid and a few twinkling sparkles, a spinning conic-glow halo behind the product mark, a light sweep across the Sign-in button, and the real OneInsure logo as a compact "platform by" line at the card's foot. The card is noticeably smaller/tighter than before. Applies to Forgot password, Reset password, MFA, Account locked and Session expired too, since they all share the same layout — each now gets the same brand header for free.
+- **Login (and every auth screen) redesigned as one unified card**, replacing the old split brand-panel + form layout: a single centered card over an animated midnight-to-blue gradient backdrop with drifting glow orbs, a faint dot grid and a few twinkling sparkles, a spinning conic-glow halo behind the product mark, a light sweep across the Sign-in button, and the real NMITD logo as a compact "platform by" line at the card's foot. The card is noticeably smaller/tighter than before. Applies to Forgot password, Reset password, MFA, Account locked and Session expired too, since they all share the same layout — each now gets the same brand header for free.
 - **Dashboard shine pass**: stat-card icon badges now have a glossy diagonal highlight and lift with a colour-matched glow + slight tilt on hover; the "Next meeting" card pulses its ambient glow and gets a slow light sweep; "New Meeting" (header) got the same light-sweep treatment.
 - **Meeting room shine pass**: the active-speaker glow now actually pulses instead of sitting static; participant avatars got a glossy highlight; the floating header and toolbar got a faint cyan edge-glow; the Stop-recording control pulses red while recording is live.
 - **Dashboard stat cards are now clickable** (iOS-style): Total Employees, Today's/Upcoming/Internal/Customer/Completed Meetings, Total/Pending Recordings each link straight to the relevant page, gated by the same permission that page already requires — a card the viewer can't open just stays non-clickable instead of leading to Access Denied. Circular icon badges, a trailing chevron on hover, and a press-down tap effect make it visually obvious which ones are tappable.
@@ -2070,13 +2070,13 @@ A reference image (login / dashboard / live meeting room) was provided as the pr
 
 Known limitation (deliberate, needs a decision - see PROJECT_CHECKLIST.md "Pending"): a `LIVE` meeting is never force-ended at its scheduled time — only the host ending it, or `MeetingExpiryWorker`'s stuck-row safety net (3 hours past the join-late window) closes it. This matches how Zoom/Teams behave and avoids silently cutting off a live call. The new scheduled-end toast above is the safe half of this request; forcing every participant off the call at the exact scheduled minute is a real behaviour change that needs an explicit decision before being built.
 
-- **Recurring meetings**: schedule a meeting that repeats Daily, Weekly (on chosen weekdays) or Monthly, ending after a chosen number of occurrences or on a date (capped at 52 occurrences within one year). Implemented as independent `mtg.Meetings` rows per occurrence linked by a new `mtg.MeetingSeries` table (migration `V015__recurring_meetings.sql`) — conflict detection, recording policy, invitations, reminders, reports, host transfer and the join flow all work per-occurrence exactly as they already did for a one-off meeting, with no changes to any of that code. New API: `POST /meetings/recurring`, `GET /meetings/{id}/series`, `POST /meetings/{id}/series/cancel` (scope: this-and-following, or all). New UI: a "Repeat" section on the scheduling form (new meetings only), a "Recurring series" card and a cancel-scope choice (this meeting / this and following) on the meeting detail page. New files: `backend/src/OneInsure.Connect.Api/Meetings/RecurrenceSupport.cs`, `database/migrations/V015__recurring_meetings.sql`.
-- **Audit log viewer** (`/audit-log`): filterable (date range, action, entity type, free text, privileged-only), paginated, with expandable before/after detail for entries that recorded one. Built entirely on the existing append-only `app.AuditLog` table (V007) and the existing `audit.view` permission (seeded to ComplianceAuditor, Admin and SuperAdmin in V010) — **no new database migration**. Previously this permission had nowhere to be used: the only page behind it, `/admin`, required `admin.settings`, which ComplianceAuditor does not have — so that role could never reach the audit trail it exists to review. `/audit-log` is now its own route, gated on `audit.view` directly. New files: `backend/src/OneInsure.Connect.Api/Admin/AuditEndpoints.cs`, `frontend/src/pages/admin/AuditLogPage.tsx`, `frontend/src/api/audit.ts`.
+- **Recurring meetings**: schedule a meeting that repeats Daily, Weekly (on chosen weekdays) or Monthly, ending after a chosen number of occurrences or on a date (capped at 52 occurrences within one year). Implemented as independent `mtg.Meetings` rows per occurrence linked by a new `mtg.MeetingSeries` table (migration `V015__recurring_meetings.sql`) — conflict detection, recording policy, invitations, reminders, reports, host transfer and the join flow all work per-occurrence exactly as they already did for a one-off meeting, with no changes to any of that code. New API: `POST /meetings/recurring`, `GET /meetings/{id}/series`, `POST /meetings/{id}/series/cancel` (scope: this-and-following, or all). New UI: a "Repeat" section on the scheduling form (new meetings only), a "Recurring series" card and a cancel-scope choice (this meeting / this and following) on the meeting detail page. New files: `backend/src/NMITD.SmartClass.Api/Meetings/RecurrenceSupport.cs`, `database/migrations/V015__recurring_meetings.sql`.
+- **Audit log viewer** (`/audit-log`): filterable (date range, action, entity type, free text, privileged-only), paginated, with expandable before/after detail for entries that recorded one. Built entirely on the existing append-only `app.AuditLog` table (V007) and the existing `audit.view` permission (seeded to ComplianceAuditor, Admin and SuperAdmin in V010) — **no new database migration**. Previously this permission had nowhere to be used: the only page behind it, `/admin`, required `admin.settings`, which ComplianceAuditor does not have — so that role could never reach the audit trail it exists to review. `/audit-log` is now its own route, gated on `audit.view` directly. New files: `backend/src/NMITD.SmartClass.Api/Admin/AuditEndpoints.cs`, `frontend/src/pages/admin/AuditLogPage.tsx`, `frontend/src/api/audit.ts`.
 
 - **Reset password from Employee Management**: opening an employee with a linked sign-in account now shows a "Reset password" action right there (same confirmation and one-time-password flow as Administration → Users & roles → Reset password) instead of requiring a trip to the separate Administration screen. Still gated by `users.manage`; no new backend endpoint — reuses the existing `POST /admin/users/{id}/reset-password`.
 
 ### Fixed
-- **OneInsure parent-brand logo broken everywhere** (login, sidebar, meeting room, invite popup, guest/waiting pages): `OneInsureLogo.tsx` used a hard-coded absolute path (`/brand/oneinsure-logo.png`) that 404'd under the app's `/meet` sub-path. Now built from `import.meta.env.BASE_URL`, which Vite rewrites correctly for any deployment path. Single shared component, so one fix covers every location. Verified live: `https://www.oneinsure.com/meet/brand/oneinsure-logo.png` → 200 `image/png`.
+- **NMITD parent-brand logo broken everywhere** (login, sidebar, meeting room, invite popup, guest/waiting pages): `NMITDLogo.tsx` used a hard-coded absolute path (`/brand/nmitd-logo.png`) that 404'd under the app's `/meet` sub-path. Now built from `import.meta.env.BASE_URL`, which Vite rewrites correctly for any deployment path. Single shared component, so one fix covers every location. Verified live: `https://www.nmitd.com/meet/brand/nmitd-logo.png` → 200 `image/png`.
 
 ### Changed — scheduling form
 - **Agenda and Description merged** into one "Meeting Details (Optional)" field (`frontend/src/pages/meetings/MeetingForm.tsx`, `MeetingDetailPage.tsx`, `meta.tsx`). Both database columns are untouched — nothing deleted, nothing migrated. A combined save writes the merged text to `agenda` only; an older record with both fields is shown as one combined block (`combineMeetingDetails()`), so no existing data is lost or hidden.
@@ -2106,10 +2106,10 @@ Known limitation (deliberate, needs a decision - see PROJECT_CHECKLIST.md "Pendi
 - Verified at 360, 390, 430 and 768 px (16 screens) and the room in portrait (360/390) and landscape (844×390): `tests/e2e/room/mobile-audit.mjs` 7/7.
 
 ### Added — production build
-- `deployment/build-release.ps1` → `deployment/out/OneInsureConnect-<version>.zip`: tests, web build, self-contained win-x64 API, R2 recorder and service host, LiveKit (hash-pinned), migrations, installer, guides; secret scan; SHA256 checksums.
-- `deployment/server/`: IIS `web.config` (HTTPS redirect, `/api` and `/rtc` reverse proxy, SPA routes, security headers, caching), production settings and LiveKit templates, `install-oneinsure-connect.ps1` (Windows services under virtual accounts, secrets only in locked service environment keys, optional IIS site and firewall rules).
-- API: runs as a Windows service (`OneInsureConnectApi`); behind IIS it uses the real client address (`ReverseProxy:Enabled`) for rate limits and audit.
-- New project `OneInsure.Connect.ServiceHost` (runs LiveKit as the Windows service `OneInsureConnectVideo`, restart on crash, daily logs).
+- `deployment/build-release.ps1` → `deployment/out/NMITDSmartClass-<version>.zip`: tests, web build, self-contained win-x64 API, R2 recorder and service host, LiveKit (hash-pinned), migrations, installer, guides; secret scan; SHA256 checksums.
+- `deployment/server/`: IIS `web.config` (HTTPS redirect, `/api` and `/rtc` reverse proxy, SPA routes, security headers, caching), production settings and LiveKit templates, `install-nmitd-smart-class.ps1` (Windows services under virtual accounts, secrets only in locked service environment keys, optional IIS site and firewall rules).
+- API: runs as a Windows service (`NMITDSmartClassApi`); behind IIS it uses the real client address (`ReverseProxy:Enabled`) for rate limits and audit.
+- New project `NMITD.SmartClass.ServiceHost` (runs LiveKit as the Windows service `NMITDSmartClassVideo`, restart on crash, daily logs).
 - Docs: `documentation/PRODUCTION_DEPLOYMENT_GUIDE.md`, `documentation/GO_LIVE_CHECKLIST.md`.
 
 ## 0.7.0-advanced-b (unreleased) — 2 Nov 2026
@@ -2138,7 +2138,7 @@ Known limitation (deliberate, needs a decision - see PROJECT_CHECKLIST.md "Pendi
 ## 0.5.0-phase3-api (unreleased) — 31 Oct 2026
 
 ### Added
-- **E-mail:** delivered through OneInsure's `Util_SendEmail2` procedure (configurable three-part name, Unicode body, retries with back-off, delivery log, development redirect to a test inbox); e-mail one-time code as a second sign-in factor.
+- **E-mail:** delivered through NMITD's `Util_SendEmail2` procedure (configurable three-part name, Unicode body, retries with back-off, delivery log, development redirect to a test inbox); e-mail one-time code as a second sign-in factor.
 - **Phase 3 API:** customers; meetings with participants, RSVP, reschedule and cancel; double-booking prevention (serializable transaction + per-employee app locks, conflicts without titles, audited override); calendar; personal availability (leave, blocked time, working-hours warnings); e-mail invitations; customer join links (hashed tokens, public `/join/{token}`); reminder worker (no duplicates, version-aware); notification centre API.
 - Migration V011: `RESPONSE` notification type; PublicId on notifications and availability (applied to <production-db> on 31 Oct with approval).
 
@@ -2174,7 +2174,7 @@ Known limitation (deliberate, needs a decision - see PROJECT_CHECKLIST.md "Pendi
 ## 0.3.0-phase2-api (unreleased) — 31 Oct 2026
 
 ### Added
-- `backend/src/OneInsure.Connect.Api`: ASP.NET Core 10 API implementing the existing frontend contract (`/api/v1/auth/*`, `/api/v1/dashboard/summary`, `/api/v1/health`).
+- `backend/src/NMITD.SmartClass.Api`: ASP.NET Core 10 API implementing the existing frontend contract (`/api/v1/auth/*`, `/api/v1/dashboard/summary`, `/api/v1/health`).
   - Sign-in by e-mail or employee code. PBKDF2 hashing (ASP.NET Core Identity hasher). Generic error for unknown user or wrong password. Lockout after 5 failures for 15 minutes. All attempts logged to `auth.LoginAttempts`.
   - Server-side sessions: random token in an HttpOnly, SameSite=Strict cookie, stored only as SHA-256. 30-minute idle and 12-hour absolute expiry (7 days with "remember me"). Revoked on logout and on password change or reset.
   - Double-submit CSRF token (`XSRF-TOKEN` cookie + `X-XSRF-TOKEN` header) and an Origin check. Per-IP rate limits on sign-in and password reset. Security headers. RFC 9457 problem responses with the `code` values the UI expects.
@@ -2182,7 +2182,7 @@ Known limitation (deliberate, needs a decision - see PROJECT_CHECKLIST.md "Pendi
   - Dashboard summary from real data, scoped to the user's own meetings and recordings.
   - `setup-admin` operator command: creates the first SuperAdmin with a one-time password that must be changed. No credentials are seeded.
   - Audit entries for sign-in, sign-out, lockout, password change and reset, and admin creation.
-- `backend/tests/OneInsure.Connect.Api.Tests`: 13 integration tests on a disposable LocalDB database.
+- `backend/tests/NMITD.SmartClass.Api.Tests`: 13 integration tests on a disposable LocalDB database.
 - `frontend`: `npm run dev:api` (real API, no demo data). `npm run dev` stays in demo mode.
 
 ### Security
@@ -2199,7 +2199,7 @@ Known limitation (deliberate, needs a decision - see PROJECT_CHECKLIST.md "Pendi
 - Re-ran the R2 benchmark and scenarios on mains power. These replace the T01 run that was aborted on battery.
 
 ### Added
-- `database/`: migrations V001–V010 for `OneInsureVideoMeetingDB` (35 tables, 2 views, 5 procedures, roles, reference seed with no credentials), plus `deploy-database.ps1`, a hash-checked, transactional, idempotent runner.
+- `database/`: migrations V001–V010 for `NMITDVideoMeetingDB` (35 tables, 2 views, 5 procedures, roles, reference seed with no credentials), plus `deploy-database.ps1`, a hash-checked, transactional, idempotent runner.
 - `tests/database/`: a disposable-database test driver and schema assertions covering integrity rules, reminder dedupe and claiming, availability and booking locks, recording ownership and verification rules, append-only evidence, and least-privilege role checks.
 
 ### Changed
@@ -2210,7 +2210,7 @@ Known limitation (deliberate, needs a decision - see PROJECT_CHECKLIST.md "Pendi
 ### Added
 - Phase 1 report: BRD analysis, conflicts and gaps, Windows Server 2019 compatibility, recording options (R1/R2/R3), architecture, sitemap, roadmap.
 - `SOFTWARE_LICENSES.md`, with licences verified against the source repositories.
-- Database design for `OneInsureVideoMeetingDB` (35 tables, 2 views, 6 schemas).
-- UI design system (tokens in CSS + TS), OneInsure Connect logo (SVG mark + wordmark), favicon, and OneInsure corporate logo integration.
+- Database design for `NMITDVideoMeetingDB` (35 tables, 2 views, 6 schemas).
+- UI design system (tokens in CSS + TS), NMITD Smart Class logo (SVG mark + wordmark), favicon, and NMITD corporate logo integration.
 - Frontend prototype: login, forgot/reset password, MFA, change password, account locked, session expired, access denied; app shell (collapsible sidebar, mobile drawer, header with page search, notifications, profile menu); dashboard with KPIs, schedule, charts and activity; honest "planned" pages for later modules.
 - Dev-only demo adapter, excluded from production builds.

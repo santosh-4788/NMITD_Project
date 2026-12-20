@@ -42,7 +42,8 @@ export const dbCategoryLabel: Record<DbMeetingCategory, string> = {
 }
 
 export const INTERNAL_CATEGORIES: DbMeetingCategory[] = ['INTERNAL_1_1', 'GROUP', 'TEAM', 'DEPARTMENT', 'MANAGEMENT', 'TRAINING', 'REVIEW']
-export const CUSTOMER_CATEGORIES: DbMeetingCategory[] = ['CUSTOMER_PLVC', 'CUSTOMER_GENERAL']
+// Customer meeting types (PLVC, general) are removed from NMITD Smart Class: no customer category can be chosen.
+export const CUSTOMER_CATEGORIES: DbMeetingCategory[] = []
 export const isCustomerCategory = (c: string) => c === 'CUSTOMER_PLVC' || c === 'CUSTOMER_GENERAL'
 
 const statusMeta: Record<MeetingState, { label: string; tone: BadgeTone }> = {

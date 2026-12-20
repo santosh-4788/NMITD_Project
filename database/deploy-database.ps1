@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Applies OneInsureVideoMeetingDB migrations (database\migrations\V###__name.sql) in order.
+    Applies NMITDVideoMeetingDB migrations (database\migrations\V###__name.sql) in order.
 
 .DESCRIPTION
     - Windows authentication only (no SQL passwords on the command line or in files).
@@ -19,7 +19,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [string] $Server,
-    [string] $Database = 'OneInsureVideoMeetingDB',
+    [string] $Database = 'NMITDVideoMeetingDB',
     [string] $MigrationsPath,
     [switch] $CreateDatabase,
     # Encrypt the connection (use on servers; the certificate must be trusted).

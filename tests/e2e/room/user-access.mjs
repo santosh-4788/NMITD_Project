@@ -4,10 +4,10 @@
 setTimeout(() => { console.log('WATCHDOG'); process.exit(2) }, 7 * 60_000).unref()
 import { Api, check, closeAll, exec, loginUI, newPage, scalar, sleep, tc, view, writeResults } from './harness.mjs'
 
-const ADMIN = 'superadmin@room.oneinsure.test'
-const USER = { email: 'tst.e2@room.oneinsure.test' }
+const ADMIN = 'superadmin@room.nmitd.test'
+const USER = { email: 'tst.e2@room.nmitd.test' }
 exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey IN ('CHAT', 'CHAT_CALLS', 'CHAT_TASKS')")
-exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.oneinsure.test'), MustChangePassword = 0 WHERE Email IN ('tst.e2@room.oneinsure.test', 'superadmin@room.oneinsure.test')")
+exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.nmitd.test'), MustChangePassword = 0 WHERE Email IN ('tst.e2@room.nmitd.test', 'superadmin@room.nmitd.test')")
 exec(`DELETE b FROM auth.UserModuleBlocks b JOIN auth.Users u ON u.UserId = b.UserId WHERE u.Email = '${USER.email}'`)
 const ok = {}
 

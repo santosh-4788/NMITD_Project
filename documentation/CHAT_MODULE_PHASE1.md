@@ -1,4 +1,4 @@
-# OneInsure Connect: Chat, Calls, Notes and Tasks module
+# NMITD Smart Class: Chat, Calls, Notes and Tasks module
 
 ## Phase 1: inspection and architecture (for approval)
 
@@ -6,10 +6,10 @@
 
 **Date:** 19 Nov 2026.
 
-**Source:** `E:\deploy\oneinsure-chat\oneinsure-chat\Requirment.txt`.
+**Source:** `E:\deploy\nmitd-chat\nmitd-chat\Requirment.txt`.
 
 **What was inspected:**
-- the whole `oneinsure-chat` folder (backend, frontend, schema, sockets, uploads);
+- the whole `nmitd-chat` folder (backend, frontend, schema, sockets, uploads);
 - the MeetIQ backend, frontend, database migrations, LiveKit setup, notifications, auth, workers and tests;
 - this server's capacity.
 
@@ -17,7 +17,7 @@
 
 ## Summary
 
-1. **The old `oneinsure-chat` app cannot be plugged in as it is.** Its server runs on Node/Express with PostgreSQL. MeetIQ runs on ASP.NET Core with SQL Server and LiveKit.
+1. **The old `nmitd-chat` app cannot be plugged in as it is.** Its server runs on Node/Express with PostgreSQL. MeetIQ runs on ASP.NET Core with SQL Server and LiveKit.
    - Its chat part covers only about 900 of its 9,000 lines. It has no emoji, reactions, delivered status, search, pinning, audio calls or scheduler.
    - It has serious security holes. Any user can listen to any group. Uploaded files are public and can carry script. File deletion allows path traversal. Message replies leak other people's messages.
    - **What we reuse:** its screen layouts and message-bubble design, its event list, and its data-model ideas. The server side is rebuilt inside MeetIQ.
@@ -59,7 +59,7 @@ Local disk ← NEW Chat:StorageRoot (outside the web root), opaque file names
 - **Single server.** The API runs as a single instance, so SignalR needs no backplane such as Redis.
 - **Every message is saved in the database before it is pushed.** The push is only a fast notice: clients that missed it catch up from the database when they reconnect.
 
-## 2. What `oneinsure-chat` actually contains
+## 2. What `nmitd-chat` actually contains
 
 | Area | In the code | Problems found |
 |---|---|---|

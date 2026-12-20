@@ -33,8 +33,8 @@ $ErrorActionPreference = 'Stop'
 
 if (-not $ConnectionString) {
     $envs = (Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Services\$ServiceName").Environment
-    $ConnectionString = ($envs | Where-Object { $_ -like 'ConnectionStrings__OneInsure=*' }) -replace '^ConnectionStrings__OneInsure=', ''
-    if (-not $ConnectionString) { throw "No ConnectionStrings__OneInsure in the $ServiceName service environment; pass -ConnectionString." }
+    $ConnectionString = ($envs | Where-Object { $_ -like 'ConnectionStrings__NMITD=*' }) -replace '^ConnectionStrings__NMITD=', ''
+    if (-not $ConnectionString) { throw "No ConnectionStrings__NMITD in the $ServiceName service environment; pass -ConnectionString." }
 }
 
 function Query([string] $sql) {

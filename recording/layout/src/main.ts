@@ -1,7 +1,7 @@
 /**
- * OneInsure Connect — R2 recorder composite page (proof of concept).
+ * NMITD Smart Class — R2 recorder composite page (proof of concept).
  *
- * Runs inside headless Chromium controlled by the OneInsure.Connect.Recorder host.
+ * Runs inside headless Chromium controlled by the NMITD.SmartClass.Recorder host.
  * It joins the LiveKit room as a hidden, subscribe-only participant, draws every
  * participant (and any screen share) onto a canvas, mixes all remote audio with
  * WebAudio, records canvas + audio with MediaRecorder, and hands timesliced chunks
@@ -574,8 +574,8 @@ function draw() {
   ctx.textAlign = 'left'
   ctx.font = '700 15px "Segoe UI", sans-serif'
   ctx.fillStyle = C.text
-  ctx.fillText('OneInsure', pad, 22)
-  const ow = ctx.measureText('OneInsure ').width
+  ctx.fillText('NMITD', pad, 22)
+  const ow = ctx.measureText('NMITD ').width
   ctx.fillStyle = C.cyan
   ctx.fillText('Connect', pad + ow, 22)
   ctx.fillStyle = C.muted

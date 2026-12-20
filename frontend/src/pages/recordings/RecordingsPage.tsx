@@ -56,7 +56,7 @@ function RecordingLibrary() {
   const [status, setStatus] = useState('')
   const [category, setCategory] = useState('')
   const [department, setDepartment] = useState('')
-  const [customerRef, setCustomerRef] = useState('')
+  const customerRef = '' // customer search removed (no customer meetings)
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [page, setPage] = useState(1)
@@ -97,9 +97,6 @@ function RecordingLibrary() {
             </FilterSelect>
             <FilterSelect aria-label="Meeting category" value={category} onChange={(e) => setCategory(e.target.value)}>
               <option value="">All categories</option>
-              <option value="CUSTOMER">Customer meetings</option>
-                <option value="CUSTOMER_PLVC_IDENTIFIED">Customer PLVC — identified</option>
-                <option value="CUSTOMER_PLVC_UNIDENTIFIED">Customer PLVC — unidentified</option>
               <option value="INTERNAL">Internal meetings</option>
               <option value="TRAINING">Training</option>
               <option value="REVIEW">Review</option>
@@ -109,7 +106,6 @@ function RecordingLibrary() {
               <option value="">All departments</option>
               {(departments.data ?? []).map((d) => <option key={d.code} value={d.code}>{d.name}</option>)}
             </FilterSelect>
-            <SearchField value={customerRef} onChange={setCustomerRef} placeholder="Customer, reference or policy no." aria-label="Customer reference" />
             <DateField label="From" value={from} onChange={setFrom} />
             <DateField label="To" value={to} onChange={setTo} />
             {employee && (

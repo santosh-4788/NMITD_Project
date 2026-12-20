@@ -2,7 +2,7 @@
 // The host starts an instant PLVC call for a customer from the dashboard; the customer joins through their personal link; recording starts
 // automatically and nobody is asked to accept (notification only: notice banner + REC). Customer-general and internal types are offered too.
 //
-// Isolated environment ONLY (never production): LocalDB OneInsureVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176,
+// Isolated environment ONLY (never production): LocalDB NMITDVideoMeetingDB_Rec, API https://localhost:7192, web http://127.0.0.1:5176,
 // isolated LiveKit. Run:  cd tests\e2e; node recording\instant-plvc.mjs
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -15,12 +15,12 @@ const ROOT = path.resolve(HERE, '../../..')
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'instant-plvc')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const FFPROBE = path.join(process.env.OIC_FFMPEG_DIR ?? 'C:/ffmpeg/bin', 'ffprobe.exe')
 const LIBRARY = path.join(ROOT, 'recording/e2e/library')
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const HOST = 'rekha.host@rec.oneinsure.test'
+const HOST = 'rekha.host@rec.nmitd.test'
 const CUSTOMER = 'Kavita Customer'
 
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
@@ -87,7 +87,7 @@ const recStatus = (p) => p.evaluate(() => document.querySelector('[data-testid="
 
 // ---- Setup: a customer in the local test database ---------------------------------------------------------------------
 exec(`UPDATE mtg.Meetings SET [Status] = 'COMPLETED', ActualEndUtc = COALESCE(ActualEndUtc, SYSUTCDATETIME()) WHERE [Status] IN ('SCHEDULED', 'LIVE')`)
-exec(`IF NOT EXISTS (SELECT 1 FROM crm.Customers WHERE CustomerRef = 'KC-PLVC-01') INSERT crm.Customers (CustomerRef, FullName, Email, PolicyNumber) VALUES ('KC-PLVC-01', N'${CUSTOMER}', 'kavita.customer@rec.oneinsure.test', 'POL-PLVC-77')`)
+exec(`IF NOT EXISTS (SELECT 1 FROM crm.Customers WHERE CustomerRef = 'KC-PLVC-01') INSERT crm.Customers (CustomerRef, FullName, Email, PolicyNumber) VALUES ('KC-PLVC-01', N'${CUSTOMER}', 'kavita.customer@rec.nmitd.test', 'POL-PLVC-77')`)
 
 let host, customer, meetingId, mid, customerUrl, recId
 

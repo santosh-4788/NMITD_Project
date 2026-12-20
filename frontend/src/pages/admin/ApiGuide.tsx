@@ -83,11 +83,10 @@ const SCOPES: [string, string, string][] = [
   ['recording.read', 'Read recording metadata', 'GET /meetings/{meetingId}/recordings'],
   ['recording.download', 'Create short-lived download links', 'POST …/recordings/{recordingId}/download-link'],
   ['webhook.manage', 'Configure, read, disable and test the webhook', 'GET / PUT / DELETE /webhook, POST /webhook/test'],
-  ['meeting.plvc.unidentified', 'Create an UNIDENTIFIED Customer PLVC instant meeting (also needs meeting.create)', 'POST /meetings with plvcIdentification UNIDENTIFIED'],
 ]
 
 const ERRORS: [string, string, string][] = [
-  ['400', 'VALIDATION', 'Invalid input. "errors" names each field, e.g. prarambhMainId, participants[1].email, host, startTime.'],
+  ['400', 'VALIDATION', 'Invalid input. "errors" names each field, e.g. meetingTitle, participants[1].email, host, startTime.'],
   ['401', 'UNAUTHORIZED', 'No API key, or an unknown key.'],
   ['401', 'KEY_REVOKED', 'The key was revoked by an administrator. Ask for a new key.'],
   ['403', 'INSUFFICIENT_SCOPE', 'The key lacks the scope. The response names it in "requiredScope".'],
@@ -107,7 +106,7 @@ const ERRORS: [string, string, string][] = [
 ]
 
 const EVENTS: [string, string, string][] = [
-  ['meeting.created', 'A meeting was created through the API', 'meetingId, externalReference, category, meetingType, status, startTime, endTime, prarambhMainId, plvcIdentification'],
+  ['meeting.created', 'A meeting was created through the API', 'meetingId, externalReference, category, meetingType, status, startTime, endTime, plvcIdentification'],
   ['meeting.started', 'The host started the meeting', 'meetingId, externalReference, status (Live), startTime'],
   ['participant.joined', 'Someone joined the video room', 'meetingId, externalReference, participant { type, participantRef (opaque) }, joinedAt'],
   ['participant.left', 'Someone left the video room', 'meetingId, externalReference, participant { type, participantRef }, leftAt'],
@@ -163,7 +162,7 @@ const ENDPOINTS: Endpoint[] = [
     response: `{
   "success": true,
   "integrationId": "INT-1A2B3C4D5E",
-  "name": "Prarambh portal",
+  "name": "College portal",
   "scopes": ["meeting.create", "meeting.read", "meeting.json.read", "recording.read", "recording.download", "webhook.manage"],
   "rateLimitPerMinute": 60,
   "apiVersion": "v1"
@@ -171,20 +170,18 @@ const ENDPOINTS: Endpoint[] = [
     errors: '401 UNAUTHORIZED / KEY_REVOKED, 403 INTEGRATION_INACTIVE',
   },
   {
-    id: 'create', method: 'POST', path: '/meetings', scope: 'meeting.create (+ meeting.schedule for SCHEDULED, + meeting.plvc.unidentified for UNIDENTIFIED)', status: '201',
+    id: 'create', method: 'POST', path: '/meetings', scope: 'meeting.create (+ meeting.schedule for SCHEDULED)', status: '201',
     summary: 'Create an instant or scheduled meeting. Returns the meeting ID, the personal join link of every participant (instant), the shareable meeting link and the host link.',
     notes: <>Send an {c('Idempotency-Key')} header (max 100 characters): a <strong>new value for every meeting you create</strong> - for example your case ID plus a GUID - never your Integration ID and never a fixed value. A retry with the same key and body within 24 hours returns the original response (header {c('Idempotent-Replayed: true')}) and never creates a second meeting.</>,
     body: [
-      ['category', 'string', 'Yes', <>{c('CUSTOMER_PLVC')} (also {c('Customer-PLVC')}, {c('PLVC')}), {c('CUSTOMER_GENERAL')}, {c('INTERNAL')}, {c('TRAINING')}, {c('TEAM')}</>],
+      ['category', 'string', 'Yes', <>{c('INTERNAL')}, {c('TRAINING')}, {c('TEAM')}</>],
       ['meetingType', 'string', 'No', <>{c('INSTANT')} (default, starts now) or {c('SCHEDULED')}</>],
       ['meetingTitle', 'string', 'No', 'Max 200. Default "<host name>\'s meeting".'],
-      ['prarambhMainId', 'string', 'PLVC', <><strong className="text-ink">Required for Customer PLVC</strong>: digits only, 1–30 digits, stored exactly as sent (leading zeros kept); the recording file name starts with it. Refused for other categories.</>],
-      ['plvcIdentification', 'string', 'No', <>Omit for a normal PLVC call. {c('UNIDENTIFIED')} = instant PLVC meeting <em>without</em> prarambhMainId and participants (needs scope meeting.plvc.unidentified). Recorded as normal; no ID is ever generated.</>],
-      ['host', 'object', 'No', <>{c('{ "email": "…" }')} or {c('{ "employeeCode": "…" }')} of an active OneInsure employee with a portal login. Omitted = the integration's default host. For customer categories the host must be allowed to hold customer meetings.</>],
-      ['participants', 'array', 'PLVC', <>{c('[{ "name": "…", "email": "…" }]')}, max 20, no duplicate e-mails. For customer meetings the <strong className="text-ink">first participant is the customer</strong> (an existing customer with that e-mail is reused); the others are guests.</>],
+      ['host', 'object', 'No', <>{c('{ "email": "…" }')} or {c('{ "employeeCode": "…" }')} of an active NMITD employee with a portal login. Omitted = the integration's default host.</>],
+      ['participants', 'array', 'No', <>{c('[{ "name": "…", "email": "…" }]')}, max 20, no duplicate e-mails. Each participant joins as a guest.</>],
       ['startTime', 'string', 'SCHEDULED', 'ISO-8601 with offset, e.g. 2026-11-14T11:00:00+05:30.'],
       ['durationMinutes', 'number', 'No', '5 up to the configured maximum. Default 30.'],
-      ['recordingPolicy', 'string', 'No', <>{c('NONE')}, {c('OPTIONAL')} or {c('REQUIRED')}. The category's recording policy always applies: Customer PLVC is recorded automatically, with a notice and no acceptance step.</>],
+      ['recordingPolicy', 'string', 'No', <>{c('NONE')}, {c('OPTIONAL')} or {c('REQUIRED')}. The category's recording policy always applies.</>],
       ['audioOnly', 'boolean', 'No', 'Nobody can turn on a camera.'],
       ['waitingRoomEnabled', 'boolean', 'No', 'Default true: the host admits people.'],
       ['purpose, description', 'string', 'No', 'Shown on the meeting.'],
@@ -195,12 +192,11 @@ const ENDPOINTS: Endpoint[] = [
   -H "Content-Type: application/json" \\
   -H "Idempotency-Key: CASE-1042-7f3c9b2e-6a1d-4c2b-9e5f-3d8a1b7c0e44" \\
   -d '{
-    "category": "CUSTOMER_PLVC",
+    "category": "TRAINING",
     "meetingType": "INSTANT",
-    "meetingTitle": "Customer PLVC Meeting",
-    "prarambhMainId": "123456789",
-    "host": { "email": "host.employee@oneinsure.com" },
-    "participants": [ { "name": "Customer Name", "email": "customer@example.com" } ],
+    "meetingTitle": "Faculty Training Session",
+    "host": { "email": "host.employee@nmitd.com" },
+    "participants": [ { "name": "Guest Speaker", "email": "guest@example.com" } ],
     "durationMinutes": 30,
     "externalReference": "YOUR-REF-001"
   }'`,
@@ -210,21 +206,19 @@ const ENDPOINTS: Endpoint[] = [
   "id": "8d6f1c2e-…",
   "integrationId": "INT-1A2B3C4D5E",
   "externalReference": "YOUR-REF-001",
-  "title": "Customer PLVC Meeting",
-  "category": "CUSTOMER_PLVC",
+  "title": "Faculty Training Session",
+  "category": "TRAINING",
   "meetingType": "INSTANT",
-  "prarambhMainId": "123456789",
-  "plvcIdentification": "IDENTIFIED",
   "status": "Scheduled",
   "startTime": "2026-11-13T10:00:00+05:30",
   "endTime": "2026-11-13T10:30:00+05:30",
-  "meetingLink": "https://www.oneinsure.com/meet/m/…",
-  "hostJoinUrl": "https://www.oneinsure.com/meet/meetings/8d6f1c2e-…/room",
-  "host": { "name": "Host Name", "email": "host.employee@oneinsure.com", "employeeCode": "E1234" },
+  "meetingLink": "https://www.nmitd.com/meet/m/…",
+  "hostJoinUrl": "https://www.nmitd.com/meet/meetings/8d6f1c2e-…/room",
+  "host": { "name": "Host Name", "email": "host.employee@nmitd.com", "employeeCode": "E1234" },
   "participants": [
     { "name": "Host Name", "email": null, "type": "EMPLOYEE", "role": "HOST", "joinUrl": null },
-    { "name": "Customer Name", "email": "customer@example.com", "type": "CUSTOMER", "role": "ATTENDEE",
-      "joinUrl": "https://www.oneinsure.com/meet/join/…" }
+    { "name": "Guest Speaker", "email": "guest@example.com", "type": "GUEST", "role": "ATTENDEE",
+      "joinUrl": "https://www.nmitd.com/meet/join/…" }
   ]
 }`,
     errors: '400 VALIDATION, 403 INSUFFICIENT_SCOPE / HOST_NOT_PERMITTED, 400 IDEMPOTENCY_KEY_INVALID, 409 CONFLICT / REQUEST_IN_PROGRESS / IDEMPOTENCY_KEY_USED, 422 IDEMPOTENCY_KEY_REUSED',
@@ -242,8 +236,8 @@ const ENDPOINTS: Endpoint[] = [
     response: `{
   "success": true, "page": 1, "pageSize": 50, "total": 1,
   "meetings": [
-    { "meetingId": "OIC-261113-AB12", "id": "8d6f1c2e-…", "externalReference": "YOUR-REF-001", "title": "Customer PLVC Meeting",
-      "category": "CUSTOMER_PLVC", "meetingType": "INSTANT", "prarambhMainId": "123456789", "status": "Completed",
+    { "meetingId": "OIC-261113-AB12", "id": "8d6f1c2e-…", "externalReference": "YOUR-REF-001", "title": "Faculty Training Session",
+      "category": "TRAINING", "meetingType": "INSTANT", "status": "Completed",
       "startTime": "2026-11-13T10:00:00+05:30", "endTime": "2026-11-13T10:30:00+05:30" }
   ]
 }`,
@@ -261,7 +255,7 @@ const ENDPOINTS: Endpoint[] = [
     id: 'cancel', method: 'POST', path: '/meetings/{meetingId}/cancel', scope: 'meeting.cancel', status: '204 (no body)',
     summary: 'Cancel a meeting that has not started. Participants are notified.',
     body: [['reason', 'string', 'Yes', 'Max 500. Shown to participants and stored for audit.']],
-    request: (b) => `curl -X POST ${b}/meetings/OIC-261113-AB12/cancel \\\n  -H "Authorization: Bearer ${KEY}" -H "Content-Type: application/json" \\\n  -d '{ "reason": "Customer asked to reschedule" }'`,
+    request: (b) => `curl -X POST ${b}/meetings/OIC-261113-AB12/cancel \\\n  -H "Authorization: Bearer ${KEY}" -H "Content-Type: application/json" \\\n  -d '{ "reason": "Speaker asked to reschedule" }'`,
     errors: '400 VALIDATION (reason), 404 NOT_FOUND, 409 CONFLICT (already started or ended)',
   },
   {
@@ -273,20 +267,20 @@ const ENDPOINTS: Endpoint[] = [
   "success": true,
   "meeting": {
     "meetingId": "OIC-261113-AB12", "id": "8d6f1c2e-…", "integrationId": "INT-1A2B3C4D5E", "externalReference": "YOUR-REF-001",
-    "title": "Customer PLVC Meeting", "category": "CUSTOMER_PLVC", "meetingType": "INSTANT", "prarambhMainId": "123456789",
+    "title": "Faculty Training Session", "category": "TRAINING", "meetingType": "INSTANT",
     "status": "Completed", "completed": true,
     "scheduledStart": "2026-11-13T10:00:00+05:30", "scheduledEnd": "2026-11-13T10:30:00+05:30",
     "startTime": "2026-11-13T10:01:12+05:30", "endTime": "2026-11-13T10:24:40+05:30", "durationMinutes": 23
   },
-  "host": { "name": "Host Name", "email": "host.employee@oneinsure.com", "employeeCode": "E1234" },
+  "host": { "name": "Host Name", "email": "host.employee@nmitd.com", "employeeCode": "E1234" },
   "participants": [
-    { "name": "Customer Name", "email": "customer@example.com", "type": "CUSTOMER", "role": "ATTENDEE",
+    { "name": "Guest Speaker", "email": "guest@example.com", "type": "GUEST", "role": "ATTENDEE",
       "joinedAt": "2026-11-13T10:02:05+05:30", "leftAt": "2026-11-13T10:24:40+05:30", "attendedSeconds": 1355,
       "sessions": [ { "joinedAt": "2026-11-13T10:02:05+05:30", "leftAt": "2026-11-13T10:24:40+05:30", "seconds": 1355 } ] }
   ],
   "recording": { "recordingId": "…", "status": "Completed", "available": true, "downloadAvailable": true,
     "startTime": "2026-11-13T10:01:20+05:30", "endTime": "2026-11-13T10:24:40+05:30", "durationSeconds": 1400,
-    "fileSizeBytes": 48211234, "fileName": "123456789-OIC-261113-AB12-REC42.mp4", "prarambhMainId": "123456789" },
+    "fileSizeBytes": 48211234, "fileName": "OIC-261113-AB12-REC42.mp4" },
   "recordings": [ { "…": "every recording of the meeting, same shape" } ],
   "summary": { "available": false, "reference": null }
 }`,
@@ -301,7 +295,7 @@ const ENDPOINTS: Endpoint[] = [
   "recordings": [
     { "recordingId": "…", "status": "Completed", "available": true, "downloadAvailable": true,
       "startTime": "2026-11-13T10:01:20+05:30", "endTime": "2026-11-13T10:24:40+05:30", "durationSeconds": 1400,
-      "fileSizeBytes": 48211234, "fileName": "123456789-OIC-261113-AB12-REC42.mp4", "prarambhMainId": "123456789" }
+      "fileSizeBytes": 48211234, "fileName": "OIC-261113-AB12-REC42.mp4" }
   ]
 }`,
     errors: '404 NOT_FOUND',
@@ -314,9 +308,9 @@ const ENDPOINTS: Endpoint[] = [
     response: `{
   "success": true,
   "recordingId": "…",
-  "url": "https://www.oneinsure.com/meet/api/ext/v1/recordings/media/<signed-token>",
+  "url": "https://www.nmitd.com/meet/api/ext/v1/recordings/media/<signed-token>",
   "expiresAt": "2026-11-13T10:40:00+05:30",
-  "fileName": "123456789-OIC-261113-AB12-REC42.mp4"
+  "fileName": "OIC-261113-AB12-REC42.mp4"
 }`,
     errors: '404 NOT_FOUND, 409 RECORDING_NOT_READY / RECORDING_FAILED, 410 RECORDING_DELETED',
   },
@@ -365,7 +359,7 @@ const ENDPOINTS: Endpoint[] = [
 
 const TOC: [string, string][] = [
   ['start', 'Quick start'], ['connection', 'Connection details'], ['keys', 'API keys'], ['scopes', 'Scopes'], ['endpoints', 'Endpoints'],
-  ['plvc', 'Categories & PLVC rules'], ['statuses', 'Statuses'], ['errors', 'Errors'], ['limits', 'Rate limits & idempotency'], ['webhooks', 'Webhooks'],
+  ['categories', 'Categories'], ['statuses', 'Statuses'], ['errors', 'Errors'], ['limits', 'Rate limits & idempotency'], ['webhooks', 'Webhooks'],
   ['postman', 'Postman / OpenAPI'], ['checklist', 'Go-live checklist'],
 ]
 
@@ -384,13 +378,13 @@ export function ApiGuide({ baseUrl, openApiUrl, canManageKeys, onOpenKeys }: { b
         </div>
       </nav>
       <div className="flex min-w-0 flex-col gap-4">
-        <Section id="start" title="Quick start" lead="Your portal creates OneInsure Connect meetings and gets the results — your users never need to open this portal.">
+        <Section id="start" title="Quick start" lead="Your portal creates NMITD Smart Class meetings and gets the results — your users never need to open this portal.">
           <ol className="flex flex-col gap-3">
             {[
-              ['Get an API key', <>A OneInsure administrator creates an <strong className="text-ink">integration</strong> for your portal and gives you its <strong className="text-ink">API key</strong> (see API keys below).</>],
+              ['Get an API key', <>A NMITD administrator creates an <strong className="text-ink">integration</strong> for your portal and gives you its <strong className="text-ink">API key</strong> (see API keys below).</>],
               ['Check the key', <>Call {c('GET /me')}. A {c('200')} with your Integration ID and scopes means you are connected.</>],
               ['Create a meeting', <>{c('POST /meetings')} returns the meeting ID ({c('OIC-…')}), each participant's personal join link and the host link. Store them.</>],
-              ['Share the links', <>Send each participant their own {c('joinUrl')}; the host opens {c('hostJoinUrl')} (after signing in to OneInsure Connect).</>],
+              ['Share the links', <>Send each participant their own {c('joinUrl')}; the host opens {c('hostJoinUrl')} (after signing in to NMITD Smart Class).</>],
               ['Follow the meeting', <>Receive webhooks (recommended) or call {c('GET /meetings/{meetingId}')}.</>],
               ['Collect the results', <>{c('GET /meetings/{meetingId}/report')} for times, attendance and recording status; then {c('download-link')} for the MP4.</>],
             ].map(([t, d], i) => (
@@ -420,7 +414,7 @@ export function ApiGuide({ baseUrl, openApiUrl, canManageKeys, onOpenKeys }: { b
               Create an integration and its key under <button type="button" onClick={onOpenKeys} className="font-semibold text-brand-700 underline" data-testid="api-open-keys">Integrations &amp; API keys</button>. The key is shown only once — send it to the portal team over a secure channel.
             </Alert>
           ) : (
-            <Alert tone="info" title="Getting your key">Ask a OneInsure administrator to create an integration for your portal. You receive an Integration ID and an API key. Keys are never shown on this page.</Alert>
+            <Alert tone="info" title="Getting your key">Ask a NMITD administrator to create an integration for your portal. You receive an Integration ID and an API key. Keys are never shown on this page.</Alert>
           )}
           <SimpleTable head={['Item', 'Details']} mono={[]} rows={[
             [<strong className="text-ink">Integration ID</strong>, <>{c('INT-XXXXXXXXXX')} — your portal's identity; it appears in every response and webhook.</>],
@@ -429,7 +423,7 @@ export function ApiGuide({ baseUrl, openApiUrl, canManageKeys, onOpenKeys }: { b
             [<strong className="text-ink">Rotation</strong>, 'The administrator can issue a new key and revoke the old ones at once ("Rotate"). Update your server, then confirm with GET /me.'],
             [<strong className="text-ink">Revocation</strong>, <>A revoked key stops working immediately ({c('401 KEY_REVOKED')}). A deactivated integration answers {c('403 INTEGRATION_INACTIVE')}.</>],
             [<strong className="text-ink">Isolation</strong>, 'A key only ever sees meetings and recordings created by its own integration. Anything else is "404 NOT_FOUND", even with a valid id.'],
-            [<strong className="text-ink">Portal access</strong>, 'A key never signs anyone in to the OneInsure portal, and a portal sign-in grants nothing on the API.'],
+            [<strong className="text-ink">Portal access</strong>, 'A key never signs anyone in to the NMITD portal, and a portal sign-in grants nothing on the API.'],
             [<strong className="text-ink">Audit</strong>, 'Every request is logged (method, path, status, duration, IP) and visible to the administrator. Every key change is audited.'],
           ]} />
           <H3>Test your key</H3>
@@ -450,20 +444,11 @@ export function ApiGuide({ baseUrl, openApiUrl, canManageKeys, onOpenKeys }: { b
           </div>
         </Section>
 
-        <Section id="plvc" title="Categories & Customer PLVC rules">
+        <Section id="categories" title="Categories">
           <SimpleTable head={['category', 'Meaning']} rows={[
-            ['CUSTOMER_PLVC', 'Customer PLVC call: Prarambh Main ID + participants required (identified); recorded automatically with a notice.'],
-            ['CUSTOMER_GENERAL', 'Other customer meeting; recording follows the customer-meeting policy (participants accept).'],
             ['INTERNAL', 'Internal meeting (group).'],
             ['TRAINING', 'Training / team session.'],
             ['TEAM', 'Team meeting.'],
-          ]} />
-          <SimpleTable head={['', 'Identified PLVC (default)', 'Unidentified PLVC']} mono={[]} rows={[
-            [<strong className="text-ink">Request</strong>, 'prarambhMainId + participants', <>{c('"plvcIdentification": "UNIDENTIFIED"')}, instant only, no prarambhMainId, no participants</>],
-            [<strong className="text-ink">Scope</strong>, 'meeting.create', 'meeting.create + meeting.plvc.unidentified'],
-            [<strong className="text-ink">Prarambh Main ID</strong>, 'Digits only, stored exactly as sent', 'None — never generated'],
-            [<strong className="text-ink">Recording file</strong>, '123456789-OIC-261113-AB12-REC42.mp4', 'OIC-261113-AB12-REC42.mp4'],
-            [<strong className="text-ink">Response field</strong>, 'plvcIdentification: "IDENTIFIED"', 'plvcIdentification: "UNIDENTIFIED"'],
           ]} />
           <p>Links: <strong className="text-ink">instant</strong> meetings return each participant's personal {c('joinUrl')} once (store them); <strong className="text-ink">scheduled</strong> meetings e-mail each participant a personal, expiring link and return the shareable {c('meetingLink')} (whoever opens it waits until the host admits them).</p>
         </Section>
@@ -473,7 +458,7 @@ export function ApiGuide({ baseUrl, openApiUrl, canManageKeys, onOpenKeys }: { b
             <div><H3>Meeting status</H3><SimpleTable head={['status', 'Meaning']} rows={MEETING_STATUS} /></div>
             <div><H3>Recording status</H3><SimpleTable head={['status', 'Meaning']} rows={RECORDING_STATUS} /></div>
           </div>
-          <p>Participant {c('type')}: {c('EMPLOYEE')}, {c('CUSTOMER')}, {c('GUEST')}. {c('role')}: {c('HOST')}, {c('COHOST')}, {c('ATTENDEE')}.</p>
+          <p>Participant {c('type')}: {c('EMPLOYEE')}, {c('GUEST')}. {c('role')}: {c('HOST')}, {c('COHOST')}, {c('ATTENDEE')}.</p>
         </Section>
 
         <Section id="errors" title="Errors" lead="Every error is application/problem+json with a stable code you can program against.">
@@ -481,7 +466,7 @@ export function ApiGuide({ baseUrl, openApiUrl, canManageKeys, onOpenKeys }: { b
   "status": 400,
   "code": "VALIDATION",
   "detail": "Please correct the highlighted fields.",
-  "errors": { "prarambhMainId": "Prarambh Main ID must contain digits only (0–9), at most 30 digits." }
+  "errors": { "meetingTitle": "Meeting title must be at most 200 characters." }
 }`}</Code>
           <SimpleTable head={['HTTP', 'code', 'Meaning / what to do']} mono={[0, 1]} rows={ERRORS} />
         </Section>
@@ -550,7 +535,6 @@ def verify(raw_body: bytes, header: str, secret: str) -> bool:
               'GET /me returns 200 with the scopes you need.',
               'The key is stored server-side only (never in a browser, app, log or URL).',
               'POST /meetings sends an Idempotency-Key; you store meetingId, every joinUrl and hostJoinUrl.',
-              'PLVC calls send a digits-only prarambhMainId and the customer as the first participant.',
               'Your webhook endpoint verifies X-OIC-Signature, de-duplicates by X-OIC-Event-Id and answers 2xx within 10 s.',
               'You treat meeting status and recording status separately (call the report again until the recording is Completed).',
               'You handle 401/403/404/409/429 as described under Errors.',

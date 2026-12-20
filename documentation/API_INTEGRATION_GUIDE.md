@@ -1,20 +1,20 @@
-# OneInsure Connect — API Integration Guide (v1)
+# NMITD Smart Class — API Integration Guide (v1)
 
-**Audience:** developers of other portals that need to create OneInsure Connect meetings, share the links and collect results from their own interface.
+**Audience:** developers of other portals that need to create NMITD Smart Class meetings, share the links and collect results from their own interface.
 
 | | |
 |---|---|
-| Base URL | `https://www.oneinsure.com/meet/api/ext/v1` |
+| Base URL | `https://www.nmitd.com/meet/api/ext/v1` |
 | Format | JSON (UTF-8). Every time is ISO-8601 in India Standard Time (`+05:30`). |
 | Version | `v1` (in the path) |
-| OpenAPI | `https://www.oneinsure.com/meet/api/ext/openapi/ext-v1.json`: **not public since V025**; it needs a portal sign-in with the `api.docs.view` permission. Also saved as [OPENAPI_SPECIFICATION/oneinsure-connect-ext-v1.openapi.json](OPENAPI_SPECIFICATION/oneinsure-connect-ext-v1.openapi.json), or use **Download OpenAPI (JSON)** on the page. |
+| OpenAPI | `https://www.nmitd.com/meet/api/ext/openapi/ext-v1.json`: **not public since V025**; it needs a portal sign-in with the `api.docs.view` permission. Also saved as [OPENAPI_SPECIFICATION/nmitd-smart-class-ext-v1.openapi.json](OPENAPI_SPECIFICATION/nmitd-smart-class-ext-v1.openapi.json), or use **Download OpenAPI (JSON)** on the page. |
 | In the portal | Organisation → System → **API Documentation**: the complete guide (every endpoint with parameters, example request and response), an interactive Swagger UI, and, for administrators only, integration and API key management. It is visible to Admin, Super Admin and anyone given the **API Documentation Viewer** role. |
 
 The full endpoint list is in [API_ENDPOINT_REFERENCE.md](API_ENDPOINT_REFERENCE.md).
 
 ## 1. Getting access
 
-1. A OneInsure administrator (permission `integrations.manage`) opens **API Documentation → Integrations & API keys → New integration**.
+1. A NMITD administrator (permission `integrations.manage`) opens **API Documentation → Integrations & API keys → New integration**.
    - They enter the integration name and the portal/application name, choose the scopes and set a rate limit.
 2. The system creates a unique **Integration ID** (`INT-XXXXXXXXXX`) and an **API key** (`oic_live_<16 hex>_<secret>`).
    - **The key is shown only once.** Only its SHA-256 hash is stored.
@@ -53,7 +53,7 @@ Authorization: Bearer oic_live_xxxxxxxxxxxxxxxx_xxxxxxxx…
 
 - Call the API from your **server**. Never put the key in a browser or a mobile app.
 - HTTPS only.
-- A key never grants access to the OneInsure portal itself, and portal cookies grant nothing on the API.
+- A key never grants access to the NMITD portal itself, and portal cookies grant nothing on the API.
 - A POST without a body (download-link, webhook/test) must send `Content-Length: 0`, which normal HTTP clients do automatically. The web server rejects a POST that has no length at all with 411.
 
 **Isolation.** Every meeting and recording created through your integration carries your Integration ID. Every request is filtered on it, so another portal's meeting or recording is always `404 NOT_FOUND`, even if you know its id.
@@ -82,7 +82,7 @@ Idempotency-Key: CASE-1042-7f3c9b2e-6a1d-4c2b-9e5f-3d8a1b7c0e44
   "meetingType": "Instant",
   "meetingTitle": "Customer PLVC Meeting",
   "prarambhMainId": "123456789",
-  "host": { "email": "host.employee@oneinsure.com" },
+  "host": { "email": "host.employee@nmitd.com" },
   "participants": [ { "name": "Customer Name", "email": "customer@example.com" } ],
   "durationMinutes": 30,
   "externalReference": "YOUR-REF-001"
@@ -94,7 +94,7 @@ Idempotency-Key: CASE-1042-7f3c9b2e-6a1d-4c2b-9e5f-3d8a1b7c0e44
 | `category` | `CUSTOMER_PLVC` (also `Customer-PLVC`, `PLVC`), `CUSTOMER_GENERAL`, `INTERNAL`, `TRAINING`, `TEAM`, or any portal category code |
 | `meetingType` | `INSTANT` (starts now) or `SCHEDULED` (needs `startTime`, e.g. `2026-11-14T11:00:00+05:30`) |
 | `prarambhMainId` | **Required for PLVC: digits only, 1–30 digits.** It is stored exactly as sent (leading zeros are kept), and the recording file name starts with it. It is **refused** for every other category. |
-| `host` | `email` or `employeeCode` of an active OneInsure employee who has a portal login. If omitted, the integration's default host is used. For customer categories the host must be allowed to hold customer meetings. |
+| `host` | `email` or `employeeCode` of an active NMITD employee who has a portal login. If omitted, the integration's default host is used. For customer categories the host must be allowed to hold customer meetings. |
 | `participants` | Name and e-mail each; at most 20; no duplicate e-mails. For customer meetings the **first participant is the customer**: an existing customer with that e-mail is reused, otherwise one is created. The others are guests. |
 | `durationMinutes` | 5 minutes up to the configured maximum |
 | `recordingPolicy` | `NONE`, `OPTIONAL` or `REQUIRED`. The category's approved recording policy always applies: PLVC is recorded automatically, with a notice and no acceptance step. |
@@ -116,12 +116,12 @@ The response is `201 Created`:
   "status": "Scheduled",
   "startTime": "2026-11-13T10:00:00+05:30",
   "endTime": "2026-11-13T10:30:00+05:30",
-  "meetingLink": "https://www.oneinsure.com/meet/m/…",
-  "hostJoinUrl": "https://www.oneinsure.com/meet/meetings/8d6f…/room",
-  "host": { "name": "Host Name", "email": "host.employee@oneinsure.com", "employeeCode": "E1234" },
+  "meetingLink": "https://www.nmitd.com/meet/m/…",
+  "hostJoinUrl": "https://www.nmitd.com/meet/meetings/8d6f…/room",
+  "host": { "name": "Host Name", "email": "host.employee@nmitd.com", "employeeCode": "E1234" },
   "participants": [
     { "name": "Host Name", "type": "EMPLOYEE", "role": "HOST", "joinUrl": null },
-    { "name": "Customer Name", "email": "customer@example.com", "type": "CUSTOMER", "role": "ATTENDEE", "joinUrl": "https://www.oneinsure.com/meet/join/…" }
+    { "name": "Customer Name", "email": "customer@example.com", "type": "CUSTOMER", "role": "ATTENDEE", "joinUrl": "https://www.nmitd.com/meet/join/…" }
   ]
 }
 ```
@@ -129,7 +129,7 @@ The response is `201 Created`:
 **Links:**
 - **Instant meetings** return a personal `joinUrl` per participant. They are returned **only once**, so store them.
 - **Scheduled meetings** e-mail each participant a personal, expiring link, and return the shareable `meetingLink` (whoever opens it waits until the host admits them).
-- The host opens `hostJoinUrl` after signing in to OneInsure Connect.
+- The host opens `hostJoinUrl` after signing in to NMITD Smart Class.
 
 **Idempotency.**
 - The same `Idempotency-Key` with the same body returns the original response (header `Idempotent-Replayed: true`). It never creates a second meeting.

@@ -1,4 +1,4 @@
--- V001: schemas for OneInsureVideoMeetingDB.
+-- V001: schemas for NMITDVideoMeetingDB.
 -- Deviation from DATABASE_DESIGN.md v1: the platform schema is `app`, not `sys`.
 -- SQL Server reserves `sys` for system objects; CREATE TABLE sys.* fails even for sysadmin (Msg 2760).
 CREATE SCHEMA auth AUTHORIZATION dbo;

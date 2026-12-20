@@ -1,7 +1,7 @@
 // Advanced features, Phase B — instant meeting, shareable link, guest waiting room, colleague via link, block, withdraw,
 // audio-only and the link page at phone width. Same isolated environment as room.mjs (see harness.mjs).
 //
-// Run:  cd "E:\OneInsure Connect\tests\e2e"; node room\instant-link.mjs
+// Run:  cd "E:\NMITD Smart Class\tests\e2e"; node room\instant-link.mjs
 import {
   Api, EMP, HOST, check, closeAll, closePage, exec, inbound, log, loginUI, newPage, overflowX, scalar, sql, tc, tileVideo, until, view, writeResults,
 } from './harness.mjs'

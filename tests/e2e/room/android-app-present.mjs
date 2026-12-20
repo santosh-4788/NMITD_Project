@@ -35,7 +35,7 @@ const viewer = await newPage({ width: 1366, height: 800 })
 await enter(viewer, HOST.email, /Start meeting|Join|Rejoin/)
 
 // The app user: Android phone size + UA, no browser screen capture (as in the WebView), and the app's bridge.
-const ANDROID_UA = 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 OneInsureConnectApp/1.0.0'
+const ANDROID_UA = 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 NMITDSmartClassApp/1.0.0'
 const phone = await newPage({ width: 412, height: 860, mobile: true, userAgent: ANDROID_UA, deviceScaleFactor: 2.625 })
 await phone.addInitScript(() => {
   if (navigator.mediaDevices) delete Object.getPrototypeOf(navigator.mediaDevices).getDisplayMedia
@@ -69,7 +69,7 @@ ok.button = await tc('APP-02', 'In the app, Present is a working button (not "no
 ok.token = ok.button && await tc('APP-03', 'Tapping Present gets a screen-only token from the server and hands it to the app', 'bridge receives {type:"present", url: ws(s)://<our host>/…, token, name}', async () => {
   await phone.getByTestId('ctl-screen-app').click()
   presentMsg = await until(async () => (await appMsgs()).find((x) => x.type === 'present'), 'no present message', 10_000)
-  check(/^wss?:\/\/[^/]+/.test(presentMsg.url), `url ${presentMsg.url}`) // absolute (the app accepts only wss://www.oneinsure.com)
+  check(/^wss?:\/\/[^/]+/.test(presentMsg.url), `url ${presentMsg.url}`) // absolute (the app accepts only wss://www.nmitd.com)
   check(presentMsg.name === 'Esha Employee', `name ${presentMsg.name}`)
   const claims = JSON.parse(Buffer.from(presentMsg.token.split('.')[1], 'base64url').toString())
   check(claims.sub.endsWith('.screen'), `identity ${claims.sub}`)

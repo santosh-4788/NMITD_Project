@@ -2,7 +2,7 @@
 -- 1. rec.RecordingPolicies: four SEPARATE, admin-editable recording policies (customer meetings, customer audio calls,
 --    internal employee meetings, training & team meetings). Every legal/compliance value is configuration. The seeded rows
 --    are PLACEHOLDERS (status PENDING_CONFIRMATION, placeholder wording, no retention, no access roles): nothing here is a
---    confirmed OneInsure policy, and the API refuses to mark a policy confirmed while placeholders remain.
+--    confirmed NMITD policy, and the API refuses to mark a policy confirmed while placeholders remain.
 -- 2. rec.RecordingPolicyCategories: which policy applies to which meeting category (editable).
 -- 3. rec.MeetingRecordings: policy snapshot, storage tier (primary/archive), retention review, purge and stop details,
 --    and at most one active (PENDING/RECORDING) recording per meeting.
@@ -60,13 +60,13 @@ CREATE TABLE rec.RecordingPolicies (
 );
 GO
 
--- PLACEHOLDER values. Wording, retention and access roles are deliberately NOT filled in: they come from the existing OneInsure
+-- PLACEHOLDER values. Wording, retention and access roles are deliberately NOT filled in: they come from the existing NMITD
 -- recording policy and are entered by an administrator (Administration -> Recording policies). Customer meeting recording is
 -- switched on because it is an existing business activity; Pilot/Production still refuse it until the policy is confirmed.
-DECLARE @notice NVARCHAR(4000) = N'[PLACEHOLDER - NOT CONFIRMED] This meeting may be recorded. The approved notification wording from the existing OneInsure recording policy has not been entered yet.';
+DECLARE @notice NVARCHAR(4000) = N'[PLACEHOLDER - NOT CONFIRMED] This meeting may be recorded. The approved notification wording from the existing NMITD recording policy has not been entered yet.';
 INSERT rec.RecordingPolicies (PolicyCode, DisplayOrder, Title, AppliesTo, IsEnabled, Requirement, ConsentMode, NoticeText, NoticeVersion) VALUES
  ('CUSTOMER_MEETING',      1, N'Customer meetings',            N'Video meetings with customers (PLVC and general customer meetings).', 1, 'OPTIONAL', 'CONSENT_REQUIRED', @notice, 'PLACEHOLDER-0'),
- ('CUSTOMER_AUDIO_CALL',   2, N'Customer audio calls',         N'Customer audio calls. Configuration only: OneInsure Connect has no telephony integration yet, so this policy is not applied to any meeting.', 0, 'OPTIONAL', 'CONSENT_REQUIRED', @notice, 'PLACEHOLDER-0'),
+ ('CUSTOMER_AUDIO_CALL',   2, N'Customer audio calls',         N'Customer audio calls. Configuration only: NMITD Smart Class has no telephony integration yet, so this policy is not applied to any meeting.', 0, 'OPTIONAL', 'CONSENT_REQUIRED', @notice, 'PLACEHOLDER-0'),
  ('INTERNAL_MEETING',      3, N'Internal employee meetings',   N'Employee-only meetings: one-to-one, group, management and review meetings.', 0, 'OPTIONAL', 'CONSENT_REQUIRED', @notice, 'PLACEHOLDER-0'),
  ('TRAINING_TEAM_MEETING', 4, N'Training & team meetings',     N'Training, team and department meetings.', 0, 'OPTIONAL', 'CONSENT_REQUIRED', @notice, 'PLACEHOLDER-0');
 GO

@@ -6,7 +6,7 @@
       3. run tests\database\assertions.sql (schema rules, procedures, permissions)
       4. tamper with an applied migration (the runner must refuse)
       5. drop the test database (always)
-    Never touches OneInsureVideoMeetingDB itself.
+    Never touches NMITDVideoMeetingDB itself.
 
 .EXAMPLE
     powershell -File tests\database\Test-Database.ps1                       # LocalDB (default)
@@ -18,7 +18,7 @@ param([string] $Server = '(localdb)\MSSQLLocalDB')
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $deploy = Join-Path $root 'database\deploy-database.ps1'
-$db = 'OneInsureVideoMeetingDB_Test_' + (Get-Date -Format 'yyyyMMddHHmmss')
+$db = 'NMITDVideoMeetingDB_Test_' + (Get-Date -Format 'yyyyMMddHHmmss')
 $failures = New-Object System.Collections.Generic.List[string]
 $tamperDir = Join-Path ([IO.Path]::GetTempPath()) ("oic-migrations-tamper-" + [guid]::NewGuid().ToString('N'))
 
@@ -55,7 +55,7 @@ try {
 }
 finally {
     Remove-Item $tamperDir -Recurse -Force -ErrorAction SilentlyContinue
-    if ($db -like 'OneInsureVideoMeetingDB_Test_*') {
+    if ($db -like 'NMITDVideoMeetingDB_Test_*') {
         & sqlcmd -S $Server -E -b -Q "IF DB_ID(N'$db') IS NOT NULL BEGIN ALTER DATABASE [$db] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$db]; END" | Out-Null
         Write-Host "Dropped $db"
     }

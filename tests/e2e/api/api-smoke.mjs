@@ -1,5 +1,5 @@
 // Endpoint-by-endpoint status of the external integration API (/api/ext/v1) and the integration admin API (/api/v1/admin/integrations).
-// Isolated environment ONLY: API https://localhost:7192 (LocalDB OneInsureVideoMeetingDB_Rec, started with Integrations__AllowPrivateWebhookTargets=true).
+// Isolated environment ONLY: API https://localhost:7192 (LocalDB NMITDVideoMeetingDB_Rec, started with Integrations__AllowPrivateWebhookTargets=true).
 // Run:  cd tests\e2e; node api\api-smoke.mjs
 import { execFileSync } from 'node:child_process'
 import crypto from 'node:crypto'
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0' // local self-signed development certificate only
 const API = process.env.API_BASE ?? 'https://localhost:7192'
-const DB = 'OneInsureVideoMeetingDB_Rec'
+const DB = 'NMITDVideoMeetingDB_Rec'
 if (!/^https:\/\/localhost:/.test(API)) throw new Error('Local API only.')
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../../..')
@@ -61,8 +61,8 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const hookUrl = `http://localhost:${server.address().port}/hook`
 
 const stamp = Date.now().toString(36)
-const admin = await login('superadmin@rec.oneinsure.test')
-const employee = await login('ravi.employee@rec.oneinsure.test')
+const admin = await login('superadmin@rec.nmitd.test')
+const employee = await login('ravi.employee@rec.nmitd.test')
 const A = (method, url, body) => call(method, `/api/v1/admin/integrations${url}`, { ...admin, body })
 
 // ---- Admin: integration management (session + XSRF, permission integrations.manage) ----------------------------------
@@ -110,14 +110,14 @@ record('External', 'GET', '/api/ext/v1/me (X-Api-Key header)', 200, r.status)
 
 // ---- External: meetings ---------------------------------------------------------------------------------------------
 const plvc = (prarambh, extra = {}) => ({
-  category: 'Customer-PLVC', meetingType: 'Instant', meetingTitle: 'Smoke PLVC', prarambhMainId: prarambh, host: { email: 'rekha.host@rec.oneinsure.test' },
-  participants: [{ name: 'Kavita Customer', email: 'kavita.customer@rec.oneinsure.test' }, { name: 'Smoke Guest', email: `guest.${stamp}@example.test` }], durationMinutes: 15, externalReference: `SMOKE-${stamp}`, ...extra,
+  category: 'Customer-PLVC', meetingType: 'Instant', meetingTitle: 'Smoke PLVC', prarambhMainId: prarambh, host: { email: 'rekha.host@rec.nmitd.test' },
+  participants: [{ name: 'Kavita Customer', email: 'kavita.customer@rec.nmitd.test' }, { name: 'Smoke Guest', email: `guest.${stamp}@example.test` }], durationMinutes: 15, externalReference: `SMOKE-${stamp}`, ...extra,
 })
 r = await call('POST', '/api/ext/v1/meetings', { key, body: plvc(undefined) })
 record('External', 'POST', '/api/ext/v1/meetings (PLVC without Prarambh ID)', 400, r.status, Object.keys(r.body?.errors ?? {}).join(', '))
 r = await call('POST', '/api/ext/v1/meetings', { key, body: plvc('12AB') })
 record('External', 'POST', '/api/ext/v1/meetings (Prarambh ID not digits)', 400, r.status)
-r = await call('POST', '/api/ext/v1/meetings', { key, body: { category: 'INTERNAL', meetingType: 'Instant', prarambhMainId: '1', host: { email: 'rekha.host@rec.oneinsure.test' } } })
+r = await call('POST', '/api/ext/v1/meetings', { key, body: { category: 'INTERNAL', meetingType: 'Instant', prarambhMainId: '1', host: { email: 'rekha.host@rec.nmitd.test' } } })
 record('External', 'POST', '/api/ext/v1/meetings (Prarambh ID on non-PLVC)', 400, r.status)
 r = await call('POST', '/api/ext/v1/meetings', { key, body: plvc('1', { host: { email: 'nobody@example.test' } }) })
 record('External', 'POST', '/api/ext/v1/meetings (unknown host)', 400, r.status)
@@ -130,7 +130,7 @@ record('External', 'POST', '/api/ext/v1/meetings (same Idempotency-Key)', 201, r
 r = await call('POST', '/api/ext/v1/meetings', { key, body: plvc('5'), headers: { 'Idempotency-Key': `smoke-${stamp}` } })
 record('External', 'POST', '/api/ext/v1/meetings (key reused, other body)', 422, r.status)
 const start = new Date(Date.now() + 5 * 86400_000); start.setUTCHours(6, 0, 0, 0)
-r = await call('POST', '/api/ext/v1/meetings', { key, body: { category: 'TRAINING', meetingType: 'Scheduled', meetingTitle: 'Smoke training', host: { email: 'rekha.host@rec.oneinsure.test' },
+r = await call('POST', '/api/ext/v1/meetings', { key, body: { category: 'TRAINING', meetingType: 'Scheduled', meetingTitle: 'Smoke training', host: { email: 'rekha.host@rec.nmitd.test' },
   participants: [{ name: 'Trainee One', email: `trainee.${stamp}@example.test` }], startTime: start.toISOString(), durationMinutes: 30, externalReference: `SMOKE-${stamp}` } })
 record('External', 'POST', '/api/ext/v1/meetings (scheduled)', 201, r.status, `${r.body?.meetingId} at ${r.body?.startTime}`)
 const scheduled = r.body

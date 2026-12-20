@@ -46,7 +46,7 @@ export function RecordingPoliciesCard() {
         <div className="flex flex-col gap-3 px-5 pb-5">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-24 w-full" />)}</div>
       ) : (
         <div className="flex flex-col gap-3 px-5 pb-5" data-testid="recording-policies">
-          {data.data.items.map((p) => (
+          {data.data.items.filter((p) => !p.code.startsWith('CUSTOMER_')).map((p) => (
             <article key={p.code} className="rounded-md border border-line p-4" data-testid={`policy-${p.code}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -81,7 +81,7 @@ export function RecordingPoliciesCard() {
           <CategoryMapping
             canEdit={canEdit}
             categories={data.data.categories}
-            policies={data.data.items.filter((p) => !p.configurationOnly)}
+            policies={data.data.items.filter((p) => !p.configurationOnly && !p.code.startsWith('CUSTOMER_'))}
             onSaved={() => {
               toast.success('Category mapping saved.')
               data.reload()
@@ -134,10 +134,10 @@ function CategoryMapping({ canEdit, categories, policies, onSaved }: {
   return (
     <section className="rounded-md border border-line p-4">
       <h3 className="text-[14px] font-semibold text-ink">Meeting categories → policy</h3>
-      <p className="mt-0.5 text-[12.5px] text-ink-secondary">Which policy applies to each meeting category. Customer categories always use the customer meetings policy.</p>
+      <p className="mt-0.5 text-[12.5px] text-ink-secondary">Which policy applies to each meeting category.</p>
       {error && <Alert tone="danger" className="mt-3">{error}</Alert>}
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {categories.map((c) => (
+        {categories.filter((c) => !isCustomerCategory(c.category)).map((c) => (
           <SelectField
             key={c.category}
             label={dbCategoryLabel[c.category as DbMeetingCategory] ?? c.category}
@@ -223,7 +223,7 @@ function PolicyDialog({ policy, roles, onClose }: { policy: RecordingPolicy; rol
       open
       onClose={() => onClose(false)}
       title={`Edit: ${policy.title}`}
-      description="Enter the values from the existing OneInsure recording policy. Do not invent wording, retention or roles."
+      description="Enter the values from the existing NMITD recording policy. Do not invent wording, retention or roles."
       size="xl"
       dismissible={!busy}
       footer={
@@ -236,7 +236,7 @@ function PolicyDialog({ policy, roles, onClose }: { policy: RecordingPolicy; rol
       <div className="flex flex-col gap-5" data-testid="policy-dialog">
         {error && <Alert tone="danger">{error}</Alert>}
         {policy.configurationOnly && (
-          <Alert tone="info">OneInsure Connect has no telephony integration yet: this policy is stored for later use and is not applied to any meeting.</Alert>
+          <Alert tone="info">NMITD Smart Class has no telephony integration yet: this policy is stored for later use and is not applied to any meeting.</Alert>
         )}
         <section className="grid gap-4 sm:grid-cols-2">
           <h3 className="text-[13px] font-bold tracking-wide text-ink-secondary uppercase sm:col-span-2">Policy document</h3>

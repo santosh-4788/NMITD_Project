@@ -8,7 +8,7 @@ setTimeout(() => { console.log('WATCHDOG: still running after 6 min'); process.e
 import path from 'node:path'
 import { EMP, HOST, PASSWORD, SHOTS, check, closeAll, exec, newPage, scalar, tc, until, writeResults } from './harness.mjs'
 
-const ADMIN = 'superadmin@room.oneinsure.test'
+const ADMIN = 'superadmin@room.nmitd.test'
 const api = (page, method, url, body) => page.evaluate(async ({ method, url, body }) => {
   const xsrf = decodeURIComponent((document.cookie.split('; ').find((c) => c.startsWith('XSRF-TOKEN=')) ?? '').split('=')[1] ?? '')
   const r = await fetch(`/api/v1${url}`, { method, headers: { 'Content-Type': 'application/json', 'X-XSRF-TOKEN': xsrf }, body: body ? JSON.stringify(body) : undefined })

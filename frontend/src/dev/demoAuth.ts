@@ -8,9 +8,9 @@ export const DEMO_MFA_CODE = '246810'
 export const DEMO_RESET_TOKEN = 'demo-reset-token'
 
 export const DEMO_ACCOUNTS = [
-  { login: 'demo.admin@oneinsure.com', note: 'Administrator, signs in directly' },
+  { login: 'demo.admin@nmitd.com', note: 'Administrator, signs in directly' },
   { login: 'OIC-1002', note: 'Employee ID, MFA required (code 246810)' },
-  { login: 'locked.user@oneinsure.com', note: 'Shows the account-locked flow' },
+  { login: 'locked.user@nmitd.com', note: 'Shows the account-locked flow' },
 ] as const
 
 const ALL_PERMISSIONS = [
@@ -20,8 +20,8 @@ const ALL_PERMISSIONS = [
 ]
 
 const users: Record<string, UserSummary & { mfa: boolean; locked?: boolean }> = {
-  'demo.admin@oneinsure.com': {
-    id: 'demo-u-1', displayName: 'Vijay Vishwakarma', email: 'demo.admin@oneinsure.com', employeeCode: 'OIC-1001',
+  'demo.admin@nmitd.com': {
+    id: 'demo-u-1', displayName: 'Vijay Vishwakarma', email: 'demo.admin@nmitd.com', employeeCode: 'OIC-1001',
     department: 'Information Technology', designation: 'Platform Administrator', roles: ['Admin'],
     permissions: ALL_PERMISSIONS, timeZone: 'Asia/Kolkata', mfa: false,
   },
@@ -31,8 +31,8 @@ const users: Record<string, UserSummary & { mfa: boolean; locked?: boolean }> = 
     permissions: ['dashboard.view', 'meetings.view.own', 'meetings.create', 'calendar.view', 'customer.meetings.view', 'recordings.view.own', 'notifications.view'],
     timeZone: 'Asia/Kolkata', mfa: true,
   },
-  'locked.user@oneinsure.com': {
-    id: 'demo-u-3', displayName: 'Locked User', email: 'locked.user@oneinsure.com', employeeCode: 'OIC-1003',
+  'locked.user@nmitd.com': {
+    id: 'demo-u-3', displayName: 'Locked User', email: 'locked.user@nmitd.com', employeeCode: 'OIC-1003',
     department: 'Operations', designation: 'Executive', roles: ['Employee'], permissions: [], timeZone: 'Asia/Kolkata',
     mfa: false, locked: true,
   },
@@ -84,7 +84,7 @@ export const demoAuthApi: AuthApi = {
     failures.delete(userKey)
     if (user.mfa) {
       pendingMfa = { token: `demo-mfa-${Date.now()}`, key: userKey, remember: rememberMe }
-      return { status: 'MFA_REQUIRED', mfaToken: pendingMfa.token, methods: ['TOTP', 'EMAIL_OTP'], maskedEmail: 'an****@oneinsure.com' }
+      return { status: 'MFA_REQUIRED', mfaToken: pendingMfa.token, methods: ['TOTP', 'EMAIL_OTP'], maskedEmail: 'an****@nmitd.com' }
     }
     startSession(userKey, rememberMe)
     return { status: 'SUCCESS', user: publicUser(userKey) }

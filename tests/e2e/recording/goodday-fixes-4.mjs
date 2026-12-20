@@ -15,11 +15,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const RESULTS = path.join(HERE, 'results')
 const SHOTS = path.join(RESULTS, 'screenshots', 'goodday-fixes-4')
 const WEB = process.env.REC_WEB ?? 'http://127.0.0.1:5176'
-const DB = process.env.REC_DB ?? 'OneInsureVideoMeetingDB_Rec'
+const DB = process.env.REC_DB ?? 'NMITDVideoMeetingDB_Rec'
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const PASSWORD = 'Rec!Strong#Pass2026' // local test database only
-const HOST = 'rekha.host@rec.oneinsure.test'
-const RAVI = 'ravi.employee@rec.oneinsure.test'
+const HOST = 'rekha.host@rec.nmitd.test'
+const RAVI = 'ravi.employee@rec.nmitd.test'
 if (!/_Rec$/.test(DB)) throw new Error('Only a database whose name ends in _Rec may be used.')
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(WEB)) throw new Error('Local web server only.')
 fs.mkdirSync(SHOTS, { recursive: true })
@@ -81,7 +81,7 @@ await tc('G4-01', '#14218 Schedule Meeting + Customer PLVC: no No recording / Op
   await form.getByLabel('Title', { exact: true }).fill(`G4 PLVC ${tag}`)
   await form.getByTestId('prarambh-main-id').fill('4411')
   await host.getByTestId('participant-name').nth(0).fill('G4 Customer')
-  await host.getByTestId('participant-email').nth(0).fill(`g4.${tag}@rec.oneinsure.test`)
+  await host.getByTestId('participant-email').nth(0).fill(`g4.${tag}@rec.nmitd.test`)
   await form.getByRole('button', { name: /Schedule meeting/ }).click()
   await host.waitForURL(/\/meetings\/[0-9a-f-]{36}$/, { timeout: 25_000 })
   const pol = sqlcmd(`SELECT RecordingPolicy FROM mtg.Meetings WHERE Title = N'G4 PLVC ${tag}'`)

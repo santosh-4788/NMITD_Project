@@ -298,7 +298,7 @@ export function CreateUserDialog({ open, onClose, employee }: { open: boolean; o
                     value={email}
                     onChange={(e) => (setEmail(e.target.value), setErrors({}))}
                     error={errors.email}
-                    placeholder="name@oneinsure.com"
+                    placeholder="name@nmitd.com"
                     hint="For service or external accounts that are not in the employee master. If an employee with this official e-mail exists, the account is linked to them automatically."
                   />
                   <div data-testid="email-only-warning">

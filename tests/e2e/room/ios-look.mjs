@@ -7,12 +7,12 @@ import path from 'node:path'
 import { chromium, devices, webkit } from 'playwright-core'
 import { EMP, HOST, PASSWORD, SHOTS, WEB, check, exec, log, results, scalar, sleep, tc, until, writeResults } from './harness.mjs'
 
-const THIRD = { email: 'tst.e1@room.oneinsure.test', name: 'Test Emp One' }
+const THIRD = { email: 'tst.e1@room.nmitd.test', name: 'Test Emp One' }
 exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey IN ('CHAT', 'CHAT_CALLS')")
 const tasksSwitch = scalar("SELECT COUNT(*) AS n FROM app.FeatureSettings WHERE FeatureKey = 'CHAT_TASKS'")
 if (tasksSwitch) exec("UPDATE app.FeatureSettings SET IsEnabled = 1 WHERE FeatureKey = 'CHAT_TASKS'")
 exec("UPDATE chat.TRN_ChatCall SET [Status] = 'ENDED', EndedUtc = SYSUTCDATETIME() WHERE [Status] IN ('RINGING', 'ACTIVE')")
-exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.oneinsure.test') WHERE Email = 'tst.e1@room.oneinsure.test'")
+exec("UPDATE auth.Users SET PasswordHash = (SELECT PasswordHash FROM auth.Users WHERE Email = 'hema.host@room.nmitd.test') WHERE Email = 'tst.e1@room.nmitd.test'")
 const EDGE = process.env.E2E_EDGE ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 const browsers = []
 const tag = Date.now().toString(36).slice(-5)

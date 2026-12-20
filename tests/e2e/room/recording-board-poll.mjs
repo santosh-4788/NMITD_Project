@@ -10,7 +10,7 @@ import path from 'node:path'
 setTimeout(() => { console.log('WATCHDOG: test still running after 9 min - giving up'); process.exit(2) }, 9 * 60_000).unref()
 import { Api, EMP, HOST, RESULTS, SHOTS, check, closeAll, exec, loginUI, newPage, scalar, sleep, sql, tc, until, writeResults } from './harness.mjs'
 
-const ADMIN = 'superadmin@room.oneinsure.test'
+const ADMIN = 'superadmin@room.nmitd.test'
 const ROOT = path.resolve(RESULTS, '..', '..', '..', '..')
 const SPOOL = path.join(ROOT, 'recording', 'e2e', 'spool')
 const LIBRARY = path.join(ROOT, 'recording', 'e2e', 'library')

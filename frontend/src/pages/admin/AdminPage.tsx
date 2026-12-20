@@ -33,7 +33,7 @@ export function AdminPage() {
   const { can } = useAuth()
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader title="Administration" description="Users, roles and permissions for OneInsure Connect." />
+      <PageHeader title="Administration" description="Users, roles and permissions for NMITD Smart Class." />
       {can('users.manage') ? (
         <>
           <UsersCard />

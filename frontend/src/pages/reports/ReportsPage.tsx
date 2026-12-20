@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarCheck, Clapperboard, Download, Handshake, Hourglass, Users, XCircle } from 'lucide-react'
+import { CalendarCheck, Clapperboard, Download, Hourglass, Users, XCircle } from 'lucide-react'
 import { reportsApi, type ReportFilters } from '../../api/reports'
 import type { MeetingState } from '../../api/meetings'
 import { Card, CardHeader, StatCard } from '../../components/ui/Card'
@@ -70,9 +70,6 @@ export function ReportsPage() {
           <FilterSelect aria-label="Category" value={category} onChange={(e) => resetPage(setCategory)(e.target.value as ReportFilters['category'] | '')} className="self-end">
             <option value="">All categories</option>
             <option value="INTERNAL">Internal</option>
-            <option value="CUSTOMER">Customer</option>
-            <option value="CUSTOMER_PLVC_IDENTIFIED">Customer PLVC — identified</option>
-            <option value="CUSTOMER_PLVC_UNIDENTIFIED">Customer PLVC — unidentified</option>
           </FilterSelect>
           <FilterSelect aria-label="Department" value={department} onChange={(e) => resetPage(setDepartment)(e.target.value)} className="self-end" disabled={departments.loading}>
             <option value="">All departments</option>
@@ -90,7 +87,7 @@ export function ReportsPage() {
               </option>
             ))}
           </FilterSelect>
-          <SearchField value={search} onChange={resetPage(setSearch)} placeholder="Title, meeting code or Prarambh ID" aria-label="Search" className="self-end" />
+          <SearchField value={search} onChange={resetPage(setSearch)} placeholder="Title or meeting code" aria-label="Search" className="self-end" />
         </div>
       </Card>
 
@@ -104,7 +101,6 @@ export function ReportsPage() {
                 <StatCard label="Meetings" value={report.data.summary.total} icon={<CalendarCheck className="size-[18px]" />} accent="brand" />
                 <StatCard label="Completed" value={report.data.summary.completed} icon={<CalendarCheck className="size-[18px]" />} accent="success" />
                 <StatCard label="Cancelled / expired" value={report.data.summary.cancelled} icon={<XCircle className="size-[18px]" />} accent="warning" />
-                <StatCard label="Customer meetings" value={report.data.summary.customerMeetings} icon={<Handshake className="size-[18px]" />} accent="cyan" />
                 <StatCard label="Scheduled hours" value={Math.round(report.data.summary.totalHours)} icon={<Hourglass className="size-[18px]" />} accent="navy" />
                 <StatCard label="With recording" value={report.data.summary.withRecording} icon={<Clapperboard className="size-[18px]" />} accent="violet" />
               </>
@@ -129,7 +125,6 @@ export function ReportsPage() {
                       <tr className="border-b border-line text-[11.5px] font-semibold tracking-wide text-ink-muted uppercase">
                         <th className="px-5 py-2.5">Meeting</th>
                         <th className="px-3 py-2.5">Category</th>
-                        <th className="px-3 py-2.5">Prarambh Main ID</th>
                         <th className="px-3 py-2.5">Host</th>
                         <th className="px-3 py-2.5">Department</th>
                         <th className="px-3 py-2.5">Scheduled</th>
@@ -148,9 +143,6 @@ export function ReportsPage() {
                           </td>
                           <td className="px-3 py-3">
                             <CategoryBadge group={m.categoryGroup} category={m.category} />
-                          </td>
-                          <td className="px-3 py-3 font-mono text-[12px] text-ink-secondary" data-testid="report-prarambh">
-                            {m.prarambhMainId ?? (m.category === 'CUSTOMER_PLVC' ? <span className="font-sans text-warning-ink">Unidentified</span> : '—')}
                           </td>
                           <td className="px-3 py-3 text-ink-secondary">{m.hostName}</td>
                           <td className="px-3 py-3 text-ink-secondary">{m.department ?? '—'}</td>

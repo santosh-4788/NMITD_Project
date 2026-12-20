@@ -57,7 +57,7 @@ async function main() {
     ['admin', 'Arjun', 'Mehta', 'IT', 'MGR', 'MUM'],
     ['priya', 'Priya', 'Sharma', 'OPS', 'TL', 'MUM'],
     ['rahul', 'Rahul', 'Verma', 'OPS', 'EXEC', 'DEL'],
-    ['meera', 'Meera', 'Iyer', 'OPS', 'EXEC', 'MUM', 'E2E-0005', 'meera.iyer@e2e.oneinsure.test'],
+    ['meera', 'Meera', 'Iyer', 'OPS', 'EXEC', 'MUM', 'E2E-0005', 'meera.iyer@e2e.nmitd.test'],
     ['hr', 'Vikram', 'Shah', 'HR', 'MGR', 'MUM'],
     ['mfa', 'Kavya', 'Nair', 'SALES', 'EXEC', 'DEL'],
     ['lockme', 'Lokesh', 'Kumar', 'SALES', 'EXEC', 'DEL'],
@@ -86,7 +86,7 @@ async function main() {
   const firsts = ['Aarav', 'Diya', 'Ishaan', 'Ananya', 'Kabir', 'Saanvi', 'Vihaan', 'Aditi', 'Reyansh', 'Myra', 'Arnav', 'Kiara', 'Dhruv', 'Anika', 'Rohan', 'Tara', 'Yash', 'Nisha', 'Kunal', 'Pooja', 'Sameer', 'Lata']
   firsts.forEach((f, i) => {
     const n = String(1001 + i)
-    rows.push(`E2E-${n},${f},Bulk${i + 1},,${f.toLowerCase()}.bulk${i + 1}@e2e.oneinsure.test,,${i % 2 ? 'SALES' : 'OPS'},EXEC,${i % 3 ? 'MUM' : 'DEL'},E2E-0003,2025-0${(i % 9) + 1}-15`)
+    rows.push(`E2E-${n},${f},Bulk${i + 1},,${f.toLowerCase()}.bulk${i + 1}@e2e.nmitd.test,,${i % 2 ? 'SALES' : 'OPS'},EXEC,${i % 3 ? 'MUM' : 'DEL'},E2E-0003,2025-0${(i % 9) + 1}-15`)
   })
   const imp = await sa.ok('POST', '/employees/import', { csv: rows.join('\r\n'), dryRun: false })
   if (!imp.applied) throw new Error('bulk import failed: ' + JSON.stringify(imp.summary))

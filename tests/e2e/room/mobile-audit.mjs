@@ -2,12 +2,12 @@
 // pre-join screen and the meeting room in portrait and landscape. Fails on horizontal page scroll, room toolbars that do not
 // fit, and touch targets in the room toolbar smaller than 40 px. Screenshots: results/screenshots/m-*.png.
 //
-// Run:  cd "E:\OneInsure Connect\tests\e2e"; node room\mobile-audit.mjs
+// Run:  cd "E:\NMITD Smart Class\tests\e2e"; node room\mobile-audit.mjs
 import { Api, HOST, check, closeAll, exec, loginUI, newPage, sql, tc, writeResults } from './harness.mjs'
 import path from 'node:path'
 import { SHOTS } from './harness.mjs'
 
-const ADMIN = 'superadmin@room.oneinsure.test'
+const ADMIN = 'superadmin@room.nmitd.test'
 const PHONES = [
   { name: 'android-360', width: 360, height: 780 },
   { name: 'iphone-390', width: 390, height: 844 },

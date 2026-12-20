@@ -80,7 +80,7 @@ export function AccessDeniedPage() {
         title="Access denied"
         description={
           signedIn && !home
-            ? "Your account doesn't have access to OneInsure Connect yet. Ask your administrator to assign you a role, then sign in again."
+            ? "Your account doesn't have access to NMITD Smart Class yet. Ask your administrator to assign you a role, then sign in again."
             : "You don't have permission to view this page. If you believe this is a mistake, ask your administrator to review your role."
         }
       />

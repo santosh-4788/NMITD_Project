@@ -480,7 +480,7 @@ export default function ChatPage() {
         </>
         )}
         <p className="hidden shrink-0 items-center justify-center gap-1.5 py-2 text-[11.5px] text-[var(--ios-gray)] ios-hairline-t md:flex">
-          <ShieldCheck className="size-3.5" /> Messages and files stay on OneInsure servers
+          <ShieldCheck className="size-3.5" /> Messages and files stay on NMITD servers
         </p>
       </aside>
 
@@ -529,7 +529,7 @@ export default function ChatPage() {
             <span className="flex size-20 items-center justify-center rounded-[22px] bg-gradient-to-b from-[#5ac8fa] to-[var(--ios-blue)] text-white shadow-[0_12px_30px_rgb(0_122_255/0.3)]">
               <MessagesSquare className="size-10" />
             </span>
-            <p className="mt-5 text-[20px] font-semibold">OneInsure Connect Chat</p>
+            <p className="mt-5 text-[20px] font-semibold">NMITD Smart Class Chat</p>
             <p className="mt-1.5 max-w-sm text-[15px] text-[var(--ios-label2)]">Choose a chat on the left, or start a new conversation with a colleague or a group.</p>
             <div className="mt-5 flex gap-2">
               <button type="button" className="ios-btn-filled" onClick={() => setNewChat(true)}><SquarePen className="size-4" /> New chat</button>
