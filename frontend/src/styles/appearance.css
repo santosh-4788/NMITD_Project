@@ -1,0 +1,161 @@
+/* ============================================================
+   Portal & chat appearance (25 Nov 2026) - Settings → Appearance.
+   lib/appearance.ts sets these attributes on <html> only while the signed-in portal is on screen:
+     data-theme      light | dark                 (portal colours)
+     data-accent     blue | teal | purple | green | rose | orange
+     data-chat-wall  plain | doodle | sky | mint | sand | lavender | night
+     data-chat-bubble blue | green | teal | purple | pink | graphite
+     data-chat-text  small | medium | large
+   Everything here is plain CSS: no images, fonts or files are downloaded.
+   ============================================================ */
+
+/* ---- Accent colour (buttons, links, highlights) ---------------------------------------------------------------- */
+html[data-accent='teal'] {
+  --color-brand-50: #ECFDF9; --color-brand-100: #CCF5EC; --color-brand-200: #99E9DA; --color-brand-300: #4FD1BC;
+  --color-brand-400: #14B8A6; --color-brand-500: #0EA594; --color-brand-600: #0D9488; --color-brand-700: #0F766E;
+}
+html[data-accent='purple'] {
+  --color-brand-50: #F5F3FF; --color-brand-100: #EDE9FE; --color-brand-200: #DDD6FE; --color-brand-300: #B79CFB;
+  --color-brand-400: #8B5CF6; --color-brand-500: #7C3AED; --color-brand-600: #6D28D9; --color-brand-700: #5B21B6;
+}
+html[data-accent='green'] {
+  --color-brand-50: #EFFCF3; --color-brand-100: #D7F7E1; --color-brand-200: #AEEDC4; --color-brand-300: #6BD994;
+  --color-brand-400: #22C55E; --color-brand-500: #16A34A; --color-brand-600: #15803D; --color-brand-700: #166534;
+}
+html[data-accent='rose'] {
+  --color-brand-50: #FFF1F3; --color-brand-100: #FFE0E6; --color-brand-200: #FEC3CF; --color-brand-300: #FB8DA3;
+  --color-brand-400: #F43F5E; --color-brand-500: #E11D48; --color-brand-600: #BE123C; --color-brand-700: #9F1239;
+}
+html[data-accent='orange'] {
+  --color-brand-50: #FFF6ED; --color-brand-100: #FFEAD5; --color-brand-200: #FED3AA; --color-brand-300: #FDAE6B;
+  --color-brand-400: #F97316; --color-brand-500: #EA580C; --color-brand-600: #C2410C; --color-brand-700: #9A3412;
+}
+
+/* ---- Dark portal ----------------------------------------------------------------------------------------------- */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-canvas: #0F1722;
+  --color-surface: #172130;
+  --color-surface-muted: #1B2637;
+  --color-line: #273447;
+  --color-line-strong: #36465C;
+  --color-ink: #E6EDF6;
+  --color-ink-secondary: #A4B3C6;
+  --color-ink-muted: #75879C;
+  --color-success-soft: #123528;
+  --color-warning-soft: #3A2C10;
+  --color-warning-ink: #F6BC5C;
+  --color-danger-soft: #3E1A20;
+  --color-info-soft: #14304C;
+  --color-cyan-50: #10323A;
+  --color-navy-900: #E6EDF6; /* navy text on light cards becomes light text */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.25);
+  --shadow-raised: 0 4px 12px rgb(0 0 0 / 0.35), 0 2px 4px rgb(0 0 0 / 0.2);
+  --shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.3);
+  --gradient-canvas: radial-gradient(1200px 600px at 100% 0%, #13233A 0%, transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, #0F2A30 0%, transparent 55%), #0F1722;
+}
+/* Light tints of the accent are used as soft backgrounds: in the dark they become deep tints of the same colour. */
+html[data-theme='dark'] {
+  --color-brand-50: color-mix(in srgb, var(--color-brand-500) 14%, #172130);
+  --color-brand-100: color-mix(in srgb, var(--color-brand-500) 24%, #172130);
+  --color-brand-200: color-mix(in srgb, var(--color-brand-500) 40%, #172130);
+  --color-brand-700: color-mix(in srgb, var(--color-brand-300) 85%, #fff);
+}
+/* The sidebar stays navy in both looks (it is navy by design); its navy-900 background must not turn light. */
+html[data-theme='dark'] aside .bg-navy-900, html[data-theme='dark'] .bg-navy-900 { background-color: #0B1E31; }
+html[data-theme='dark'] body { background-color: var(--color-canvas); }
+html[data-theme='dark'] ::selection { background: #1F4A73; }
+html[data-theme='dark'] .scrollbar-thin { scrollbar-color: #36465C transparent; }
+/* Plain white panels (a few older screens) follow the dark surface. */
+html[data-theme='dark'] .bg-white { background-color: var(--color-surface); }
+html[data-theme='dark'] .bg-white\/90, html[data-theme='dark'] .bg-white\/95, html[data-theme='dark'] .bg-white\/80 { background-color: rgb(23 33 48 / 0.92); }
+html[data-theme='dark'] .text-black { color: var(--color-ink); }
+html[data-theme='dark'] .hover\:bg-navy-900\/5:hover { background-color: rgb(255 255 255 / 0.05); }
+/* Form fields and native controls */
+html[data-theme='dark'] input, html[data-theme='dark'] select, html[data-theme='dark'] textarea { color-scheme: dark; }
+
+/* ---- Chat (the iOS-style workspace) in the dark: WhatsApp-like night colours ------------------------------------ */
+html[data-theme='dark'] .ios {
+  --ios-blue: #3B9BFF;
+  --ios-blue-press: #1E7FE6;
+  --ios-gray: #8D9AA5;
+  --ios-gray2: #6B7780;
+  --ios-gray4: #3A4952;
+  --ios-gray5: #2A3942;
+  --ios-gray6: #111B21;
+  --ios-label: #E9EDEF;
+  --ios-label2: rgb(233 237 239 / 0.62);
+  --ios-label3: rgb(233 237 239 / 0.32);
+  --ios-fill: rgb(134 150 160 / 0.18);
+  --ios-fill2: rgb(134 150 160 / 0.32);
+  --ios-sep: rgb(134 150 160 / 0.22);
+  --ios-bubble-in: #202C33;
+  --ios-bg: #0B141A;
+}
+html[data-theme='dark'] .ios .bg-white, html[data-theme='dark'] .ios.bg-white { background-color: #111B21; }
+html[data-theme='dark'] .ios .bg-white\/90, html[data-theme='dark'] .ios .bg-white\/95 { background-color: rgb(32 44 51 / 0.94); }
+html[data-theme='dark'] .ios .bg-white\/70 { background-color: rgb(255 255 255 / 0.08); }
+html[data-theme='dark'] .ios .ring-black\/5 { --tw-ring-color: rgb(255 255 255 / 0.06); }
+html[data-theme='dark'] .ios .bg-black\/\[0\.04\] { background-color: rgb(255 255 255 / 0.04); }
+html[data-theme='dark'] .ios .bg-black\/\[0\.06\] { background-color: rgb(255 255 255 / 0.07); }
+html[data-theme='dark'] .ios-bar { background: rgb(32 44 51 / 0.92); }
+html[data-theme='dark'] .ios-group { background: #1F2C34; }
+html[data-theme='dark'] .ios-seg-thumb { background: #3A4952; }
+html[data-theme='dark'] .ios-menu { background: rgb(35 47 55 / 0.99); box-shadow: 0 12px 40px rgb(0 0 0 / 0.5), 0 0 0 0.5px rgb(255 255 255 / 0.08); }
+html[data-theme='dark'] .ios-menu-item:hover, html[data-theme='dark'] .ios-pressable:hover { background: rgb(255 255 255 / 0.05); }
+html[data-theme='dark'] .ios-sheet { background: rgb(17 27 33 / 0.96); }
+html[data-theme='dark'] .ios-sheet-group { background: rgb(32 44 51 / 0.98); }
+html[data-theme='dark'] .ios-switch::after { background: #E9EDEF; }
+
+/* ---- Chat: colour of my message bubbles ------------------------------------------------------------------------ */
+html[data-chat-bubble='green'] .ios { --ios-bubble-out: #1DA851; }
+html[data-chat-bubble='teal'] .ios { --ios-bubble-out: #00897B; }
+html[data-chat-bubble='purple'] .ios { --ios-bubble-out: #8E44EC; }
+html[data-chat-bubble='pink'] .ios { --ios-bubble-out: #E4407D; }
+html[data-chat-bubble='graphite'] .ios { --ios-bubble-out: #4B5563; }
+html[data-theme='dark'][data-chat-bubble='green'] .ios { --ios-bubble-out: #005C4B; }
+
+/* ---- Chat: text size in messages ------------------------------------------------------------------------------- */
+html[data-chat-text='small'] .ios-bubble { font-size: 14px; line-height: 19px; }
+html[data-chat-text='large'] .ios-bubble { font-size: 18px; line-height: 24px; }
+@media (min-width: 768px) {
+  html[data-chat-text='small'] .ios-bubble { font-size: 13.5px; line-height: 18px; }
+  html[data-chat-text='large'] .ios-bubble { font-size: 17px; line-height: 23px; }
+}
+
+/* ---- Chat: wallpaper behind the messages ----------------------------------------------------------------------- */
+/* --ios-bg is also the colour that cuts out the bubble tails, so it always matches the wallpaper's base colour. */
+html[data-chat-wall='sky'] .oic-chat-wall { --ios-bg: #E8F1FB; }
+html[data-chat-wall='mint'] .oic-chat-wall { --ios-bg: #E5F5EC; }
+html[data-chat-wall='sand'] .oic-chat-wall { --ios-bg: #F6EFE2; }
+html[data-chat-wall='lavender'] .oic-chat-wall { --ios-bg: #EFEAFB; }
+html[data-chat-wall='night'] .oic-chat-wall { --ios-bg: #1B2433; }
+html[data-chat-wall='doodle'] .oic-chat-wall { --ios-bg: #EFE7DD; }
+html[data-theme='dark'][data-chat-wall='sky'] .oic-chat-wall { --ios-bg: #0E1C2B; }
+html[data-theme='dark'][data-chat-wall='mint'] .oic-chat-wall { --ios-bg: #0C1F18; }
+html[data-theme='dark'][data-chat-wall='sand'] .oic-chat-wall { --ios-bg: #1F1A12; }
+html[data-theme='dark'][data-chat-wall='lavender'] .oic-chat-wall { --ios-bg: #1A1628; }
+html[data-theme='dark'][data-chat-wall='night'] .oic-chat-wall { --ios-bg: #070B12; }
+html[data-theme='dark'][data-chat-wall='doodle'] .oic-chat-wall { --ios-bg: #0B141A; }
+html[data-theme='dark'] .oic-chat-wall, html[data-chat-wall]:not([data-chat-wall='plain']) .oic-chat-wall { background-color: var(--ios-bg); }
+/* Doodle: a faint hand-drawn pattern (inline SVG, no download) as in WhatsApp. Bubble tails are cut out with a solid
+   colour, which would show on a pattern, so here bubbles get a small corner instead of a tail. */
+html[data-chat-wall='doodle'] .oic-chat-wall {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%23000' stroke-opacity='.07' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H30l-8 7v-7h-4a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z'/%3E%3Ccircle cx='128' cy='30' r='12'/%3E%3Cpath d='M122 33q6 6 12 0M123 26h.5M133 26h.5'/%3E%3Cpath d='M80 80l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath d='M150 98a10 10 0 0 0-16-8 10 10 0 0 0-16 8c0 10 16 18 16 18s16-8 16-18z'/%3E%3Cpath d='M24 112l14 22 14-22M28 118h20'/%3E%3Crect x='70' y='138' width='34' height='24' rx='4'/%3E%3Cpath d='M70 142l17 11 17-11'/%3E%3Cpath d='M140 146a12 12 0 1 0 24 0 12 12 0 1 0-24 0M152 140v6l4 3'/%3E%3Cpath d='M92 22c4-6 12-6 16 0M96 30c2-3 6-3 8 0'/%3E%3Ccircle cx='100' cy='36' r='1.5'/%3E%3Cpath d='M20 160l10-10 6 6 10-14'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+html[data-theme='dark'][data-chat-wall='doodle'] .oic-chat-wall {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%23fff' stroke-opacity='.06' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H30l-8 7v-7h-4a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z'/%3E%3Ccircle cx='128' cy='30' r='12'/%3E%3Cpath d='M122 33q6 6 12 0M123 26h.5M133 26h.5'/%3E%3Cpath d='M80 80l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath d='M150 98a10 10 0 0 0-16-8 10 10 0 0 0-16 8c0 10 16 18 16 18s16-8 16-18z'/%3E%3Cpath d='M24 112l14 22 14-22M28 118h20'/%3E%3Crect x='70' y='138' width='34' height='24' rx='4'/%3E%3Cpath d='M70 142l17 11 17-11'/%3E%3Cpath d='M140 146a12 12 0 1 0 24 0 12 12 0 1 0-24 0M152 140v6l4 3'/%3E%3Cpath d='M92 22c4-6 12-6 16 0M96 30c2-3 6-3 8 0'/%3E%3Ccircle cx='100' cy='36' r='1.5'/%3E%3Cpath d='M20 160l10-10 6 6 10-14'/%3E%3C/svg%3E");
+}
+html[data-chat-wall='doodle'] .oic-chat-wall .ios-tail::before,
+html[data-chat-wall='doodle'] .oic-chat-wall .ios-tail::after { display: none; }
+html[data-chat-wall='doodle'] .oic-chat-wall .ios-bubble-out.ios-tail { border-bottom-right-radius: 5px; }
+html[data-chat-wall='doodle'] .oic-chat-wall .ios-bubble-in.ios-tail { border-bottom-left-radius: 5px; }
+/* Incoming bubbles stand out on a coloured wallpaper (white by day, as in WhatsApp). */
+html[data-chat-wall]:not([data-chat-wall='plain']):not([data-theme='dark']) .oic-chat-wall { --ios-bubble-in: #fff; }
+html[data-chat-wall='night']:not([data-theme='dark']) .oic-chat-wall { --ios-bubble-in: #2A3546; --ios-label: #EEF2F7; --ios-label2: rgb(238 242 247 / 0.62); --ios-gray: #9AA6B6; }
+
+/* Soft violet tiles (recordings) */
+html[data-theme='dark'] .bg-\[\#F1ECFE\], html[data-theme='dark'] .bg-\[\#f3e8ff\] { background-color: #2A1F4A; }
+html[data-theme='dark'] .to-\[\#F1ECFE\] { --tw-gradient-to: #2A1F4A; }

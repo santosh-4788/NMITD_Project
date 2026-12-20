@@ -1,0 +1,31 @@
+node_modules/
+dist/
+logs/
+backups/
+*.local
+.env.*.local
+bin/
+obj/
+.vs/
+video-server/bin/*.exe
+video-server/config/*.local.env
+recording/spool/
+recording/output/
+tests/**/results/
+recording/library/
+recording/e2e/
+backend/.artifacts/
+
+# LAN test mode certificate and passphrase (scripts/lan/start-lan.ps1)
+scripts/lan/.local/
+
+# Release packages (deployment/build-release.ps1)
+deployment/out/
+
+# Live test deployment's own runtime folder (self-contained published binaries, LiveKit server logs, the ASP.NET Core
+# Data Protection key ring, and the actual recording library/spool) - never source, and the key ring + recordings
+# must never reach a public repo: anyone holding that key could forge session/media tokens for the live site.
+deploy/
+
+# Claude Code: personal, machine-local tool permissions - not shared project config.
+.claude/settings.local.json
